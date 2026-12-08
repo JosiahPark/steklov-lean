@@ -3092,7 +3092,11 @@ finite-dimensional models, not the paper's operator: none of them proves the mai
       `norm_integrand_le`, `integrableOn_integrand`, `K_zero`, `K_zero_nonneg`, `abs_K_le_K_zero` (K defined as the
       real integral over `Ioi 0`; "real" is by construction). Not proved: agreement with any other definition of
       K_{iν}, F3.2/F3.3 properties. Ticked: STATUS PASS 1475/1475 at c6a98c9, all eight theorems verified.
-- [ ] F3.2 K_{iν}(r) even in ν and continuous in r on (0, ∞) — file SteklovAudit/Foundations/KContinuity.lean
+- [x] F3.2 K_{iν}(r) even in ν and continuous in r on (0, ∞) — file SteklovAudit/Foundations/KContinuity.lean
+      Written by the foundations task 2026-12-08 at ecee1c7 (imports KIntegral): `K_neg`, `K_even`,
+      `norm_integrand_le_of_le`, `continuousAt_K` (dominated convergence with majorant exp(−(r₀/2) cosh t) for
+      r > r₀/2), `continuousOn_K`. Not proved: continuity in ν, joint continuity, differentiability in r.
+      Ticked: STATUS PASS 1480/1480 at ecee1c7, all five theorems verified.
 - [ ] F3.3 K_{iν} satisfies the modified Bessel ODE r²K'' + rK' − (r² − ν²)K = 0 — file SteklovAudit/Foundations/KBesselODE.lean
 - [ ] F4.1 finite-dimensional spectral shift: for symmetric matrices, ξ(λ) = N_B(λ) − N_A(λ) and Tr(f(B) − f(A)) = −∫ f' ξ for C¹ f (sign corrected 2026-11-22: for A = 0, B = 1, f(x) = x the trace difference is 1 and ∫ f' ξ = −1; equivalently use ξ = N_A − N_B without the minus) — file SteklovAudit/Foundations/SpectralShiftFin.lean
 - [ ] F5.1 virial theorem for matrices: ⟨v, [H, A] v⟩ = 0 for an eigenvector v of a symmetric H — file SteklovAudit/Foundations/VirialMatrix.lean
