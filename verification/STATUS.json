@@ -1,15 +1,15 @@
 {
-  "checked_at": "2026-12-08 19:12 UTC",
+  "checked_at": "2026-12-08 20:45 UTC",
   "lean_exit_code": 0,
-  "commit": "d8c4bcb2169b1922a3a493c0a8365d9bd94e46d5",
-  "last_passing_commit": "d8c4bcb2169b1922a3a493c0a8365d9bd94e46d5",
-  "library_declarations_checked": 1475,
-  "library_declarations": 1475,
+  "commit": "ecee1c7002cc69c20d3b57a4c5ae304317701c20",
+  "last_passing_commit": "ecee1c7002cc69c20d3b57a4c5ae304317701c20",
+  "library_declarations_checked": 1480,
+  "library_declarations": 1480,
   "ledger_inputs_proved_for_operator": 0,
   "ledger_inputs": 6,
   "build_errors": [],
-  "theorems": 1475,
-  "verified": 1475,
+  "theorems": 1480,
+  "verified": 1480,
   "problems": [],
   "modules_audited": [
     {
@@ -221,6 +221,11 @@
       "file": "Foundations/HalfPlaneDtN.lean",
       "declared": 7,
       "audited": 7
+    },
+    {
+      "file": "Foundations/KContinuity.lean",
+      "declared": 5,
+      "audited": 5
     },
     {
       "file": "Foundations/KIntegral.lean",
@@ -5109,6 +5114,56 @@
     {
       "file": "Foundations/HalfPlaneDtN.lean",
       "theorem": "SteklovAudit.Foundations.HalfPlaneDtN.tendsto_u_atTop",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "Foundations/KContinuity.lean",
+      "theorem": "SteklovAudit.Foundations.KContinuity.K_neg",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "Foundations/KContinuity.lean",
+      "theorem": "SteklovAudit.Foundations.KContinuity.K_even",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "Foundations/KContinuity.lean",
+      "theorem": "SteklovAudit.Foundations.KContinuity.norm_integrand_le_of_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "Foundations/KContinuity.lean",
+      "theorem": "SteklovAudit.Foundations.KContinuity.continuousAt_K",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "Foundations/KContinuity.lean",
+      "theorem": "SteklovAudit.Foundations.KContinuity.continuousOn_K",
       "axioms": [
         "propext",
         "Classical.choice",
