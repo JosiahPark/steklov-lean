@@ -1,8 +1,8 @@
 # Lean verification status: PASS
 
-Checked 2026-12-08 02:38 UTC at commit `4fc76880f817`. Last passing commit: `4fc76880f817`.
+Checked 2026-12-08 18:54 UTC at commit `c6a98c9edabc`. Last passing commit: `c6a98c9edabc`.
 
-Library declarations checked: 1467 of 1467 theorems compile with only Lean's standard axioms.
+Library declarations checked: 1475 of 1475 theorems compile with only Lean's standard axioms.
 
 Ledger inputs proved for the actual operator: 0 of 6. The other inputs are named hypotheses; the two counts are separate.
 
@@ -19,7 +19,7 @@ Named hypotheses behind the conditional main theorem (`MainConditional.lean`): 6
 - H5 edge: (11.3), fed by (7.29), (7.38)/(7.45), (9.1).
 - H6 face: Lemma 7.4 with Section 10.2.
 
-Modules audited: 249 files; files declaring theorems but with 0 audited declarations: none
+Modules audited: 250 files; files declaring theorems but with 0 audited declarations: none
 
 Escape hatches (sorry, admit, axiom, maxHeartbeats, native_decide, unsafe, opaque): none
 
@@ -413,6 +413,14 @@ Tautologies (proof is one of the theorem's own hypotheses): none
 | Foundations/HalfPlaneDtN.lean | `SteklovAudit.Foundations.HalfPlaneDtN.laplacian_u` | verified (standard axioms only) |
 | Foundations/HalfPlaneDtN.lean | `SteklovAudit.Foundations.HalfPlaneDtN.dtn_symbol` | verified (standard axioms only) |
 | Foundations/HalfPlaneDtN.lean | `SteklovAudit.Foundations.HalfPlaneDtN.tendsto_u_atTop` | verified (standard axioms only) |
+| Foundations/KIntegral.lean | `SteklovAudit.Foundations.KIntegral.cosh_ge_half` | verified (standard axioms only) |
+| Foundations/KIntegral.lean | `SteklovAudit.Foundations.KIntegral.exp_cosh_le` | verified (standard axioms only) |
+| Foundations/KIntegral.lean | `SteklovAudit.Foundations.KIntegral.integrableOn_exp_cosh` | verified (standard axioms only) |
+| Foundations/KIntegral.lean | `SteklovAudit.Foundations.KIntegral.norm_integrand_le` | verified (standard axioms only) |
+| Foundations/KIntegral.lean | `SteklovAudit.Foundations.KIntegral.integrableOn_integrand` | verified (standard axioms only) |
+| Foundations/KIntegral.lean | `SteklovAudit.Foundations.KIntegral.K_zero` | verified (standard axioms only) |
+| Foundations/KIntegral.lean | `SteklovAudit.Foundations.KIntegral.K_zero_nonneg` | verified (standard axioms only) |
+| Foundations/KIntegral.lean | `SteklovAudit.Foundations.KIntegral.abs_K_le_K_zero` | verified (standard axioms only) |
 | Foundations/Trace1D.lean | `SteklovAudit.Foundations.Trace1D.pointwise_bound` | verified (standard axioms only) |
 | Foundations/Trace1D.lean | `SteklovAudit.Foundations.Trace1D.trace_1d` | verified (standard axioms only) |
 | Foundations/TraceHalfLine.lean | `SteklovAudit.Foundations.TraceHalfLine.cross_abs_le` | verified (standard axioms only) |

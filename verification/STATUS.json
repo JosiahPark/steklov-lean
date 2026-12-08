@@ -1,15 +1,15 @@
 {
-  "checked_at": "2026-12-08 02:38 UTC",
+  "checked_at": "2026-12-08 18:54 UTC",
   "lean_exit_code": 0,
-  "commit": "4fc76880f817a1f2507b7070ff4b519b3259b4a2",
-  "last_passing_commit": "4fc76880f817a1f2507b7070ff4b519b3259b4a2",
-  "library_declarations_checked": 1467,
-  "library_declarations": 1467,
+  "commit": "c6a98c9edabc0755c02aebe1fbe1de5734194ba5",
+  "last_passing_commit": "c6a98c9edabc0755c02aebe1fbe1de5734194ba5",
+  "library_declarations_checked": 1475,
+  "library_declarations": 1475,
   "ledger_inputs_proved_for_operator": 0,
   "ledger_inputs": 6,
   "build_errors": [],
-  "theorems": 1467,
-  "verified": 1467,
+  "theorems": 1475,
+  "verified": 1475,
   "problems": [],
   "modules_audited": [
     {
@@ -221,6 +221,11 @@
       "file": "Foundations/HalfPlaneDtN.lean",
       "declared": 7,
       "audited": 7
+    },
+    {
+      "file": "Foundations/KIntegral.lean",
+      "declared": 8,
+      "audited": 8
     },
     {
       "file": "Foundations/Trace1D.lean",
@@ -5104,6 +5109,86 @@
     {
       "file": "Foundations/HalfPlaneDtN.lean",
       "theorem": "SteklovAudit.Foundations.HalfPlaneDtN.tendsto_u_atTop",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "Foundations/KIntegral.lean",
+      "theorem": "SteklovAudit.Foundations.KIntegral.cosh_ge_half",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "Foundations/KIntegral.lean",
+      "theorem": "SteklovAudit.Foundations.KIntegral.exp_cosh_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "Foundations/KIntegral.lean",
+      "theorem": "SteklovAudit.Foundations.KIntegral.integrableOn_exp_cosh",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "Foundations/KIntegral.lean",
+      "theorem": "SteklovAudit.Foundations.KIntegral.norm_integrand_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "Foundations/KIntegral.lean",
+      "theorem": "SteklovAudit.Foundations.KIntegral.integrableOn_integrand",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "Foundations/KIntegral.lean",
+      "theorem": "SteklovAudit.Foundations.KIntegral.K_zero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "Foundations/KIntegral.lean",
+      "theorem": "SteklovAudit.Foundations.KIntegral.K_zero_nonneg",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "Foundations/KIntegral.lean",
+      "theorem": "SteklovAudit.Foundations.KIntegral.abs_K_le_K_zero",
       "axioms": [
         "propext",
         "Classical.choice",
