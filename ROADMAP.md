@@ -3087,7 +3087,11 @@ finite-dimensional models, not the paper's operator: none of them proves the mai
       `tendsto_u_atTop`. Not proved: uniqueness of the bounded extension, the L² Fourier-multiplier statement.
       Ticked 2026-11-22 by an interactive session: STATUS PASS 1121/1121 at bbcf097 (CI run 45052545358), all of
       this file's theorems verified (standard axioms only).
-- [ ] F3.1 K_{iν}(r) = ∫₀^∞ e^{−r cosh t} cos(νt) dt: integrand integrable for r > 0, value real, |K_{iν}(r)| ≤ K_0(r) — file SteklovAudit/Foundations/KIntegral.lean
+- [x] F3.1 K_{iν}(r) = ∫₀^∞ e^{−r cosh t} cos(νt) dt: integrand integrable for r > 0, value real, |K_{iν}(r)| ≤ K_0(r) — file SteklovAudit/Foundations/KIntegral.lean
+      Written by the foundations task 2026-12-08 at c6a98c9: `cosh_ge_half`, `exp_cosh_le`, `integrableOn_exp_cosh`,
+      `norm_integrand_le`, `integrableOn_integrand`, `K_zero`, `K_zero_nonneg`, `abs_K_le_K_zero` (K defined as the
+      real integral over `Ioi 0`; "real" is by construction). Not proved: agreement with any other definition of
+      K_{iν}, F3.2/F3.3 properties. Ticked: STATUS PASS 1475/1475 at c6a98c9, all eight theorems verified.
 - [ ] F3.2 K_{iν}(r) even in ν and continuous in r on (0, ∞) — file SteklovAudit/Foundations/KContinuity.lean
 - [ ] F3.3 K_{iν} satisfies the modified Bessel ODE r²K'' + rK' − (r² − ν²)K = 0 — file SteklovAudit/Foundations/KBesselODE.lean
 - [ ] F4.1 finite-dimensional spectral shift: for symmetric matrices, ξ(λ) = N_B(λ) − N_A(λ) and Tr(f(B) − f(A)) = −∫ f' ξ for C¹ f (sign corrected 2026-11-22: for A = 0, B = 1, f(x) = x the trace difference is 1 and ∫ f' ξ = −1; equivalently use ξ = N_A − N_B without the minus) — file SteklovAudit/Foundations/SpectralShiftFin.lean
