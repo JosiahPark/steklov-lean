@@ -112,10 +112,10 @@ theorem layer_cake_sum (D : Data ι κ) (L : ℝ) :
   first
     | rw [hfun]
     | simp only [hpt]
-  rw [integral_finset_sum]
+  rw [integral_finsetSum]
   · apply sum_congr rfl
     intro i _
-    rw [integral_finset_sum]
+    rw [integral_finsetSum]
     · apply sum_congr rfl
       intro j _
       rw [integral_const_mul, layer_cake_sq]
@@ -123,6 +123,6 @@ theorem layer_cake_sum (D : Data ι κ) (L : ℝ) :
     · intro j _
       exact hint _ _
   · intro i _
-    exact integrable_finset_sum _ (fun j _ => hint _ _)
+    exact integrable_finsetSum _ (fun j _ => hint _ _)
 
 end SteklovAudit.LeakageLayerCake
