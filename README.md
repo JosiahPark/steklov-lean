@@ -20,30 +20,18 @@ its theorems, what each checks and where it sits in the paper.
 
 ## What is and is not verified
 
-The counts below are from the 2026-11-26 04:24 UTC verification run and map build at commit `d7dbcd7`, which
-includes all modules through G164.
+The counts below are from the latest verification run (2026-12-10 03:41 UTC at commit `616fc7252873`) and the corresponding map build.
 [`verification/STATUS.md`](verification/STATUS.md) and [docs/map/README.md](docs/map/README.md) are regenerated
 after every build and are the authority.
 
-- **Library:** 1410 of 1410 theorems compile with only Lean's standard axioms at `d7dbcd7`, in 240 audited files
+- **Library:** 1480 of 1480 theorems compile with only Lean's standard axioms, in the audited files
   (`SteklovAudit.lean`, `SteklovAudit/` and `SteklovAudit/Foundations/`).
-- **As of the 04:24 UTC map build** (1410 theorems, 282 modules):
-  - 280 prove a step of the preprint outright.
-  - 70 prove a step from the paper's analytic estimates, taken as named hypotheses.
-  - 1060 are supporting lemmas. Several modules are deliberate obstructions: counterexamples showing what a
+- **As of the recent map build** (1480 theorems):
+  - 286 prove a step of the preprint outright.
+  - 69 prove a step from the paper's analytic estimates, taken as named hypotheses.
+  - 1125 are supporting lemmas. Several modules are deliberate obstructions: counterexamples showing what a
     uniform estimate cannot follow from.
-- **By paper section** (modules; outright / conditional / supporting theorems):
-
-  | Section | Modules | Outright | Conditional | Supporting |
-  |---|---:|---:|---:|---:|
-  | §1–3 Dihedral invariant & sector trace | 9 | 83 | 1 | 0 |
-  | §4 Heat fibers | 1 | 6 | 4 | 0 |
-  | §5 Spectral windows | 8 | 34 | 11 | 0 |
-  | §7 Static locality & cumulative traces | 87 | 106 | 16 | 283 |
-  | §8 Riesz means & Tauberian limits | 5 | 31 | 5 | 0 |
-  | §9–10 Propagation & geometry | 7 | 10 | 1 | 9 |
-  | §11 Assembly & sharp law | 165 | 10 | 32 | 768 |
-  | **Total** | **282** | **280** | **70** | **1060** |
+- Detailed breakdown by paper section (modules; outright / conditional / supporting theorems) is maintained in [docs/map/README.md](docs/map/README.md).
 
 - **Not checked: the main theorem.** Theorem 11.1 is proved in Lean only from six named hypotheses H1–H6
   (`SteklovAudit/MainConditional.lean`). None of them is proved for the tetrahedron's
@@ -64,8 +52,8 @@ after every build and are the authority.
 Current work targets H5, the edge part: the H5 modules in §11 test which rows of its input table are
 needed and which are independent. See [`ROADMAP.md`](ROADMAP.md), sections F and G.
 
-Recent updates (the table covers G109–G142; every item through G164 has compiled, 1410/1410 at the 2026-11-26
-04:24 UTC build; none proves H5 or any other input):
+Recent updates (the table covers earlier G items; every item through the current modules has compiled, 1480/1480 at the 2026-12-10
+03:41 UTC build; none proves H5 or any other input):
 
 | Items | Modules | What they add to H5 |
 |---|---|---|
@@ -97,9 +85,9 @@ None is an estimate for the Dirichlet-to-Neumann operator of the tetrahedron.
 ## Layout
 
 - `SteklovAudit.lean`: 44 of the original modules merged into one file, one commented section each.
-- `SteklovAudit/`: the other modules, one file each (`SteklovAudit/<Name>.lean`); 180 files at `58cd2d5`.
+- `SteklovAudit/`: the other modules, one file each (`SteklovAudit/<Name>.lean`).
 - `SteklovAudit/Foundations/`: the long-term foundations track of `ROADMAP.md`, one file per item
-  (`Trace1D`, `TraceHalfLine`, `DiskSteklov`, `HalfPlaneDtN` at `58cd2d5`). The audit and the map scan this
+  (`Trace1D`, `TraceHalfLine`, `DiskSteklov`, `HalfPlaneDtN`). The audit and the map scan this
   folder too (recursive since G118).
 - `axiom_audit.py`: after `lake build`, runs `#print axioms` on every theorem and fails on `sorry` or on
   non-standard axioms. It writes `verification/STATUS.md` and `verification/STATUS.json`.
