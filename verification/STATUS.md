@@ -1,6 +1,6 @@
 # Lean verification status: FAIL
 
-Checked 2026-12-10 22:28 UTC at commit `b1ff2ef22a52`. Last passing commit: `43e8753679fb`.
+Checked 2026-12-10 22:45 UTC at commit `b733262233a4`. Last passing commit: `43e8753679fb`.
 
 Library declarations checked: 0 of 1485 theorems compile with only Lean's standard axioms.
 
@@ -1768,16 +1768,59 @@ Tautologies (proof is one of the theorem's own hypotheses): none
 ## Build errors
 
 ```
-error: SteklovAudit: some modules have bad imports or could not be read
-error: no such file or directory (error code: 2)
-  file: /home/runner/work/steklov-lean/steklov-lean/SteklovAudit/Section9ScaleBudget.lean
-error: SteklovAudit/FiniteDomainPropagationAbstract.lean: bad import 'SteklovAudit.Section9ScaleBudget'
+error: SteklovAudit/EdgeMomentum.lean:133:6: Application type mismatch: The argument
+  Measurable.neg (Measurable.div measurable_fst (Measurable.pow_const measurable_snd 2))
+has type
+  Measurable (-(Prod.fst / fun x => x.2 ^ 2))
+but is expected to have type
+  Measurable fun p => -(p.1 / p.2 ^ 2)
+in the application
+  Measurable.mul
+    (Measurable.comp (Continuous.measurable (ContDiff.continuous_deriv hφ le_rfl))
+      (Measurable.div measurable_fst measurable_snd))
+    (Measurable.neg (Measurable.div measurable_fst (Measurable.pow_const measurable_snd 2)))
+error: SteklovAudit/PartitionTraceSplitting.lean:38:12: Unknown identifier `integral_finset_sum`
+error: SteklovAudit/PartitionTraceSplitting.lean:37:56: unsolved goals
+X : Type u_1
+inst✝¹ : MeasurableSpace X
+μ : Measure X
+J : Type u_3
+inst✝ : Fintype J
+φk : X → ℝ
+w : J → X → ℝ
+hsum : ∀ (x : X), ∑ j, w j x = 1
+hint : ∀ (j : J), Integrable (fun x => w j x * φk x ^ 2) μ
+⊢ ∑ j, ∫ (x : X), w j x * φk x ^ 2 ∂μ = ∫ (x : X), φk x ^ 2 ∂μ
+error: SteklovAudit/HeatFiber.lean:97:12: typeclass instance problem is stuck
+  MeasurablePow ?m.289 ?m.246
+
+Note: Lean will not try to resolve this typeclass instance problem because the first, second, third, fourth, and fifth type arguments to `MeasurablePow` are metavariables. These arguments must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+error: SteklovAudit/LeakageLayerCake.lean:115:6: Unknown identifier `integral_finset_sum`
+error: SteklovAudit/LeakageLayerCake.lean:89:94: unsolved goals
+ι : Type u_1
+κ : Type u_2
+inst✝¹ : Fintype ι
+inst✝ : Fintype κ
+D : Data ι κ
+L : ℝ
+hpt :
+  ∀ (t : ℝ),
+    2 * t * ∑ i with D.a i ≤ L, ∑ j with t < D.b j - L, D.J i j ^ 2 =
+      ∑ i with D.a i ≤ L, ∑ j, D.J i j ^ 2 * (Set.Iio (D.b j - L)).indicator (fun t => 2 * t) t
+hfun :
+  (fun t => 2 * t * ∑ i with D.a i ≤ L, ∑ j with t < D.b j - L, D.J i j ^ 2) = fun t =>
+    ∑ i with D.a i ≤ L, ∑ j, D.J i j ^ 2 * (Set.Iio (D.b j - L)).indicator (fun t => 2 * t) t
+hint : ∀ (c x : ℝ), Integrable (fun t => c * (Set.Iio x).indicator (fun t => 2 * t) t) (volume.restrict (Set.Ioi 0))
+⊢ ∫ (t : ℝ) in Set.Ioi 0, ∑ i with D.a i ≤ L, ∑ j, D.J i j ^ 2 * (Set.Iio (D.b j - L)).indicator (fun t => 2 * t) t =
+    ∑ i with D.a i ≤ L, ∑ j, max (D.b j - L) 0 ^ 2 * D.J i j ^ 2
 error: build failed
 ```
 
 ## Lean output
 
 ```
-/home/runner/work/steklov-lean/steklov-lean/AxiomAudit.lean:1:0: error: object file '/home/runner/work/steklov-lean/steklov-lean/.lake/build/lib/lean/SteklovAudit/FiniteDomainPropagationAbstract.olean' of module SteklovAudit.FiniteDomainPropagationAbstract does not exist
+/home/runner/work/steklov-lean/steklov-lean/AxiomAudit.lean:1:0: error: object file '/home/runner/work/steklov-lean/steklov-lean/.lake/build/lib/lean/SteklovAudit/EdgeMomentum.olean' of module SteklovAudit.EdgeMomentum does not exist
 
 ```
