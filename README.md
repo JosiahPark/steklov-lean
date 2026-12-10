@@ -38,6 +38,8 @@ after every build and are the authority.
   Dirichlet-to-Neumann operator, which Lean has no definition of. The open gaps (7.2), (7.29),
   (7.38)/(7.45) and (9.1) are outside what this project proves.
 
+**Collocation (2026-12-10):** see [docs/collocation_gaps_2026-12-10.md](docs/collocation_gaps_2026-12-10.md) for the supporting modules already formalized toward each gap, the blockers, and the logical dependence (7.2) ⇒ (7.29). **Priority:** proving the finite-domain propagation theorem (9.1) is now emphasized as the key remaining analytic step that feeds H5/H6; it requires introducing continuum microlocal tools (pseudodifferential calculus, bicharacteristic flow, Mourre estimates, finite-speed propagation) currently absent from the project.
+
 ## Inputs of Theorem 11.1 still to prove (0 of 6 done)
 
 | Input | Paper | Statement | Lean work that reduces it |
