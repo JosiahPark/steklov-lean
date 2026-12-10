@@ -1,6 +1,6 @@
 # Lean verification status: FAIL
 
-Checked 2026-12-10 22:18 UTC at commit `9a220311f789`. Last passing commit: `6202e3973e21`.
+Checked 2026-12-10 22:28 UTC at commit `b1ff2ef22a52`. Last passing commit: `43e8753679fb`.
 
 Library declarations checked: 0 of 1485 theorems compile with only Lean's standard axioms.
 
