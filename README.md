@@ -29,20 +29,11 @@ CI redraws the picture after every verification run (`tools/build_map.py`).
 The [interactive map](https://josiahpark.github.io/steklov-lean/docs/map/) lets you click a module to list
 its theorems, what each checks and where it sits in the paper.
 
-## What is and is not verified
+## Verification status
 
-The counts below are from the latest verification run (2026-12-10 03:41 UTC at commit `616fc7252873`) and the corresponding map build.
-[`verification/STATUS.md`](verification/STATUS.md) and [docs/map/README.md](docs/map/README.md) are regenerated
-after every build and are the authority.
+The December 10, 2026 audit (22:10 UTC) verified **1,483 of 1,483 theorems** using only Lean’s standard axioms. The dependency map classifies 286 results as direct proofs of paper steps and 69 as proofs from named analytic hypotheses. [Audited commit](https://github.com/JosiahPark/steklov-lean/commit/43e8753679fbb7f3b1b9d06454cfb192a5da9952) · [Verification report](verification/STATUS.md) · [Breakdown by module](docs/map/README.md)
 
-- **Library:** 1480 of 1480 theorems compile with only Lean's standard axioms, in the audited files
-  (`SteklovAudit.lean`, `SteklovAudit/` and `SteklovAudit/Foundations/`).
-- **As of the recent map build** (1480 theorems):
-  - 286 prove a step of the preprint outright.
-  - 69 prove a step from the paper's analytic estimates, taken as named hypotheses.
-  - 1125 are supporting lemmas. Several modules are deliberate obstructions: counterexamples showing what a
-    uniform estimate cannot follow from.
-- Detailed breakdown by paper section (modules; outright / conditional / supporting theorems) is maintained in [docs/map/README.md](docs/map/README.md).
+The latest addition proves that localizing a finite matrix by an orthogonal projection preserves its squared Hilbert–Schmidt upper bound. It also proves a scalar cumulative error is `o(L)` under a vanishing-tail hypothesis. The continuum estimates (7.2) and (7.29) remain open for the tetrahedron operator. [IntegratedHSTransfer.lean](SteklovAudit/IntegratedHSTransfer.lean)
 
 - **Not checked: the main theorem.** Theorem 11.1 is proved in Lean only from six named hypotheses H1–H6
   (`SteklovAudit/MainConditional.lean`). None of them is proved for the tetrahedron's
@@ -65,8 +56,7 @@ after every build and are the authority.
 Current work targets H5, the edge part: the H5 modules in §11 test which rows of its input table are
 needed and which are independent. See [`ROADMAP.md`](ROADMAP.md), sections F and G.
 
-Recent updates (the table covers earlier G items; every item through the current modules has compiled, 1480/1480 at the 2026-12-10
-03:41 UTC build; none proves H5 or any other input):
+Selected earlier H5 results are listed below.
 
 | Items | Modules | What they add to H5 |
 |---|---|---|
