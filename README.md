@@ -6,7 +6,7 @@ GitHub Actions rebuilds it and audits its axioms on every push, and every 6 hour
 
 ---
 
-# **DEPENDENCY: (9.1) MUST BE PROVED FOR THE MAIN THEOREM**
+### **DEPENDENCY: (9.1) MUST BE PROVED FOR THE MAIN THEOREM**
 
 **The finite-domain propagation theorem (9.1) is the key open analytic gap.**  
 It is required to feed H5 (edge) and H6 (face) of Theorem 11.1 / (11.4).  
