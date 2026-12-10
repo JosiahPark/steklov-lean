@@ -4,6 +4,17 @@ This Lean 4 + Mathlib (v4.35.0) project formalizes the checkable lemmas behind
 "Edge spectral invariants and second-order Steklov asymptotics for the regular tetrahedron".
 GitHub Actions rebuilds it and audits its axioms on every push, and every 6 hours as a safety check.
 
+---
+
+# **DEPENDENCY: (9.1) MUST BE PROVED FOR THE MAIN THEOREM**
+
+**The finite-domain propagation theorem (9.1) is the key open analytic gap.**  
+It is required to feed H5 (edge) and H6 (face) of Theorem 11.1 / (11.4).  
+Proving (9.1) requires continuum microlocal tools (pseudodifferential calculus, bicharacteristic flow, Mourre estimates, finite-speed propagation / upper-locality) that are not yet in the Lean formalization.  
+See [docs/collocation_gaps_2026-12-10.md](docs/collocation_gaps_2026-12-10.md) for the full collocation of open gaps (7.2), (7.29), (7.38)/(7.45), (9.1).
+
+---
+
 ## Dependency map
 
 ![Dependency map of the verified Lean modules](docs/map/map.svg)
