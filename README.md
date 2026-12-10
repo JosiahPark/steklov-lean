@@ -1,6 +1,6 @@
 # Steklov tetrahedron: Lean verification
 
-This Lean 4 + Mathlib (v4.35.0) project formalizes the checkable lemmas behind
+This Lean 4 + Mathlib (v4.36.0) project formalizes the checkable lemmas behind
 "Edge spectral invariants and second-order Steklov asymptotics for the regular tetrahedron".
 GitHub Actions rebuilds it and audits its axioms on every push, and every 6 hours as a safety check.
 
