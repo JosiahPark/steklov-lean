@@ -1,8 +1,8 @@
 # Lean verification status: PASS
 
-Checked 2026-12-10 18:56 UTC at commit `6202e3973e21`. Last passing commit: `6202e3973e21`.
+Checked 2026-12-10 22:10 UTC at commit `43e8753679fb`. Last passing commit: `43e8753679fb`.
 
-Library declarations checked: 1480 of 1480 theorems compile with only Lean's standard axioms.
+Library declarations checked: 1483 of 1483 theorems compile with only Lean's standard axioms.
 
 Ledger inputs proved for the actual operator: 0 of 6. The other inputs are named hypotheses; the two counts are separate.
 
@@ -19,7 +19,7 @@ Named hypotheses behind the conditional main theorem (`MainConditional.lean`): 6
 - H5 edge: (11.3), fed by (7.29), (7.38)/(7.45), (9.1).
 - H6 face: Lemma 7.4 with Section 10.2.
 
-Modules audited: 251 files; files declaring theorems but with 0 audited declarations: none
+Modules audited: 252 files; files declaring theorems but with 0 audited declarations: none
 
 Escape hatches (sorry, admit, axiom, maxHeartbeats, native_decide, unsafe, opaque): none
 
@@ -1081,6 +1081,9 @@ Tautologies (proof is one of the theorem's own hypotheses): none
 | IdentificationBudgetData.lean | `SteklovAudit.AbstractTransfer.budget_bound` | verified (standard axioms only) |
 | IdentificationBudgetData.lean | `SteklovAudit.AbstractTransfer.defect_terms_nonneg` | verified (standard axioms only) |
 | IdentificationBudgetData.lean | `SteklovAudit.AbstractTransfer.signed_trace_cancels` | verified (standard axioms only) |
+| IntegratedHSTransfer.lean | `SteklovAudit.IntegratedHSTransfer.localized_from_growth` | verified (standard axioms only) |
+| IntegratedHSTransfer.lean | `SteklovAudit.IntegratedHSTransfer.cumulative_oL_from_localized_and_tail` | verified (standard axioms only) |
+| IntegratedHSTransfer.lean | `SteklovAudit.IntegratedHSTransfer.abstract_72_to_729` | verified (standard axioms only) |
 | LeakageLayerCake.lean | `SteklovAudit.LeakageLayerCake.leakage_gap` | verified (standard axioms only) |
 | LeakageLayerCake.lean | `SteklovAudit.LeakageLayerCake.layer_cake_sq` | verified (standard axioms only) |
 | LeakageLayerCake.lean | `SteklovAudit.LeakageLayerCake.indicator_integrable` | verified (standard axioms only) |

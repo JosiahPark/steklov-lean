@@ -1,15 +1,15 @@
 {
-  "checked_at": "2026-12-10 18:56 UTC",
+  "checked_at": "2026-12-10 22:10 UTC",
   "lean_exit_code": 0,
-  "commit": "6202e3973e21022df8cc09f3479eed91fe134d1b",
-  "last_passing_commit": "6202e3973e21022df8cc09f3479eed91fe134d1b",
-  "library_declarations_checked": 1480,
-  "library_declarations": 1480,
+  "commit": "43e8753679fbb7f3b1b9d06454cfb192a5da9952",
+  "last_passing_commit": "43e8753679fbb7f3b1b9d06454cfb192a5da9952",
+  "library_declarations_checked": 1483,
+  "library_declarations": 1483,
   "ledger_inputs_proved_for_operator": 0,
   "ledger_inputs": 6,
   "build_errors": [],
-  "theorems": 1480,
-  "verified": 1480,
+  "theorems": 1483,
+  "verified": 1483,
   "problems": [],
   "modules_audited": [
     {
@@ -861,6 +861,11 @@
       "file": "IdentificationBudgetData.lean",
       "declared": 4,
       "audited": 4
+    },
+    {
+      "file": "IntegratedHSTransfer.lean",
+      "declared": 3,
+      "audited": 3
     },
     {
       "file": "LeakageLayerCake.lean",
@@ -11794,6 +11799,36 @@
     {
       "file": "IdentificationBudgetData.lean",
       "theorem": "SteklovAudit.AbstractTransfer.signed_trace_cancels",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "IntegratedHSTransfer.lean",
+      "theorem": "SteklovAudit.IntegratedHSTransfer.localized_from_growth",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "IntegratedHSTransfer.lean",
+      "theorem": "SteklovAudit.IntegratedHSTransfer.cumulative_oL_from_localized_and_tail",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "IntegratedHSTransfer.lean",
+      "theorem": "SteklovAudit.IntegratedHSTransfer.abstract_72_to_729",
       "axioms": [
         "propext",
         "Classical.choice",
