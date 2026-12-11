@@ -18,6 +18,9 @@ See [docs/collocation_gaps_2026-12-10.md](docs/collocation_gaps_2026-12-10.md) f
 ## Dependency map
 
 ![Dependency map of the verified Lean modules](docs/map/map.svg)
+![Steklov Lean map (build 2026-11-18, 964/964 theorems pass)](steklov-lean-map.png)
+
+> **Temporary issue:** Lean 4.37 build error. The map above is from an earlier successful build (2026-11-18). See the open issue for details.
 
 Each box is a Lean module, placed in the section of the paper it formalizes. Its bar splits its theorems
 into green (paper step, outright), amber (paper step, from named hypotheses) and grey (supporting). Lines
