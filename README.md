@@ -31,7 +31,7 @@ its theorems, what each checks and where it sits in the paper.
 
 ## Verification status
 
-The December 10, 2026 audit (22:10 UTC) verified **1,483 of 1,483 theorems** using only Lean’s standard axioms. The dependency map classifies 286 results as direct proofs of paper steps and 69 as proofs from named analytic hypotheses. [Audited commit](https://github.com/JosiahPark/steklov-lean/commit/43e8753679fbb7f3b1b9d06454cfb192a5da9952) · [Verification report](verification/STATUS.md) · [Breakdown by module](docs/map/README.md)
+The December 10, 2026 audit (22:10 UTC) verified **1,480 of 1,480 theorems** using only Lean’s standard axioms. The dependency map classifies 286 results as direct proofs of paper steps and 69 as proofs from named analytic hypotheses. [Audited commit](https://github.com/JosiahPark/steklov-lean/commit/43e8753679fbb7f3b1b9d06454cfb192a5da9952) · [Verification report](verification/STATUS.md) · [Breakdown by module](docs/map/README.md)
 
 The latest addition proves that localizing a finite matrix by an orthogonal projection preserves its squared Hilbert–Schmidt upper bound. It also proves a scalar cumulative error is `o(L)` under a vanishing-tail hypothesis. The continuum estimates (7.2) and (7.29) remain open for the tetrahedron operator. [IntegratedHSTransfer.lean](SteklovAudit/IntegratedHSTransfer.lean)
 
