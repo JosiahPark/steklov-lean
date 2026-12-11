@@ -2,7 +2,7 @@
 
 Checked 2026-12-10 05:44 UTC at commit `4028b3e6c96d`. Last passing commit: `4028b3e6c96d`.
 
-Library declarations checked: 1480 of 1480 theorems compile with only Lean's standard axioms.
+Library declarations checked: 1483 of 1483 theorems compile with only Lean's standard axioms.
 
 Ledger inputs proved for the actual operator: 0 of 6. The other inputs are named hypotheses; the two counts are separate.
 
