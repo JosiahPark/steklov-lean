@@ -15,6 +15,8 @@ what it does NOT prove, and uses no `sorry`, `axiom` or other escape hatch.
 
 The December 11 audit at [`b08f612af772`](https://github.com/JosiahPark/steklov-lean/commit/b08f612af772870fda261c331e889cf7b6c1fd80) stopped before checking any of the 1,485 declarations. `FiniteDomainPropagationAbstract.lean` imports the missing module `SteklovAudit.Section9ScaleBudget`. The last passing audit was at [`43e8753679fb`](https://github.com/JosiahPark/steklov-lean/commit/43e8753679fbb7f3b1b9d06454cfb192a5da9952). See the [current audit](verification/STATUS.md).
 
+The next repair is in [the propagation module](SteklovAudit/FiniteDomainPropagationAbstract.lean): remove the missing import and prove its weighted geometric-sum bound for real `C ≥ 0` and `0 ≤ r < 1`. The existing [scale-budget lemma](SteklovAudit.lean) bounds an unweighted sum for rational `r`. Check the repair with `lake build` and the axiom audit. The [front-page map](README.md#dependency-map) shows the last passing classifications; restoring those colors changes no theorem status. The continuum propagation estimate (9.1) remains open.
+
 The [toolchain on main](lean-toolchain) currently pins Lean 4.35.0. The upgrade history is in [the 4.36 PR](https://github.com/JosiahPark/steklov-lean/pull/3) and [the 4.37.0-rc2 PR](https://github.com/JosiahPark/steklov-lean/pull/4). Confirm support for either version with a passing build and axiom audit at its matching pin.
 
 ## A. Checklist for Lemma 7.1' (uniform localized Hilbert–Schmidt bound)
