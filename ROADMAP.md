@@ -11,6 +11,12 @@ fixing it is the next item. Never redo a `[~]` item from scratch.
 Every new file goes in `SteklovAudit/`, starts with `import Mathlib`, states in its docstring
 what it does NOT prove, and uses no `sorry`, `axiom` or other escape hatch.
 
+## Toolchain and verification status
+
+The December 11 audit at [`b08f612af772`](https://github.com/JosiahPark/steklov-lean/commit/b08f612af772870fda261c331e889cf7b6c1fd80) stopped before checking any of the 1,485 declarations. `FiniteDomainPropagationAbstract.lean` imports the missing module `SteklovAudit.Section9ScaleBudget`. The last passing audit was at [`43e8753679fb`](https://github.com/JosiahPark/steklov-lean/commit/43e8753679fbb7f3b1b9d06454cfb192a5da9952). See the [current audit](verification/STATUS.md).
+
+The [toolchain on main](lean-toolchain) currently pins Lean 4.35.0. The upgrade history is in [the 4.36 PR](https://github.com/JosiahPark/steklov-lean/pull/3) and [the 4.37.0-rc2 PR](https://github.com/JosiahPark/steklov-lean/pull/4). Confirm support for either version with a passing build and axiom audit at its matching pin.
+
 ## A. Checklist for Lemma 7.1' (uniform localized Hilbert–Schmidt bound)
 
 The written proof is in the Claude Doc "Uniform localized Hilbert–Schmidt bound (7.2')".
