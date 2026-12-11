@@ -94,8 +94,8 @@ theorem beta_integrable (q : ℝ) (hq : 0 < q) (hq1 : q ≤ 1) :
   have hg : IntervalIntegrable (fun x : ℝ => (1 / 2 : ℝ) ^ (q - 1) * (x ^ (q - 1) + (1 - x) ^ (q - 1)))
       volume 0 1 := (h1.add h2).const_mul _
   refine hg.mono_fun ?_ ?_
-  · exact ((measurable_id.pow_const _).mul ((measurable_const.sub measurable_id).pow_const _))
-      |>.aestronglyMeasurable
+  · apply Measurable.aestronglyMeasurable
+    fun_prop
   · rw [Set.uIoc_of_le zero_le_one]
     refine ae_restrict_of_forall_mem measurableSet_Ioc fun x hx => ?_
     have hx0 : 0 < x := hx.1

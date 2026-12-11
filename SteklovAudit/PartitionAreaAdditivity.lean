@@ -42,7 +42,7 @@ theorem integral_one_eq [IsFiniteMeasure μ] :
 theorem sum_integral_weights {J : Type*} [Fintype J] [IsFiniteMeasure μ]
     (w : J → X → ℝ) (hsum : ∀ x, ∑ j, w j x = 1) (hint : ∀ j, Integrable (w j) μ) :
     ∑ j, ∫ x, w j x ∂μ = (μ Set.univ).toReal := by
-  have h := integral_finset_sum (μ := μ) Finset.univ
+  have h := integral_finsetSum (μ := μ) Finset.univ
     (fun j (_ : j ∈ Finset.univ) => hint j)
   calc ∑ j, ∫ x, w j x ∂μ = ∫ x, ∑ j, w j x ∂μ := h.symm
     _ = ∫ _x, (1 : ℝ) ∂μ := by
