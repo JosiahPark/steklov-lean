@@ -85,7 +85,7 @@ aside .area{color:var(--muted);font-size:12px;margin-bottom:10px}
   <div>
     <h1>Steklov Lean Map</h1>
     <div class="sub">Every module of github.com/JosiahPark/steklov-lean placed in the section of the tetrahedron preprint it formalizes. Lines are uses between theorems in different modules. The right-hand spine shows how Theorem 11.1 is assembled and which inputs are still unproved.</div>
-    <div class="audit-view"><strong id="audit-label"></strong> · <span id="built"></span><br><a id="audit-switch"></a></div>
+    <div class="audit-view"><strong id="audit-label"></strong> · <span id="built"></span><br><a id="audit-switch"></a> · <a href="https://github.com/JosiahPark/steklov-lean/blob/main/verification/STATUS.md">Current CI report</a></div>
   </div>
   <div class="stats" id="stats"></div>
 </header>
@@ -108,11 +108,11 @@ const snapshot = __SNAPSHOT__;
 const view = new URLSearchParams(location.search).get("view");
 const showSnapshot = view === "snapshot" || (view !== "latest" && latest.ver < latest.total);
 const DATA = showSnapshot ? snapshot : latest;
-document.getElementById("audit-label").textContent = showSnapshot ? "December 10 passing audit" : "Latest audit";
+document.getElementById("audit-label").textContent = showSnapshot ? "December 10 passing audit" : "Latest mapped audit";
 const switchLink = document.getElementById("audit-switch");
 switchLink.href = showSnapshot ? "?view=latest" : "?view=snapshot";
 switchLink.textContent = showSnapshot
-  ? `View latest audit (${latest.ver}/${latest.total} verified)`
+  ? `View latest mapped audit (${latest.ver}/${latest.total} verified)`
   : "View December 10 passing audit";
 const L = DATA.layout, NS = "http://www.w3.org/2000/svg";
 const svg = document.getElementById("map");
