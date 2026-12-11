@@ -337,6 +337,7 @@ def main():
     key = hashlib.sha256(json.dumps(data, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
     data["build"] = st.get("checked_at", "")
     html = (MAP / "template.html").read_text().replace("__DATA__", json.dumps(data, ensure_ascii=False))
+    html = html.replace("__SNAPSHOT__", (MAP / "audit-2026-12-10.json").read_text().strip())
     (MAP / "index.html").write_text(html)
     (MAP / "map.svg").write_text(render_svg(data) + "\n")
     (MAP / "README.md").write_text(render_readme(data))
