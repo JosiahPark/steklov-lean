@@ -1,8 +1,8 @@
 # Lean verification status: FAIL
 
-Checked 2026-12-11 15:49 UTC at commit `97ab4cfd3281`. Last passing commit: `43e8753679fb`.
+Checked 2026-12-11 16:14 UTC at commit `b3ff9a02998f`. Last passing commit: `43e8753679fb`.
 
-Library declarations checked: 0 of 1485 theorems compile with only Lean's standard axioms.
+Library declarations checked: 0 of 1490 theorems compile with only Lean's standard axioms.
 
 Ledger inputs proved for the actual operator: 0 of 6. The other inputs are named hypotheses; the two counts are separate.
 
@@ -19,7 +19,7 @@ Named hypotheses behind the conditional main theorem (`MainConditional.lean`): 6
 - H5 edge: (11.3), fed by (7.29), (7.38)/(7.45), (9.1).
 - H6 face: Lemma 7.4 with Section 10.2.
 
-Modules audited: 253 files; files declaring theorems but with 0 audited declarations: 252 FOUND
+Modules audited: 254 files; files declaring theorems but with 0 audited declarations: 253 FOUND
   - SteklovAudit.lean
   - AbstractHSDefect.lean
   - AbstractHSDefectClosed.lean
@@ -220,6 +220,7 @@ Modules audited: 253 files; files declaring theorems but with 0 audited declarat
   - RieszMeans.lean
   - RightAngleCalibration.lean
   - RpowScale.lean
+  - SaturationExample.lean
   - ScalingLaw.lean
   - Section11AllFixedScales.lean
   - Section11ApproximateFixedScales.lean
@@ -1516,6 +1517,11 @@ Tautologies (proof is one of the theorem's own hypotheses): none
 | RpowScale.lean | `SteklovAudit.RpowScale.eventually_rpow_neg_le` | NOT CHECKED (name not found by Lean) |
 | RpowScale.lean | `SteklovAudit.RpowScale.hs_term_littleO` | NOT CHECKED (name not found by Lean) |
 | RpowScale.lean | `SteklovAudit.RpowScale.sharp_law_transfer_rpow` | NOT CHECKED (name not found by Lean) |
+| SaturationExample.lean | `SteklovAudit.SaturationExample.P2_idempotent` | NOT CHECKED (name not found by Lean) |
+| SaturationExample.lean | `SteklovAudit.SaturationExample.P2_symmetric` | NOT CHECKED (name not found by Lean) |
+| SaturationExample.lean | `SteklovAudit.SaturationExample.K_sat_growth` | NOT CHECKED (name not found by Lean) |
+| SaturationExample.lean | `SteklovAudit.SaturationExample.sat_localized` | NOT CHECKED (name not found by Lean) |
+| SaturationExample.lean | `SteklovAudit.SaturationExample.sat_feeds_cumulative` | NOT CHECKED (name not found by Lean) |
 | ScalingLaw.lean | `SteklovAudit.ScalingLaw.weyl_scale` | NOT CHECKED (name not found by Lean) |
 | ScalingLaw.lean | `SteklovAudit.ScalingLaw.law_rescale` | NOT CHECKED (name not found by Lean) |
 | ScalingLaw.lean | `SteklovAudit.ScalingLaw.law_scaling` | NOT CHECKED (name not found by Lean) |
@@ -1772,6 +1778,15 @@ error: SteklovAudit: some modules have bad imports or could not be read
 error: no such file or directory (error code: 2)
   file: /home/runner/work/steklov-lean/steklov-lean/SteklovAudit/Section9ScaleBudget.lean
 error: SteklovAudit/FiniteDomainPropagationAbstract.lean: bad import 'SteklovAudit.Section9ScaleBudget'
+error: SteklovAudit/SaturationExample.lean:42:2: not a positivity goal
+error: SteklovAudit/SaturationExample.lean:52:32: Application type mismatch: The argument
+  heq
+has type
+  ∑ i, ∑ j, K_sat C L i j ^ 2 = C * (1 + L) ^ 2
+but is expected to have type
+  C * (1 + L) ^ 2 = K_sat C L 0 0 ^ 2 + K_sat C L 0 1 ^ 2 + (K_sat C L 1 0 ^ 2 + K_sat C L 1 1 ^ 2)
+in the application
+  le_of_eq heq
 error: build failed
 ```
 

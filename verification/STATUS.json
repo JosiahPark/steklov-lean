@@ -1,19 +1,21 @@
 {
-  "checked_at": "2026-12-11 15:49 UTC",
+  "checked_at": "2026-12-11 16:14 UTC",
   "lean_exit_code": 1,
-  "commit": "97ab4cfd32813011920e6867db37f130ac2faa17",
+  "commit": "b3ff9a02998feb0d58dec197d2ecbdeb18d2e928",
   "last_passing_commit": "43e8753679fbb7f3b1b9d06454cfb192a5da9952",
   "library_declarations_checked": 0,
-  "library_declarations": 1485,
+  "library_declarations": 1490,
   "ledger_inputs_proved_for_operator": 0,
   "ledger_inputs": 6,
   "build_errors": [
     "error: SteklovAudit: some modules have bad imports or could not be read",
     "error: no such file or directory (error code: 2)",
     "error: SteklovAudit/FiniteDomainPropagationAbstract.lean: bad import 'SteklovAudit.Section9ScaleBudget'",
+    "error: SteklovAudit/SaturationExample.lean:42:2: not a positivity goal",
+    "error: SteklovAudit/SaturationExample.lean:52:32: Application type mismatch: The argument",
     "error: build failed"
   ],
-  "theorems": 1485,
+  "theorems": 1490,
   "verified": 0,
   "problems": [
     "SteklovAudit.tetra_face_count",
@@ -1253,6 +1255,11 @@
     "SteklovAudit.RpowScale.eventually_rpow_neg_le",
     "SteklovAudit.RpowScale.hs_term_littleO",
     "SteklovAudit.RpowScale.sharp_law_transfer_rpow",
+    "SteklovAudit.SaturationExample.P2_idempotent",
+    "SteklovAudit.SaturationExample.P2_symmetric",
+    "SteklovAudit.SaturationExample.K_sat_growth",
+    "SteklovAudit.SaturationExample.sat_localized",
+    "SteklovAudit.SaturationExample.sat_feeds_cumulative",
     "SteklovAudit.ScalingLaw.weyl_scale",
     "SteklovAudit.ScalingLaw.law_rescale",
     "SteklovAudit.ScalingLaw.law_scaling",
@@ -1701,6 +1708,7 @@
     "module with theorems but 0 audited declarations: RieszMeans.lean",
     "module with theorems but 0 audited declarations: RightAngleCalibration.lean",
     "module with theorems but 0 audited declarations: RpowScale.lean",
+    "module with theorems but 0 audited declarations: SaturationExample.lean",
     "module with theorems but 0 audited declarations: ScalingLaw.lean",
     "module with theorems but 0 audited declarations: Section11AllFixedScales.lean",
     "module with theorems but 0 audited declarations: Section11ApproximateFixedScales.lean",
@@ -2761,6 +2769,11 @@
       "audited": 0
     },
     {
+      "file": "SaturationExample.lean",
+      "declared": 5,
+      "audited": 0
+    },
+    {
       "file": "ScalingLaw.lean",
       "declared": 5,
       "audited": 0
@@ -3222,6 +3235,7 @@
     "RieszMeans.lean",
     "RightAngleCalibration.lean",
     "RpowScale.lean",
+    "SaturationExample.lean",
     "ScalingLaw.lean",
     "Section11AllFixedScales.lean",
     "Section11ApproximateFixedScales.lean",
@@ -10707,6 +10721,36 @@
     {
       "file": "RpowScale.lean",
       "theorem": "SteklovAudit.RpowScale.sharp_law_transfer_rpow",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "SaturationExample.lean",
+      "theorem": "SteklovAudit.SaturationExample.P2_idempotent",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "SaturationExample.lean",
+      "theorem": "SteklovAudit.SaturationExample.P2_symmetric",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "SaturationExample.lean",
+      "theorem": "SteklovAudit.SaturationExample.K_sat_growth",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "SaturationExample.lean",
+      "theorem": "SteklovAudit.SaturationExample.sat_localized",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "SaturationExample.lean",
+      "theorem": "SteklovAudit.SaturationExample.sat_feeds_cumulative",
       "axioms": null,
       "status": "NOT CHECKED (name not found by Lean)"
     },
