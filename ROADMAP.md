@@ -17,6 +17,10 @@ The December 11 audit at [`b08f612af772`](https://github.com/JosiahPark/steklov-
 
 The [toolchain on main](lean-toolchain) currently pins Lean 4.35.0. The upgrade history is in [the 4.36 PR](https://github.com/JosiahPark/steklov-lean/pull/3) and [the 4.37.0-rc2 PR](https://github.com/JosiahPark/steklov-lean/pull/4). Confirm support for either version with a passing build and axiom audit at its matching pin.
 
+**Next build repair.** The scale-budget results already appear in [the consolidated module](SteklovAudit.lean). Its `geometric_scale_budget` bounds an unweighted sum over rational ratios. The [propagation module](SteklovAudit/FiniteDomainPropagationAbstract.lean) needs a bound on a sum weighted by `C` for real ratios. Repair the import and prove the weighted real bound with the existing hypotheses. Then run `lake build` and `python3 axiom_audit.py` on the pinned toolchain before recording a pass.
+
+**Reading the maps.** The [November 18 snapshot](steklov-lean-map.png) records 964/964 verified. The December 10 passing audit covered 1,483/1,483. The [CI map](docs/map/README.md) uses the current audit and the [paper-step classifications](docs/map/paper_map.json); CI regenerates it after verification. The scale-budget repair concerns a finite sum. The continuum propagation estimate (9.1) and the six operator hypotheses of Theorem 11.1 remain open.
+
 ## A. Checklist for Lemma 7.1' (uniform localized Hilbert–Schmidt bound)
 
 The written proof is in the Claude Doc "Uniform localized Hilbert–Schmidt bound (7.2')".

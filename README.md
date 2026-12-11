@@ -17,10 +17,13 @@ See [docs/collocation_gaps_2026-12-10.md](docs/collocation_gaps_2026-12-10.md) f
 
 ## Dependency map
 
-![Dependency map of the verified Lean modules](docs/map/map.svg)
-![Steklov Lean map (build 2026-11-18, 964/964 theorems pass)](steklov-lean-map.png)
+**Current CI map.** The December 11 audit on Lean 4.35.0 stopped at a missing import before checking any of the 1,485 declarations. The grey bars reflect this failed run. [Audit report](verification/STATUS.md) · [Build repair on the roadmap](ROADMAP.md#toolchain-and-verification-status)
 
-> **Temporary issue:** Lean 4.37 build error. The map above is from an earlier successful build (2026-11-18). See the closed issue for details.
+![Dependency map generated from the failed verification run](docs/map/map.svg)
+
+**Historical comparison.** The November 18 snapshot shows 964 of 964 theorems passing. Green marks direct proofs of paper steps and amber marks proofs from named hypotheses.
+
+![Dependency map from the passing November 18 build](steklov-lean-map.png)
 
 Each box is a Lean module, placed in the section of the paper it formalizes. Its bar splits its theorems
 into green (paper step, outright), amber (paper step, from named hypotheses) and grey (supporting). Lines
@@ -34,7 +37,7 @@ its theorems, what each checks and where it sits in the paper.
 
 ## Verification status
 
-The December 10, 2026 audit (22:10 UTC) verified **1,483 of 1,483 theorems** using only Lean’s standard axioms. The dependency map classifies 286 results as direct proofs of paper steps and 69 as proofs from named analytic hypotheses. [Audited commit](https://github.com/JosiahPark/steklov-lean/commit/43e8753679fbb7f3b1b9d06454cfb192a5da9952) · [Verification report](verification/STATUS.md) · [Breakdown by module](docs/map/README.md)
+The last passing audit, on December 10, 2026, (22:10 UTC) verified **1,483 of 1,483 theorems** using only Lean’s standard axioms. That build’s dependency map classified 286 results as direct proofs of paper steps and 69 as proofs from named analytic hypotheses. [Audited commit](https://github.com/JosiahPark/steklov-lean/commit/43e8753679fbb7f3b1b9d06454cfb192a5da9952) · [Verification report](verification/STATUS.md) · [Breakdown by module](docs/map/README.md)
 
 The latest addition proves that localizing a finite matrix by an orthogonal projection preserves its squared Hilbert–Schmidt upper bound. It also proves a scalar cumulative error is `o(L)` under a vanishing-tail hypothesis. The continuum estimates (7.2) and (7.29) remain open for the tetrahedron operator. [IntegratedHSTransfer.lean](SteklovAudit/IntegratedHSTransfer.lean)
 
