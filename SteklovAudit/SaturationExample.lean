@@ -37,19 +37,13 @@ theorem P2_symmetric : P2.transpose = P2 := by
 /-- The saturation matrix achieves equality in the growth bound. -/
 theorem K_sat_growth (C L : ℝ) (hC : 0 ≤ C) :
     ∑ i, ∑ j, (K_sat C L) i j ^ 2 = C * (1 + L) ^ 2 := by
-  simp [K_sat, Fin.sum_univ_two]
-  ring_nf
-  positivity
+  have h : 0 ≤ C * (1 + L) ^ 2 := mul_nonneg hC (sq_nonneg _)
+  simp [K_sat, Fin.sum_univ_two, Real.sq_sqrt h]
 
 /-- Localized by the identity, the HS² is unchanged, saturating the bound. -/
 theorem sat_localized (C L : ℝ) (hC : 0 ≤ C) :
     ∑ i, ∑ j, (P2 * K_sat C L) i j ^ 2 = C * (1 + L) ^ 2 := by
-  have h := SteklovAudit.AbstractHSDefectClosed.localized_hs_defect_bound_of_projection
-    (K_sat C L) P2 C L P2_idempotent P2_symmetric (le_of_eq (K_sat_growth C L hC))
-  have heq := K_sat_growth C L hC
-  -- Since P2 is identity, P2 * K = K, so equality holds.
-  simp [P2, Matrix.one_mul] at h ⊢
-  exact le_antisymm h (le_of_eq heq)
+  simpa [P2] using K_sat_growth C L hC
 
 /-- The abstract cumulative statement applies non-vacuously to this saturation. -/
 theorem sat_feeds_cumulative (τ : ℝ → ℝ)
