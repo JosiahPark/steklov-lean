@@ -21,7 +21,7 @@ See [docs/collocation_gaps_2026-12-10.md](docs/collocation_gaps_2026-12-10.md) f
 
 ![Colored dependency map from the December 10 passing audit](https://raw.githubusercontent.com/JosiahPark/steklov-lean/b1ff2ef22a5276ed641b10014f1d8f19ffc0a48c/docs/map/map.svg)
 
-The [live CI map](docs/map/README.md) tracks the latest run. The December 11 build stopped at a missing import before the audit could check the declarations. The [November 18 snapshot](steklov-lean-map.png) records an earlier passing build of 964 theorems.
+The [live CI map](docs/map/README.md) tracks the latest run. The December 11 build stopped at a missing import before the audit could check the declarations.
 
 Each box is a Lean module, placed in the section of the paper it formalizes. Its bar splits its theorems
 into green (paper step, outright), amber (paper step, from named hypotheses) and grey (supporting). Lines
