@@ -35,7 +35,7 @@ theorem sum_weights_integral (φk : X → ℝ) (w : J → X → ℝ)
     (hsum : ∀ x, ∑ j, w j x = 1)
     (hint : ∀ j, Integrable (fun x => w j x * φk x ^ 2) μ) :
     ∑ j, ∫ x, w j x * φk x ^ 2 ∂μ = ∫ x, φk x ^ 2 ∂μ := by
-  have h := integral_finset_sum (μ := μ) Finset.univ
+  have h := integral_finsetSum (μ := μ) Finset.univ
     (fun j (_ : j ∈ Finset.univ) => hint j)
   calc ∑ j, ∫ x, w j x * φk x ^ 2 ∂μ = ∫ x, ∑ j, w j x * φk x ^ 2 ∂μ := h.symm
     _ = ∫ x, φk x ^ 2 ∂μ := by
