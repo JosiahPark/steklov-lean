@@ -22,21 +22,21 @@ namespace SteklovAudit.AbstractMourreFinite
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
 /-- Squared Euclidean norm of a real vector. -/
-def normSq (ψ : Fin n → ℝ) : ℝ := ∑ i, ψ i ^ 2
+def normSq (ψ : n → ℝ) : ℝ := ∑ i, ψ i ^ 2
 
 /-- Quadratic form (expectation) of a real matrix. -/
-def expectation (M : Matrix n n ℝ) (ψ : Fin n → ℝ) : ℝ :=
+def expectation (M : Matrix n n ℝ) (ψ : n → ℝ) : ℝ :=
   ∑ i, ∑ j, ψ i * M i j * ψ j
 
 /-- Named positive-commutator hypothesis: the quadratic form of the commutator
     is at least θ times the squared norm. -/
 def HasPositiveCommutator (H A : Matrix n n ℝ) (θ : ℝ) : Prop :=
-  ∀ ψ : Fin n → ℝ, expectation (H * A - A * H) ψ ≥ θ * normSq ψ
+  ∀ ψ : n → ℝ, expectation (H * A - A * H) ψ ≥ θ * normSq ψ
 
 /-- The abstract Mourre lower bound is preserved under scaling of the state. -/
 theorem positive_commutator_homogeneous
     (H A : Matrix n n ℝ) (θ : ℝ) (h : HasPositiveCommutator H A θ)
-    (ψ : Fin n → ℝ) (c : ℝ) :
+    (ψ : n → ℝ) (c : ℝ) :
     expectation (H * A - A * H) (fun i => c * ψ i) ≥ θ * normSq (fun i => c * ψ i) := by
   have h' := h (fun i => c * ψ i)
   simpa [expectation, normSq, mul_assoc, mul_left_comm, mul_comm] using h'
@@ -51,7 +51,7 @@ theorem integrated_positive_rate
 /-- If the commutator is bounded below by θ > 0 on the unit sphere, then the
     formal Heisenberg derivative of the expectation is at least θ (abstract). -/
 theorem mourre_implies_positive_derivative
-    (H A : Matrix n n ℝ) (θ : ℝ) (ψ : Fin n → ℝ)
+    (H A : Matrix n n ℝ) (θ : ℝ) (ψ : n → ℝ)
     (hunit : normSq ψ = 1)
     (hmourre : HasPositiveCommutator H A θ) :
     expectation (H * A - A * H) ψ ≥ θ := by
@@ -60,9 +60,16 @@ theorem mourre_implies_positive_derivative
 
 /-- Concrete identity: the quadratic form of a commutator is antisymmetric. -/
 theorem commutator_quadratic_form_antisymmetric
-    (H A : Matrix n n ℝ) (ψ : Fin n → ℝ) :
+    (H A : Matrix n n ℝ) (ψ : n → ℝ) :
     expectation (H * A - A * H) ψ + expectation (A * H - H * A) ψ = 0 := by
-  simp [expectation]
+  unfold expectation
+  rw [← Finset.sum_add_distrib]
+  apply Finset.sum_eq_zero
+  intro i _
+  rw [← Finset.sum_add_distrib]
+  apply Finset.sum_eq_zero
+  intro j _
+  simp only [Matrix.sub_apply]
   ring
 
 end SteklovAudit.AbstractMourreFinite
