@@ -8,7 +8,7 @@ on:
     - cron: "40 */6 * * *"   # safety rebuild every 6 hours; pushes trigger a build immediately
 
 concurrency:
-  group: lean-verify
+  group: lean-verify-${{ github.ref }}
   cancel-in-progress: false
 
 permissions:

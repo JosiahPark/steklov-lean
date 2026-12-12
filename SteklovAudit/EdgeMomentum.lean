@@ -130,7 +130,7 @@ theorem edge_momentum (ξ : ℝ → ℝ) (hξ : IntegrableOn ξ (Ioi 0)) (φ : �
       simp only [hF, deriv_test φ hφ k b hb.ne']
   have hmeasG : Measurable fun p : ℝ × ℝ => deriv φ (p.1 / p.2) * (-(p.1 / p.2 ^ 2)) :=
     ((hφ.continuous_deriv le_rfl).measurable.comp (measurable_fst.div measurable_snd)).mul
-      ((measurable_fst.div (measurable_snd.pow_const 2)).neg)
+      (by fun_prop)
   have hmeas : AEStronglyMeasurable (Function.uncurry F)
       ((volume.restrict (Ioi (0:ℝ))).prod (volume.restrict (Ioi (0:ℝ)))) := by
     have hξ' : AEStronglyMeasurable (fun p : ℝ × ℝ => ξ p.2)
