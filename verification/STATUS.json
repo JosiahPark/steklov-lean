@@ -1,10 +1,10 @@
 {
-  "checked_at": "2026-12-12 16:21 UTC",
+  "checked_at": "2026-12-12 22:22 UTC",
   "lean_exit_code": 1,
-  "commit": "409da527b815f4b09af7772ead939332af074402",
+  "commit": "81a8e7101acf89a6661566811a74e4eaa014e0dd",
   "last_passing_commit": "22345f8322b4aa2572c6606d0aecfff95194fe4e",
   "library_declarations_checked": 0,
-  "library_declarations": 1498,
+  "library_declarations": 1502,
   "ledger_inputs_proved_for_operator": 0,
   "ledger_inputs": 6,
   "build_errors": [
@@ -17,7 +17,7 @@
     "error: SteklovAudit/AbstractMourreFinite.lean:64:73: unsolved goals",
     "error: build failed"
   ],
-  "theorems": 1498,
+  "theorems": 1502,
   "verified": 0,
   "problems": [
     "SteklovAudit.tetra_face_count",
@@ -234,6 +234,10 @@
     "SteklovAudit.AsymptoticTransfer.rpow_neg_small",
     "SteklovAudit.AsymptoticTransfer.defect_over_shift",
     "SteklovAudit.AsymptoticTransfer.asymptotic_transfer",
+    "SteklovAudit.ConcreteMourreExample.concrete_mourre_positive",
+    "SteklovAudit.ConcreteMourreExample.concrete_linear_growth",
+    "SteklovAudit.ConcreteMourreExample.discrete_escape_from_mourre",
+    "SteklovAudit.ConcreteMourreExample.concrete_feeds_multi_scale",
     "SteklovAudit.CountableCutoffTail.Cert.mass_nonneg",
     "SteklovAudit.CountableCutoffTail.Cert.moment_nonneg",
     "SteklovAudit.CountableCutoffTail.Cert.M_nonneg",
@@ -1534,6 +1538,7 @@
     "module with theorems but 0 audited declarations: AffineSpectralPassageFin.lean",
     "module with theorems but 0 audited declarations: AffineWitnessFromOperator.lean",
     "module with theorems but 0 audited declarations: AsymptoticTransfer.lean",
+    "module with theorems but 0 audited declarations: ConcreteMourreExample.lean",
     "module with theorems but 0 audited declarations: CountableCutoffTail.lean",
     "module with theorems but 0 audited declarations: Cumulative729Support.lean",
     "module with theorems but 0 audited declarations: CumulativeBudget.lean",
@@ -1853,6 +1858,11 @@
     {
       "file": "AsymptoticTransfer.lean",
       "declared": 5,
+      "audited": 0
+    },
+    {
+      "file": "ConcreteMourreExample.lean",
+      "declared": 4,
       "audited": 0
     },
     {
@@ -3073,6 +3083,7 @@
     "AffineSpectralPassageFin.lean",
     "AffineWitnessFromOperator.lean",
     "AsymptoticTransfer.lean",
+    "ConcreteMourreExample.lean",
     "CountableCutoffTail.lean",
     "Cumulative729Support.lean",
     "CumulativeBudget.lean",
@@ -4607,6 +4618,30 @@
     {
       "file": "AsymptoticTransfer.lean",
       "theorem": "SteklovAudit.AsymptoticTransfer.asymptotic_transfer",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "ConcreteMourreExample.lean",
+      "theorem": "SteklovAudit.ConcreteMourreExample.concrete_mourre_positive",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "ConcreteMourreExample.lean",
+      "theorem": "SteklovAudit.ConcreteMourreExample.concrete_linear_growth",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "ConcreteMourreExample.lean",
+      "theorem": "SteklovAudit.ConcreteMourreExample.discrete_escape_from_mourre",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "ConcreteMourreExample.lean",
+      "theorem": "SteklovAudit.ConcreteMourreExample.concrete_feeds_multi_scale",
       "axioms": null,
       "status": "NOT CHECKED (name not found by Lean)"
     },

@@ -1,8 +1,8 @@
 # Lean verification status: FAIL
 
-Checked 2026-12-12 16:21 UTC at commit `409da527b815`. Last passing commit: `22345f8322b4`.
+Checked 2026-12-12 22:22 UTC at commit `81a8e7101acf`. Last passing commit: `22345f8322b4`.
 
-Library declarations checked: 0 of 1498 theorems compile with only Lean's standard axioms.
+Library declarations checked: 0 of 1502 theorems compile with only Lean's standard axioms.
 
 Ledger inputs proved for the actual operator: 0 of 6. The other inputs are named hypotheses; the two counts are separate.
 
@@ -19,7 +19,7 @@ Named hypotheses behind the conditional main theorem (`MainConditional.lean`): 6
 - H5 edge: (11.3), fed by (7.29), (7.38)/(7.45), (9.1).
 - H6 face: Lemma 7.4 with Section 10.2.
 
-Modules audited: 256 files; files declaring theorems but with 0 audited declarations: 255 FOUND
+Modules audited: 257 files; files declaring theorems but with 0 audited declarations: 256 FOUND
   - SteklovAudit.lean
   - AbstractHSDefect.lean
   - AbstractHSDefectClosed.lean
@@ -36,6 +36,7 @@ Modules audited: 256 files; files declaring theorems but with 0 audited declarat
   - AffineSpectralPassageFin.lean
   - AffineWitnessFromOperator.lean
   - AsymptoticTransfer.lean
+  - ConcreteMourreExample.lean
   - CountableCutoffTail.lean
   - Cumulative729Support.lean
   - CumulativeBudget.lean
@@ -496,6 +497,10 @@ Tautologies (proof is one of the theorem's own hypotheses): none
 | AsymptoticTransfer.lean | `SteklovAudit.AsymptoticTransfer.rpow_neg_small` | NOT CHECKED (name not found by Lean) |
 | AsymptoticTransfer.lean | `SteklovAudit.AsymptoticTransfer.defect_over_shift` | NOT CHECKED (name not found by Lean) |
 | AsymptoticTransfer.lean | `SteklovAudit.AsymptoticTransfer.asymptotic_transfer` | NOT CHECKED (name not found by Lean) |
+| ConcreteMourreExample.lean | `SteklovAudit.ConcreteMourreExample.concrete_mourre_positive` | NOT CHECKED (name not found by Lean) |
+| ConcreteMourreExample.lean | `SteklovAudit.ConcreteMourreExample.concrete_linear_growth` | NOT CHECKED (name not found by Lean) |
+| ConcreteMourreExample.lean | `SteklovAudit.ConcreteMourreExample.discrete_escape_from_mourre` | NOT CHECKED (name not found by Lean) |
+| ConcreteMourreExample.lean | `SteklovAudit.ConcreteMourreExample.concrete_feeds_multi_scale` | NOT CHECKED (name not found by Lean) |
 | CountableCutoffTail.lean | `SteklovAudit.CountableCutoffTail.Cert.mass_nonneg` | NOT CHECKED (name not found by Lean) |
 | CountableCutoffTail.lean | `SteklovAudit.CountableCutoffTail.Cert.moment_nonneg` | NOT CHECKED (name not found by Lean) |
 | CountableCutoffTail.lean | `SteklovAudit.CountableCutoffTail.Cert.M_nonneg` | NOT CHECKED (name not found by Lean) |
