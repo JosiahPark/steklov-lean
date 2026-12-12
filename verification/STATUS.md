@@ -1,8 +1,8 @@
 # Lean verification status: PASS
 
-Checked 2026-12-12 00:48 UTC at commit `d85f5a53f338`. Last passing commit: `d85f5a53f338`.
+Checked 2026-12-12 03:11 UTC at commit `0bea08c2d621`. Last passing commit: `0bea08c2d621`.
 
-Library declarations checked: 1491 of 1491 theorems compile with only Lean's standard axioms.
+Library declarations checked: 1494 of 1494 theorems compile with only Lean's standard axioms.
 
 Ledger inputs proved for the actual operator: 0 of 6. The other inputs are named hypotheses; the two counts are separate.
 
@@ -19,7 +19,7 @@ Named hypotheses behind the conditional main theorem (`MainConditional.lean`): 6
 - H5 edge: (11.3), fed by (7.29), (7.38)/(7.45), (9.1).
 - H6 face: Lemma 7.4 with Section 10.2.
 
-Modules audited: 254 files; files declaring theorems but with 0 audited declarations: none
+Modules audited: 255 files; files declaring theorems but with 0 audited declarations: none
 
 Escape hatches (sorry, admit, axiom, maxHeartbeats, native_decide, unsafe, opaque): none
 
@@ -315,6 +315,9 @@ Tautologies (proof is one of the theorem's own hypotheses): none
 | DihedralThird.lean | `SteklovAudit.DihedralThird.upper_num` | verified (standard axioms only) |
 | DihedralThird.lean | `SteklovAudit.DihedralThird.lower_num` | verified (standard axioms only) |
 | DihedralThird.lean | `SteklovAudit.DihedralThird.dihedralCoeff_tetra_decimal` | verified (standard axioms only) |
+| DiscretePropagationModel.lean | `SteklovAudit.DiscretePropagationModel.discrete_finite_speed_int` | verified (standard axioms only) |
+| DiscretePropagationModel.lean | `SteklovAudit.DiscretePropagationModel.discrete_feeds_propagation` | verified (standard axioms only) |
+| DiscretePropagationModel.lean | `SteklovAudit.DiscretePropagationModel.discrete_remainder` | verified (standard axioms only) |
 | DuhamelLocalized.lean | `SteklovAudit.DuhamelLocalized.conj_diag_mul` | verified (standard axioms only) |
 | DuhamelLocalized.lean | `SteklovAudit.DuhamelLocalized.diagonal_mul_comm` | verified (standard axioms only) |
 | DuhamelLocalized.lean | `SteklovAudit.DuhamelLocalized.conj_diag_comm` | verified (standard axioms only) |

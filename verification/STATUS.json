@@ -1,15 +1,15 @@
 {
-  "checked_at": "2026-12-12 00:48 UTC",
+  "checked_at": "2026-12-12 03:11 UTC",
   "lean_exit_code": 0,
-  "commit": "d85f5a53f338c664958c62129f047a41d716f184",
-  "last_passing_commit": "d85f5a53f338c664958c62129f047a41d716f184",
-  "library_declarations_checked": 1491,
-  "library_declarations": 1491,
+  "commit": "0bea08c2d6212a2e1294aecb2ae0d5efd3bd417d",
+  "last_passing_commit": "0bea08c2d6212a2e1294aecb2ae0d5efd3bd417d",
+  "library_declarations_checked": 1494,
+  "library_declarations": 1494,
   "ledger_inputs_proved_for_operator": 0,
   "ledger_inputs": 6,
   "build_errors": [],
-  "theorems": 1491,
-  "verified": 1491,
+  "theorems": 1494,
+  "verified": 1494,
   "problems": [],
   "modules_audited": [
     {
@@ -146,6 +146,11 @@
       "file": "DihedralThird.lean",
       "declared": 11,
       "audited": 11
+    },
+    {
+      "file": "DiscretePropagationModel.lean",
+      "declared": 3,
+      "audited": 3
     },
     {
       "file": "DuhamelLocalized.lean",
@@ -4149,6 +4154,34 @@
     {
       "file": "DihedralThird.lean",
       "theorem": "SteklovAudit.DihedralThird.dihedralCoeff_tetra_decimal",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "DiscretePropagationModel.lean",
+      "theorem": "SteklovAudit.DiscretePropagationModel.discrete_finite_speed_int",
+      "axioms": [
+        "propext"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "DiscretePropagationModel.lean",
+      "theorem": "SteklovAudit.DiscretePropagationModel.discrete_feeds_propagation",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "DiscretePropagationModel.lean",
+      "theorem": "SteklovAudit.DiscretePropagationModel.discrete_remainder",
       "axioms": [
         "propext",
         "Classical.choice",
