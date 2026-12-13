@@ -1,19 +1,13 @@
 {
-  "checked_at": "2026-12-13 00:01 UTC",
+  "checked_at": "2026-12-13 01:11 UTC",
   "lean_exit_code": 1,
-  "commit": "e3a068ba16524e452cd70ac4085524313b7a076a",
+  "commit": "388055eaac588ff2181f105541b01d34399df2fa",
   "last_passing_commit": "22345f8322b4aa2572c6606d0aecfff95194fe4e",
   "library_declarations_checked": 0,
   "library_declarations": 1502,
   "ledger_inputs_proved_for_operator": 0,
   "ledger_inputs": 6,
   "build_errors": [
-    "error: SteklovAudit/AbstractMourreFinite.lean:25:20: Application type mismatch: The argument",
-    "error: SteklovAudit/AbstractMourreFinite.lean:28:44: Application type mismatch: The argument",
-    "error: SteklovAudit/AbstractMourreFinite.lean:34:12: Application type mismatch: The argument",
-    "error: SteklovAudit/AbstractMourreFinite.lean:39:13: Application type mismatch: The argument",
-    "error: SteklovAudit/AbstractMourreFinite.lean:54:42: Application type mismatch: The argument",
-    "error: SteklovAudit/AbstractMourreFinite.lean:63:34: Application type mismatch: The argument",
     "error: SteklovAudit/AbstractMourreFinite.lean:64:73: unsolved goals",
     "error: build failed"
   ],

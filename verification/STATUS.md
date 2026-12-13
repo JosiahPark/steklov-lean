@@ -1,6 +1,6 @@
 # Lean verification status: FAIL
 
-Checked 2026-12-13 00:01 UTC at commit `e3a068ba1652`. Last passing commit: `22345f8322b4`.
+Checked 2026-12-13 01:11 UTC at commit `388055eaac58`. Last passing commit: `22345f8322b4`.
 
 Library declarations checked: 0 of 1502 theorems compile with only Lean's standard axioms.
 
@@ -1789,62 +1789,14 @@ Tautologies (proof is one of the theorem's own hypotheses): none
 ## Build errors
 
 ```
-error: SteklovAudit/AbstractMourreFinite.lean:25:20: Application type mismatch: The argument
-  n
-has type
-  Type u_1
-of sort `Type (u_1 + 1)` but is expected to have type
-  ℕ
-of sort `Type` in the application
-  Fin n
-error: SteklovAudit/AbstractMourreFinite.lean:28:44: Application type mismatch: The argument
-  n
-has type
-  Type u_1
-of sort `Type (u_1 + 1)` but is expected to have type
-  ℕ
-of sort `Type` in the application
-  Fin n
-error: SteklovAudit/AbstractMourreFinite.lean:34:12: Application type mismatch: The argument
-  n
-has type
-  Type u_1
-of sort `Type (u_1 + 1)` but is expected to have type
-  ℕ
-of sort `Type` in the application
-  Fin n
-error: SteklovAudit/AbstractMourreFinite.lean:39:13: Application type mismatch: The argument
-  n
-has type
-  Type u_1
-of sort `Type (u_1 + 1)` but is expected to have type
-  ℕ
-of sort `Type` in the application
-  Fin n
-error: SteklovAudit/AbstractMourreFinite.lean:54:42: Application type mismatch: The argument
-  n
-has type
-  Type u_1
-of sort `Type (u_1 + 1)` but is expected to have type
-  ℕ
-of sort `Type` in the application
-  Fin n
-error: SteklovAudit/AbstractMourreFinite.lean:63:34: Application type mismatch: The argument
-  n
-has type
-  Type u_1
-of sort `Type (u_1 + 1)` but is expected to have type
-  ℕ
-of sort `Type` in the application
-  Fin n
 error: SteklovAudit/AbstractMourreFinite.lean:64:73: unsolved goals
 n : Type u_1
 inst✝¹ : Fintype n
 inst✝ : DecidableEq n
 H A : Matrix n n ℝ
-ψ : Fin sorry → ℝ
-⊢ ∑ x, ∑ x_1, (ψ x * (H * A) (sorry ()) x_1 * ψ (sorry ()) - ψ x * (A * H) (sorry ()) x_1 * ψ (sorry ())) +
-      ∑ x, ∑ x_1, (ψ (sorry ()) * ψ x * (A * H) (sorry ()) x_1 - ψ (sorry ()) * ψ x * (H * A) (sorry ()) x_1) =
+ψ : n → ℝ
+⊢ ∑ x, ∑ x_1, (ψ x * (H * A) x x_1 * ψ x_1 - ψ x * (A * H) x x_1 * ψ x_1) +
+      ∑ x, ∑ x_1, (ψ x * (A * H) x x_1 * ψ x_1 - ψ x * (H * A) x x_1 * ψ x_1) =
     0
 error: build failed
 ```
