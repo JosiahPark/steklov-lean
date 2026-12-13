@@ -1,8 +1,8 @@
 # Lean verification status: FAIL
 
-Checked 2026-12-13 04:58 UTC at commit `432e4631794c`. Last passing commit: `22345f8322b4`.
+Checked 2026-12-13 05:10 UTC at commit `ccfe942dfb1d`. Last passing commit: `22345f8322b4`.
 
-Library declarations checked: 0 of 1505 theorems compile with only Lean's standard axioms.
+Library declarations checked: 0 of 1509 theorems compile with only Lean's standard axioms.
 
 Ledger inputs proved for the actual operator: 0 of 6. The other inputs are named hypotheses; the two counts are separate.
 
@@ -19,7 +19,7 @@ Named hypotheses behind the conditional main theorem (`MainConditional.lean`): 6
 - H5 edge: (11.3), fed by (7.29), (7.38)/(7.45), (9.1).
 - H6 face: Lemma 7.4 with Section 10.2.
 
-Modules audited: 258 files; files declaring theorems but with 0 audited declarations: 257 FOUND
+Modules audited: 259 files; files declaring theorems but with 0 audited declarations: 258 FOUND
   - SteklovAudit.lean
   - AbstractHSDefect.lean
   - AbstractHSDefectClosed.lean
@@ -215,6 +215,7 @@ Modules audited: 258 files; files declaring theorems but with 0 audited declarat
   - PartitionTrace.lean
   - PartitionTraceSplitting.lean
   - PowerShiftTransfer.lean
+  - ProjectedMourreCutoff.lean
   - PropagatorTrace.lean
   - RealToIntegerLaw.lean
   - ResidualLink.lean
@@ -1467,6 +1468,10 @@ Tautologies (proof is one of the theorem's own hypotheses): none
 | PowerShiftTransfer.lean | `SteklovAudit.PowerShiftTransfer.hs_term_bound` | NOT CHECKED (name not found by Lean) |
 | PowerShiftTransfer.lean | `SteklovAudit.PowerShiftTransfer.power_little_o` | NOT CHECKED (name not found by Lean) |
 | PowerShiftTransfer.lean | `SteklovAudit.PowerShiftTransfer.sharp_law_transfer_power` | NOT CHECKED (name not found by Lean) |
+| ProjectedMourreCutoff.lean | `SteklovAudit.ProjectedMourreCutoff.projected_mourre_positive` | NOT CHECKED (name not found by Lean) |
+| ProjectedMourreCutoff.lean | `SteklovAudit.ProjectedMourreCutoff.projected_equals_full_on_range` | NOT CHECKED (name not found by Lean) |
+| ProjectedMourreCutoff.lean | `SteklovAudit.ProjectedMourreCutoff.identity_is_projection` | NOT CHECKED (name not found by Lean) |
+| ProjectedMourreCutoff.lean | `SteklovAudit.ProjectedMourreCutoff.identity_projected_equals_full` | NOT CHECKED (name not found by Lean) |
 | PropagatorTrace.lean | `SteklovAudit.PropagatorTrace.diag_K_le_hs2` | NOT CHECKED (name not found by Lean) |
 | PropagatorTrace.lean | `SteklovAudit.PropagatorTrace.propagator_trace_sq` | NOT CHECKED (name not found by Lean) |
 | PropagatorTrace.lean | `SteklovAudit.PropagatorTrace.propagator_trace` | NOT CHECKED (name not found by Lean) |

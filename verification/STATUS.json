@@ -1,17 +1,17 @@
 {
-  "checked_at": "2026-12-13 04:58 UTC",
+  "checked_at": "2026-12-13 05:10 UTC",
   "lean_exit_code": 1,
-  "commit": "432e4631794c13618ad0e30763dc80549d70ac56",
+  "commit": "ccfe942dfb1d4c60510811adc5a4409c1533198e",
   "last_passing_commit": "22345f8322b4aa2572c6606d0aecfff95194fe4e",
   "library_declarations_checked": 0,
-  "library_declarations": 1505,
+  "library_declarations": 1509,
   "ledger_inputs_proved_for_operator": 0,
   "ledger_inputs": 6,
   "build_errors": [
     "error: SteklovAudit/ConcreteMourreExample.lean:46:2: linarith failed to find a contradiction",
     "error: build failed"
   ],
-  "theorems": 1505,
+  "theorems": 1509,
   "verified": 0,
   "problems": [
     "SteklovAudit.tetra_face_count",
@@ -1197,6 +1197,10 @@
     "SteklovAudit.PowerShiftTransfer.hs_term_bound",
     "SteklovAudit.PowerShiftTransfer.power_little_o",
     "SteklovAudit.PowerShiftTransfer.sharp_law_transfer_power",
+    "SteklovAudit.ProjectedMourreCutoff.projected_mourre_positive",
+    "SteklovAudit.ProjectedMourreCutoff.projected_equals_full_on_range",
+    "SteklovAudit.ProjectedMourreCutoff.identity_is_projection",
+    "SteklovAudit.ProjectedMourreCutoff.identity_projected_equals_full",
     "SteklovAudit.PropagatorTrace.diag_K_le_hs2",
     "SteklovAudit.PropagatorTrace.propagator_trace_sq",
     "SteklovAudit.PropagatorTrace.propagator_trace",
@@ -1714,6 +1718,7 @@
     "module with theorems but 0 audited declarations: PartitionTrace.lean",
     "module with theorems but 0 audited declarations: PartitionTraceSplitting.lean",
     "module with theorems but 0 audited declarations: PowerShiftTransfer.lean",
+    "module with theorems but 0 audited declarations: ProjectedMourreCutoff.lean",
     "module with theorems but 0 audited declarations: PropagatorTrace.lean",
     "module with theorems but 0 audited declarations: RealToIntegerLaw.lean",
     "module with theorems but 0 audited declarations: ResidualLink.lean",
@@ -2759,6 +2764,11 @@
       "audited": 0
     },
     {
+      "file": "ProjectedMourreCutoff.lean",
+      "declared": 4,
+      "audited": 0
+    },
+    {
       "file": "PropagatorTrace.lean",
       "declared": 4,
       "audited": 0
@@ -3265,6 +3275,7 @@
     "PartitionTrace.lean",
     "PartitionTraceSplitting.lean",
     "PowerShiftTransfer.lean",
+    "ProjectedMourreCutoff.lean",
     "PropagatorTrace.lean",
     "RealToIntegerLaw.lean",
     "ResidualLink.lean",
@@ -10436,6 +10447,30 @@
     {
       "file": "PowerShiftTransfer.lean",
       "theorem": "SteklovAudit.PowerShiftTransfer.sharp_law_transfer_power",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "ProjectedMourreCutoff.lean",
+      "theorem": "SteklovAudit.ProjectedMourreCutoff.projected_mourre_positive",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "ProjectedMourreCutoff.lean",
+      "theorem": "SteklovAudit.ProjectedMourreCutoff.projected_equals_full_on_range",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "ProjectedMourreCutoff.lean",
+      "theorem": "SteklovAudit.ProjectedMourreCutoff.identity_is_projection",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "ProjectedMourreCutoff.lean",
+      "theorem": "SteklovAudit.ProjectedMourreCutoff.identity_projected_equals_full",
       "axioms": null,
       "status": "NOT CHECKED (name not found by Lean)"
     },
