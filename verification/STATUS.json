@@ -1,17 +1,17 @@
 {
-  "checked_at": "2026-12-13 07:40 UTC",
+  "checked_at": "2026-12-13 09:15 UTC",
   "lean_exit_code": 1,
-  "commit": "5d6cf029215445f1ac5c81d1b2cecae4673422bd",
+  "commit": "fc5c805a0009330eceb36abbb951b66454a6d0dc",
   "last_passing_commit": "22345f8322b4aa2572c6606d0aecfff95194fe4e",
   "library_declarations_checked": 0,
-  "library_declarations": 1509,
+  "library_declarations": 1513,
   "ledger_inputs_proved_for_operator": 0,
   "ledger_inputs": 6,
   "build_errors": [
     "error: SteklovAudit/ConcreteMourreExample.lean:46:2: linarith failed to find a contradiction",
     "error: build failed"
   ],
-  "theorems": 1509,
+  "theorems": 1513,
   "verified": 0,
   "problems": [
     "SteklovAudit.tetra_face_count",
@@ -357,6 +357,10 @@
     "SteklovAudit.EdgeMomentum.kernel_integrable",
     "SteklovAudit.EdgeMomentum.edge_momentum",
     "SteklovAudit.EdgeMomentum.formula_3_13",
+    "SteklovAudit.FiniteDimGoodFamilyCutoff.good_cutoff_preserves_hs_bound",
+    "SteklovAudit.FiniteDimGoodFamilyCutoff.mourre_rate_independent_of_cutoff",
+    "SteklovAudit.FiniteDimGoodFamilyCutoff.concrete_cutoff_preserves_bound",
+    "SteklovAudit.FiniteDimGoodFamilyCutoff.concrete_rate_o1",
     "SteklovAudit.FiniteDomainPropagationAbstract.multi_scale_error_bounded",
     "SteklovAudit.FiniteDomainPropagationAbstract.multi_scale_error_remainder",
     "SteklovAudit.FiniteDomainPropagationAbstract.abstract_propagation_error_bound",
@@ -1560,6 +1564,7 @@
     "module with theorems but 0 audited declarations: EdgeFromModel.lean",
     "module with theorems but 0 audited declarations: EdgeLength.lean",
     "module with theorems but 0 audited declarations: EdgeMomentum.lean",
+    "module with theorems but 0 audited declarations: FiniteDimGoodFamilyCutoff.lean",
     "module with theorems but 0 audited declarations: FiniteDomainPropagationAbstract.lean",
     "module with theorems but 0 audited declarations: FixedScaleTauberian.lean",
     "module with theorems but 0 audited declarations: FixedTimeCumulativeRate.lean",
@@ -1966,6 +1971,11 @@
     {
       "file": "EdgeMomentum.lean",
       "declared": 8,
+      "audited": 0
+    },
+    {
+      "file": "FiniteDimGoodFamilyCutoff.lean",
+      "declared": 4,
       "audited": 0
     },
     {
@@ -3117,6 +3127,7 @@
     "EdgeFromModel.lean",
     "EdgeLength.lean",
     "EdgeMomentum.lean",
+    "FiniteDimGoodFamilyCutoff.lean",
     "FiniteDomainPropagationAbstract.lean",
     "FixedScaleTauberian.lean",
     "FixedTimeCumulativeRate.lean",
@@ -5407,6 +5418,30 @@
     {
       "file": "EdgeMomentum.lean",
       "theorem": "SteklovAudit.EdgeMomentum.formula_3_13",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "FiniteDimGoodFamilyCutoff.lean",
+      "theorem": "SteklovAudit.FiniteDimGoodFamilyCutoff.good_cutoff_preserves_hs_bound",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "FiniteDimGoodFamilyCutoff.lean",
+      "theorem": "SteklovAudit.FiniteDimGoodFamilyCutoff.mourre_rate_independent_of_cutoff",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "FiniteDimGoodFamilyCutoff.lean",
+      "theorem": "SteklovAudit.FiniteDimGoodFamilyCutoff.concrete_cutoff_preserves_bound",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "FiniteDimGoodFamilyCutoff.lean",
+      "theorem": "SteklovAudit.FiniteDimGoodFamilyCutoff.concrete_rate_o1",
       "axioms": null,
       "status": "NOT CHECKED (name not found by Lean)"
     },

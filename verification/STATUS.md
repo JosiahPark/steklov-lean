@@ -1,8 +1,8 @@
 # Lean verification status: FAIL
 
-Checked 2026-12-13 07:40 UTC at commit `5d6cf0292154`. Last passing commit: `22345f8322b4`.
+Checked 2026-12-13 09:15 UTC at commit `fc5c805a0009`. Last passing commit: `22345f8322b4`.
 
-Library declarations checked: 0 of 1509 theorems compile with only Lean's standard axioms.
+Library declarations checked: 0 of 1513 theorems compile with only Lean's standard axioms.
 
 Ledger inputs proved for the actual operator: 0 of 6. The other inputs are named hypotheses; the two counts are separate.
 
@@ -19,7 +19,7 @@ Named hypotheses behind the conditional main theorem (`MainConditional.lean`): 6
 - H5 edge: (11.3), fed by (7.29), (7.38)/(7.45), (9.1).
 - H6 face: Lemma 7.4 with Section 10.2.
 
-Modules audited: 259 files; files declaring theorems but with 0 audited declarations: 258 FOUND
+Modules audited: 260 files; files declaring theorems but with 0 audited declarations: 259 FOUND
   - SteklovAudit.lean
   - AbstractHSDefect.lean
   - AbstractHSDefectClosed.lean
@@ -57,6 +57,7 @@ Modules audited: 259 files; files declaring theorems but with 0 audited declarat
   - EdgeFromModel.lean
   - EdgeLength.lean
   - EdgeMomentum.lean
+  - FiniteDimGoodFamilyCutoff.lean
   - FiniteDomainPropagationAbstract.lean
   - FixedScaleTauberian.lean
   - FixedTimeCumulativeRate.lean
@@ -628,6 +629,10 @@ Tautologies (proof is one of the theorem's own hypotheses): none
 | EdgeMomentum.lean | `SteklovAudit.EdgeMomentum.kernel_integrable` | NOT CHECKED (name not found by Lean) |
 | EdgeMomentum.lean | `SteklovAudit.EdgeMomentum.edge_momentum` | NOT CHECKED (name not found by Lean) |
 | EdgeMomentum.lean | `SteklovAudit.EdgeMomentum.formula_3_13` | NOT CHECKED (name not found by Lean) |
+| FiniteDimGoodFamilyCutoff.lean | `SteklovAudit.FiniteDimGoodFamilyCutoff.good_cutoff_preserves_hs_bound` | NOT CHECKED (name not found by Lean) |
+| FiniteDimGoodFamilyCutoff.lean | `SteklovAudit.FiniteDimGoodFamilyCutoff.mourre_rate_independent_of_cutoff` | NOT CHECKED (name not found by Lean) |
+| FiniteDimGoodFamilyCutoff.lean | `SteklovAudit.FiniteDimGoodFamilyCutoff.concrete_cutoff_preserves_bound` | NOT CHECKED (name not found by Lean) |
+| FiniteDimGoodFamilyCutoff.lean | `SteklovAudit.FiniteDimGoodFamilyCutoff.concrete_rate_o1` | NOT CHECKED (name not found by Lean) |
 | FiniteDomainPropagationAbstract.lean | `SteklovAudit.FiniteDomainPropagationAbstract.multi_scale_error_bounded` | NOT CHECKED (name not found by Lean) |
 | FiniteDomainPropagationAbstract.lean | `SteklovAudit.FiniteDomainPropagationAbstract.multi_scale_error_remainder` | NOT CHECKED (name not found by Lean) |
 | FiniteDomainPropagationAbstract.lean | `SteklovAudit.FiniteDomainPropagationAbstract.abstract_propagation_error_bound` | NOT CHECKED (name not found by Lean) |
