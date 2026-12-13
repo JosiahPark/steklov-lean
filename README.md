@@ -35,7 +35,7 @@ CI redraws the picture after every verification run (`tools/build_map.py`).
 
 ## Verification status
 
-The [verification report](verification/STATUS.md) records the audited commit, checked declarations and axioms. The [module breakdown](docs/map/README.md) distinguishes direct proofs of paper steps, conditional steps and supporting lemmas.
+The December 13 source inventory contains **1,516 theorem and lemma declarations**. The [module breakdown](docs/map/README.md) lists them by file. The [verification report](verification/STATUS.md) gives the number checked by the axiom audit and identifies the commit it checked.
 
 The finite-dimensional transfer model proves that localizing a finite matrix by an orthogonal projection preserves its squared Hilbert–Schmidt upper bound. It also proves a scalar cumulative error is `o(L)` under a vanishing-tail hypothesis. The continuum estimates (7.2) and (7.29) remain open for the tetrahedron operator. [IntegratedHSTransfer.lean](SteklovAudit/IntegratedHSTransfer.lean)
 
