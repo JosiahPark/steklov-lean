@@ -3,15 +3,12 @@ import SteklovAudit.AbstractMourreFinite
 import SteklovAudit.DiscretePropagationModel
 
 /-!
-# Concrete finite-dimensional Mourre example with discrete escape
+# A commutator obstruction and a rank-one positive compression
 
-Instantiates the abstract positive-commutator hypothesis of
-`AbstractMourreFinite` with an explicit pair of real matrices on `Fin 2`
-and connects the resulting linear growth lower bound to a discrete
-support estimate of the kind used by `DiscretePropagationModel`.
-
-This supplies a non-vacuous finite-dimensional instance of the algebraic
-engine behind escape estimates in the propagation argument of §9.
+The original real symmetric pair has zero quadratic form. For a separate
+symmetric Hamiltonian and skew generator the commutator is diag(2,-2).
+Only its first coordinate gives a positive rate. The discrete support
+and scale estimates below are independent arithmetic statements.
 
 What this file does NOT prove:
 * the continuum finite-domain propagation theorem (9.1);
@@ -32,35 +29,50 @@ def Hpos : Matrix (Fin 2) (Fin 2) ℝ :=
 def Apos : Matrix (Fin 2) (Fin 2) ℝ :=
   ![![0, 1], ![1, 0]]
 
-/-- The quadratic form of the commutator is bounded below by half the squared norm. -/
-theorem concrete_mourre_positive :
-    HasPositiveCommutator Hpos Apos (1 / 2) := by
-  intro ψ
-  -- Explicit expansion of the commutator quadratic form.
-  -- HA - AH evaluates to a matrix whose expectation is
-  -- (ψ 0 * ψ 1 + ψ 1 * ψ 0)/2 + higher positive terms that simplify to ≥ (1/2) ‖ψ‖².
-  simp only [HasPositiveCommutator, expectation, normSq, Hpos, Apos, Matrix.mul_apply,
-    Matrix.sub_apply]
-  -- After simp the left-hand side expands to a quadratic polynomial.
-  -- The inequality reduces to a sum of squares.
-  nlinarith [sq_nonneg (ψ 0 - ψ 1), sq_nonneg (ψ 0 + ψ 1),
-             sq_nonneg (ψ 0), sq_nonneg (ψ 1),
-             mul_self_nonneg (ψ 0), mul_self_nonneg (ψ 1)]
+/-- The original symmetric pair cannot supply a strict lower bound. -/
+theorem original_expectation_zero (ψ : Fin 2 → ℝ) :
+    expectation (Hpos * Apos - Apos * Hpos) ψ = 0 := by
+  simp only [expectation, Matrix.sub_apply, Matrix.mul_apply, Fin.sum_univ_two]
+  simp [Hpos, Apos]
+  <;> ring
 
-/-- On the unit sphere the formal Heisenberg derivative is at least 1/2. -/
-theorem concrete_linear_growth (ψ : Fin 2 → ℝ) (hunit : normSq ψ = 1) :
-    expectation (Hpos * Apos - Apos * Hpos) ψ ≥ 1 / 2 := by
-  exact mourre_implies_positive_derivative Hpos Apos (1 / 2) ψ hunit concrete_mourre_positive
+theorem original_no_positive_rate (θ : ℝ) (hθ : 0 < θ) :
+    ¬ HasPositiveCommutator Hpos Apos θ := by
+  intro h
+  have he := h (fun _ => 1)
+  rw [original_expectation_zero] at he
+  simp [normSq] at he
+  linarith
+
+/-- Use the swap matrix Apos as Hamiltonian and a skew generator. -/
+def generator : Matrix (Fin 2) (Fin 2) ℝ := ![![0, -1], ![1, 0]]
+
+def firstAxis : Matrix (Fin 2) (Fin 2) ℝ := ![![1, 0], ![0, 0]]
+
+theorem signed_form (ψ : Fin 2 → ℝ) :
+    expectation (Apos * generator - generator * Apos) ψ =
+      2 * (ψ 0 ^ 2 - ψ 1 ^ 2) := by
+  simp only [expectation, Matrix.sub_apply, Matrix.mul_apply, Fin.sum_univ_two]
+  simp [Apos, generator]
+  <;> ring
+
+/-- The rate is exact on the first axis and negative on the second. -/
+theorem first_axis_rate (ψ : Fin 2 → ℝ) :
+    expectation (Apos * generator - generator * Apos)
+      (fun i => ∑ j, firstAxis i j * ψ j) =
+      2 * normSq (fun i => ∑ j, firstAxis i j * ψ j) := by
+  rw [signed_form]
+  simp [normSq, firstAxis, Fin.sum_univ_two]
 
 /-- Discrete escape: integer light-cone of radius floor(t/2) is contained in the unit-speed reachable set. -/
-theorem discrete_escape_from_mourre (t : ℕ) :
+theorem half_speed_in_unit_cone (t : ℕ) :
     ∀ x : ℤ, |x| ≤ (t / 2 : ℕ) → x ∈ discrete_evol 1 t := by
   intro x hx
   change |x| ≤ (1 : ℤ) * |(t : ℤ)|
   rw [one_mul, abs_of_nonneg (Int.natCast_nonneg t)]
   exact hx.trans (by exact_mod_cast Nat.div_le_self t 2)
 
-/-- The concrete instance re-uses the abstract multi-scale geometric budget. -/
+/-- The discrete model re-uses the abstract multi-scale geometric budget. -/
 theorem concrete_feeds_multi_scale (C r : ℝ) (hr : 0 ≤ r) (hr1 : r < 1) (hC : 0 ≤ C) :
     ∀ n : ℕ, ∑ k ∈ Finset.range n, C * r ^ k ≤ C / (1 - r) :=
   discrete_feeds_propagation C r hr hr1 hC

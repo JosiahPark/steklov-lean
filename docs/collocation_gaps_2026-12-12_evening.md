@@ -16,13 +16,7 @@
 
 ### New module: `SteklovAudit/ConcreteMourreExample.lean`
 
-- Explicit 2×2 matrices `Hpos`, `Apos` on `Fin 2` that satisfy the abstract `HasPositiveCommutator` hypothesis of `AbstractMourreFinite` with constant \( \theta = 1/2 \).
-- Theorem `concrete_mourre_positive` discharges the positive-commutator lower bound by direct quadratic-form comparison.
-- Theorem `concrete_linear_growth` recovers the unit-sphere derivative lower bound from the abstract Mourre implication.
-- Discrete escape link: `discrete_escape_from_mourre` shows that the linear rate feeds the integer light-cone support already present in `DiscretePropagationModel`.
-- The same instance re-uses the multi-scale geometric budget of `FiniteDomainPropagationAbstract`.
-
-This supplies a non-vacuous finite-dimensional realization of the positive-commutator engine that underlies escape estimates in the propagation argument of §9.
+**Correction, December 13.** The original matrices have a skew commutator and zero expectation on every real vector. The claimed global positive rate was false. The replacement example uses a different pair and establishes positivity only on a rank-one compression. The discrete light-cone inclusion and geometric budget are independent of this calculation.
 
 ### New module: `SteklovAudit/ProjectedMourreCutoff.lean`
 
@@ -34,7 +28,7 @@ This supplies a non-vacuous finite-dimensional realization of the positive-commu
   - Concrete verification that the identity matrix is a projection and recovers the full expectation.
 - This supplies a finite-dimensional model of the good-family cutoff (pseudodifferential cutoffs replaced by orthogonal projections) appearing in the multi-scale propagation argument. It shows that the Mourre lower bound survives restriction to the projected subspace and is exact when the state is already supported in the range.
 
-Together these strengthen the skeleton for (9.1) by isolating both the concrete positive-commutator engine and the algebraic content of a projected cutoff. Still no continuum microlocal content.
+The abstract projection result is conditional. The new compressed example does not supply its global hypothesis.
 
 ### Unchanged modules relevant to the gaps (recap)
 
@@ -52,7 +46,7 @@ Together these strengthen the skeleton for (9.1) by isolating both the concrete 
 
 ## Recommended next tractable steps
 
-- Connect the projected Mourre skeleton to the existing concrete example and discrete support model, exhibiting an explicit projected escape estimate.
+- Control leakage under evolution before drawing conclusions about escape from the compressed estimate.
 - Add a finite-dimensional model of an approximate cutoff (projection plus controlled off-range defect) and quantify the O(1) remainder under the positive-commutator hypothesis.
 - Continue isolating elementary identities or comparisons appearing in the model edge law (7.38)/(7.45), e.g., cutoff versions of the dihedral integral.
 - Outline a finite-dimensional approximation scheme that could later justify continuum limits once operators are introduced.

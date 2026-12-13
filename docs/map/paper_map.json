@@ -49,6 +49,8 @@
   "Geometry": 5,
   "AbstractMourreFinite": 5,
   "ConcreteMourreExample": 5,
+  "FiniteDimGoodFamilyCutoff": 5,
+  "ProjectedMourreCutoff": 5,
   "DiscretePropagationModel": 5,
   "FiniteDomainPropagationAbstract": 5,
   "SaturationExample": 3,
