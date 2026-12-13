@@ -65,7 +65,8 @@ theorem mourre_rate_independent_of_cutoff
     expectation (H * A - A * H) ψ ≥ θ :=
   mourre_implies_positive_derivative H A θ ψ hunit hmourre
 
-/-- Concrete instantiation on Fin 2 using the positive example. -/
+/-- Concrete instantiation on Fin 2 using the positive example.
+    The identity projection contracts every defect (equality). -/
 def concrete_good_cutoff : GoodCutoff
     SteklovAudit.ConcreteMourreExample.Hpos
     SteklovAudit.ConcreteMourreExample.Apos
@@ -75,7 +76,7 @@ def concrete_good_cutoff : GoodCutoff
     hP_sym := by simp [Matrix.one_transpose]
     hP_idem := by simp
     hcontract := by
-      intro; simp [ProjFrobeniusContraction, Matrix.one_mul]
+      simp [ProjFrobeniusContraction, Matrix.one_mul]
     hmourre := SteklovAudit.ConcreteMourreExample.concrete_mourre_positive }
 
 /-- The concrete good cutoff preserves the HS bound of any defect that satisfies linear growth. -/
