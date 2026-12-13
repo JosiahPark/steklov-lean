@@ -23,8 +23,7 @@ The [interactive map](https://josiahpark.github.io/steklov-lean/docs/map/?view=l
 
 Each box is a Lean module, placed in the section of the paper it formalizes. Its bar splits its theorems
 into green (paper step, outright), amber (paper step, from named hypotheses) and grey (supporting). Lines
-join modules that use each other. The dashed red boxes are the inputs H1–H6 of Theorem 11.1; dashed lines
-point to the modules that partly reduce each.
+join modules that use each other. The boxes on the right show the six open inputs H1–H6 of Theorem 11.1. Dashed lines connect them to supporting modules. Unchecked declarations have no colored bar segment.
 
 CI redraws the picture after every verification run (`tools/build_map.py`).
 [docs/map/README.md](docs/map/README.md) lists every module with its counts.

@@ -48,6 +48,8 @@
   "WindowMassSmoothing": 4,
   "Geometry": 5,
   "AbstractMourreFinite": 5,
+  "ConcreteMourreExample": 5,
+  "DiscretePropagationModel": 5,
   "FiniteDomainPropagationAbstract": 5,
   "SaturationExample": 3,
   "IntegratedHSTransfer": 3,
