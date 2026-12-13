@@ -1,6 +1,6 @@
 # Lean verification status: FAIL
 
-Checked 2026-12-13 00:08 UTC at commit `e5329ff3b0e3`. Last passing commit: `22345f8322b4`.
+Checked 2026-12-13 00:17 UTC at commit `9e20a49ce596`. Last passing commit: `22345f8322b4`.
 
 Library declarations checked: 0 of 1502 theorems compile with only Lean's standard axioms.
 
@@ -1789,19 +1789,34 @@ Tautologies (proof is one of the theorem's own hypotheses): none
 ## Build errors
 
 ```
-error: SteklovAudit/AbstractMourreFinite.lean:63:73: unsolved goals
-n : Type u_1
-inst✝¹ : Fintype n
-inst✝ : DecidableEq n
-H A : Matrix n n ℝ
-ψ : n → ℝ
-⊢ ∑ i, ∑ j, ψ i * ((H * A) i j - (A * H) i j) * ψ j + ∑ x, ∑ x_1, ψ x * ((A * H) x x_1 - (H * A) x x_1) * ψ x_1 = 0
+error: SteklovAudit/ConcreteMourreExample.lean:46:2: linarith failed to find a contradiction
+ψ : Fin 2 → ℝ
+a✝ :
+  ∑ i,
+      ∑ j,
+        ψ i * ((![![0, 0], ![0, 1]] * ![![0, 1], ![1, 0]]) i j - (![![0, 1], ![1, 0]] * ![![0, 0], ![0, 1]]) i j) *
+          ψ j <
+    1 / 2 * ∑ i, ψ i ^ 2
+⊢ False
+failed
+error: SteklovAudit/ConcreteMourreExample.lean:60:2: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  c ≥ 0
+  b - d ≥ 1
+  a - b ≥ 0
+  -1 ≤ 2*a - c ≤ 0
+where
+ a := ↑t / 2
+ b := |x|
+ c := ↑t
+ d := |↑t|
+error: SteklovAudit/ConcreteMourreExample.lean:65:2: Unknown identifier `multi_scale_error_bounded`
 error: build failed
 ```
 
 ## Lean output
 
 ```
-/home/runner/work/steklov-lean/steklov-lean/AxiomAudit.lean:1:0: error: object file '/home/runner/work/steklov-lean/steklov-lean/.lake/build/lib/lean/SteklovAudit/AbstractMourreFinite.olean' of module SteklovAudit.AbstractMourreFinite does not exist
+/home/runner/work/steklov-lean/steklov-lean/AxiomAudit.lean:1:0: error: object file '/home/runner/work/steklov-lean/steklov-lean/.lake/build/lib/lean/SteklovAudit/ConcreteMourreExample.olean' of module SteklovAudit.ConcreteMourreExample does not exist
 
 ```
