@@ -1,6 +1,6 @@
 # Lean verification status: FAIL
 
-Checked 2026-12-13 00:17 UTC at commit `9e20a49ce596`. Last passing commit: `22345f8322b4`.
+Checked 2026-12-13 00:28 UTC at commit `b7ffdc84e7e3`. Last passing commit: `22345f8322b4`.
 
 Library declarations checked: 0 of 1502 theorems compile with only Lean's standard axioms.
 
@@ -1799,18 +1799,6 @@ a✝ :
     1 / 2 * ∑ i, ψ i ^ 2
 ⊢ False
 failed
-error: SteklovAudit/ConcreteMourreExample.lean:60:2: omega could not prove the goal:
-a possible counterexample may satisfy the constraints
-  c ≥ 0
-  b - d ≥ 1
-  a - b ≥ 0
-  -1 ≤ 2*a - c ≤ 0
-where
- a := ↑t / 2
- b := |x|
- c := ↑t
- d := |↑t|
-error: SteklovAudit/ConcreteMourreExample.lean:65:2: Unknown identifier `multi_scale_error_bounded`
 error: build failed
 ```
 

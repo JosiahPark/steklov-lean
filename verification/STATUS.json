@@ -1,7 +1,7 @@
 {
-  "checked_at": "2026-12-13 00:17 UTC",
+  "checked_at": "2026-12-13 00:28 UTC",
   "lean_exit_code": 1,
-  "commit": "9e20a49ce59638c067c3b72b631d60bf9a78c6a9",
+  "commit": "b7ffdc84e7e3e312cedb15f8d32153780b9fd978",
   "last_passing_commit": "22345f8322b4aa2572c6606d0aecfff95194fe4e",
   "library_declarations_checked": 0,
   "library_declarations": 1502,
@@ -9,8 +9,6 @@
   "ledger_inputs": 6,
   "build_errors": [
     "error: SteklovAudit/ConcreteMourreExample.lean:46:2: linarith failed to find a contradiction",
-    "error: SteklovAudit/ConcreteMourreExample.lean:60:2: omega could not prove the goal:",
-    "error: SteklovAudit/ConcreteMourreExample.lean:65:2: Unknown identifier `multi_scale_error_bounded`",
     "error: build failed"
   ],
   "theorems": 1502,
