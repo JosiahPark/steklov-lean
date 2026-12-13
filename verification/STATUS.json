@@ -1,17 +1,17 @@
 {
-  "checked_at": "2026-12-13 01:11 UTC",
+  "checked_at": "2026-12-13 01:21 UTC",
   "lean_exit_code": 1,
-  "commit": "388055eaac588ff2181f105541b01d34399df2fa",
+  "commit": "367ec70b8e59a0b9481fb45b63dd4e90d3c41eb6",
   "last_passing_commit": "22345f8322b4aa2572c6606d0aecfff95194fe4e",
   "library_declarations_checked": 0,
-  "library_declarations": 1502,
+  "library_declarations": 1505,
   "ledger_inputs_proved_for_operator": 0,
   "ledger_inputs": 6,
   "build_errors": [
     "error: SteklovAudit/AbstractMourreFinite.lean:64:73: unsolved goals",
     "error: build failed"
   ],
-  "theorems": 1502,
+  "theorems": 1505,
   "verified": 0,
   "problems": [
     "SteklovAudit.tetra_face_count",
@@ -1127,6 +1127,9 @@
     "SteklovAudit.ModelEdgeLawSixEdges.finset_sum_littleO",
     "SteklovAudit.ModelEdgeLawSixEdges.six_edge_law",
     "SteklovAudit.ModelEdgeLawSixEdges.six_equal_edges",
+    "SteklovAudit.MourreGrowthFinite.formal_derivative_lower_bound",
+    "SteklovAudit.MourreGrowthFinite.integrated_growth_lower_bound",
+    "SteklovAudit.MourreGrowthFinite.constant_rate_implies_linear_growth",
     "SteklovAudit.MultiChartTrace.trA_eq",
     "SteklovAudit.MultiChartTrace.multichart_trace",
     "SteklovAudit.MultiChartTrace.ex_row",
@@ -1700,6 +1703,7 @@
     "module with theorems but 0 audited declarations: ModelEdgeLawGammaFree.lean",
     "module with theorems but 0 audited declarations: ModelEdgeLawReduction.lean",
     "module with theorems but 0 audited declarations: ModelEdgeLawSixEdges.lean",
+    "module with theorems but 0 audited declarations: MourreGrowthFinite.lean",
     "module with theorems but 0 audited declarations: MultiChartTrace.lean",
     "module with theorems but 0 audited declarations: PartitionAreaAdditivity.lean",
     "module with theorems but 0 audited declarations: PartitionEdgeArea.lean",
@@ -2695,6 +2699,11 @@
       "audited": 0
     },
     {
+      "file": "MourreGrowthFinite.lean",
+      "declared": 3,
+      "audited": 0
+    },
+    {
       "file": "MultiChartTrace.lean",
       "declared": 7,
       "audited": 0
@@ -3245,6 +3254,7 @@
     "ModelEdgeLawGammaFree.lean",
     "ModelEdgeLawReduction.lean",
     "ModelEdgeLawSixEdges.lean",
+    "MourreGrowthFinite.lean",
     "MultiChartTrace.lean",
     "PartitionAreaAdditivity.lean",
     "PartitionEdgeArea.lean",
@@ -10006,6 +10016,24 @@
     {
       "file": "ModelEdgeLawSixEdges.lean",
       "theorem": "SteklovAudit.ModelEdgeLawSixEdges.six_equal_edges",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "MourreGrowthFinite.lean",
+      "theorem": "SteklovAudit.MourreGrowthFinite.formal_derivative_lower_bound",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "MourreGrowthFinite.lean",
+      "theorem": "SteklovAudit.MourreGrowthFinite.integrated_growth_lower_bound",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "MourreGrowthFinite.lean",
+      "theorem": "SteklovAudit.MourreGrowthFinite.constant_rate_implies_linear_growth",
       "axioms": null,
       "status": "NOT CHECKED (name not found by Lean)"
     },

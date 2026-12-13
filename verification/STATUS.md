@@ -1,8 +1,8 @@
 # Lean verification status: FAIL
 
-Checked 2026-12-13 01:11 UTC at commit `388055eaac58`. Last passing commit: `22345f8322b4`.
+Checked 2026-12-13 01:21 UTC at commit `367ec70b8e59`. Last passing commit: `22345f8322b4`.
 
-Library declarations checked: 0 of 1502 theorems compile with only Lean's standard axioms.
+Library declarations checked: 0 of 1505 theorems compile with only Lean's standard axioms.
 
 Ledger inputs proved for the actual operator: 0 of 6. The other inputs are named hypotheses; the two counts are separate.
 
@@ -19,7 +19,7 @@ Named hypotheses behind the conditional main theorem (`MainConditional.lean`): 6
 - H5 edge: (11.3), fed by (7.29), (7.38)/(7.45), (9.1).
 - H6 face: Lemma 7.4 with Section 10.2.
 
-Modules audited: 257 files; files declaring theorems but with 0 audited declarations: 256 FOUND
+Modules audited: 258 files; files declaring theorems but with 0 audited declarations: 257 FOUND
   - SteklovAudit.lean
   - AbstractHSDefect.lean
   - AbstractHSDefectClosed.lean
@@ -204,6 +204,7 @@ Modules audited: 257 files; files declaring theorems but with 0 audited declarat
   - ModelEdgeLawGammaFree.lean
   - ModelEdgeLawReduction.lean
   - ModelEdgeLawSixEdges.lean
+  - MourreGrowthFinite.lean
   - MultiChartTrace.lean
   - PartitionAreaAdditivity.lean
   - PartitionEdgeArea.lean
@@ -1396,6 +1397,9 @@ Tautologies (proof is one of the theorem's own hypotheses): none
 | ModelEdgeLawSixEdges.lean | `SteklovAudit.ModelEdgeLawSixEdges.finset_sum_littleO` | NOT CHECKED (name not found by Lean) |
 | ModelEdgeLawSixEdges.lean | `SteklovAudit.ModelEdgeLawSixEdges.six_edge_law` | NOT CHECKED (name not found by Lean) |
 | ModelEdgeLawSixEdges.lean | `SteklovAudit.ModelEdgeLawSixEdges.six_equal_edges` | NOT CHECKED (name not found by Lean) |
+| MourreGrowthFinite.lean | `SteklovAudit.MourreGrowthFinite.formal_derivative_lower_bound` | NOT CHECKED (name not found by Lean) |
+| MourreGrowthFinite.lean | `SteklovAudit.MourreGrowthFinite.integrated_growth_lower_bound` | NOT CHECKED (name not found by Lean) |
+| MourreGrowthFinite.lean | `SteklovAudit.MourreGrowthFinite.constant_rate_implies_linear_growth` | NOT CHECKED (name not found by Lean) |
 | MultiChartTrace.lean | `SteklovAudit.MultiChartTrace.trA_eq` | NOT CHECKED (name not found by Lean) |
 | MultiChartTrace.lean | `SteklovAudit.MultiChartTrace.multichart_trace` | NOT CHECKED (name not found by Lean) |
 | MultiChartTrace.lean | `SteklovAudit.MultiChartTrace.ex_row` | NOT CHECKED (name not found by Lean) |
