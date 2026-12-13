@@ -61,7 +61,7 @@ theorem mourre_implies_positive_derivative
 theorem commutator_quadratic_form_antisymmetric
     (H A : Matrix n n ℝ) (ψ : n → ℝ) :
     expectation (H * A - A * H) ψ + expectation (A * H - H * A) ψ = 0 := by
-  rw [← neg_sub (H * A) (A * H)]
-  simp [expectation, Finset.sum_neg_distrib]
+  simp only [expectation, Matrix.sub_apply, mul_sub, sub_mul, Finset.sum_sub_distrib]
+  ring
 
 end SteklovAudit.AbstractMourreFinite
