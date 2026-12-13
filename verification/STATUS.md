@@ -1,6 +1,6 @@
 # Lean verification status: FAIL
 
-Checked 2026-12-13 01:21 UTC at commit `367ec70b8e59`. Last passing commit: `22345f8322b4`.
+Checked 2026-12-13 01:57 UTC at commit `4cb8f4651875`. Last passing commit: `22345f8322b4`.
 
 Library declarations checked: 0 of 1505 theorems compile with only Lean's standard axioms.
 
@@ -1793,21 +1793,22 @@ Tautologies (proof is one of the theorem's own hypotheses): none
 ## Build errors
 
 ```
-error: SteklovAudit/AbstractMourreFinite.lean:64:73: unsolved goals
-n : Type u_1
-inst✝¹ : Fintype n
-inst✝ : DecidableEq n
-H A : Matrix n n ℝ
-ψ : n → ℝ
-⊢ ∑ x, ∑ x_1, (ψ x * (H * A) x x_1 * ψ x_1 - ψ x * (A * H) x x_1 * ψ x_1) +
-      ∑ x, ∑ x_1, (ψ x * (A * H) x x_1 * ψ x_1 - ψ x * (H * A) x x_1 * ψ x_1) =
-    0
+error: SteklovAudit/ConcreteMourreExample.lean:46:2: linarith failed to find a contradiction
+ψ : Fin 2 → ℝ
+a✝ :
+  ∑ i,
+      ∑ j,
+        ψ i * ((![![0, 0], ![0, 1]] * ![![0, 1], ![1, 0]]) i j - (![![0, 1], ![1, 0]] * ![![0, 0], ![0, 1]]) i j) *
+          ψ j <
+    1 / 2 * ∑ i, ψ i ^ 2
+⊢ False
+failed
 error: build failed
 ```
 
 ## Lean output
 
 ```
-/home/runner/work/steklov-lean/steklov-lean/AxiomAudit.lean:1:0: error: object file '/home/runner/work/steklov-lean/steklov-lean/.lake/build/lib/lean/SteklovAudit/AbstractMourreFinite.olean' of module SteklovAudit.AbstractMourreFinite does not exist
+/home/runner/work/steklov-lean/steklov-lean/AxiomAudit.lean:1:0: error: object file '/home/runner/work/steklov-lean/steklov-lean/.lake/build/lib/lean/SteklovAudit/ConcreteMourreExample.olean' of module SteklovAudit.ConcreteMourreExample does not exist
 
 ```

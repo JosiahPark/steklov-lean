@@ -1,14 +1,14 @@
 {
-  "checked_at": "2026-12-13 01:21 UTC",
+  "checked_at": "2026-12-13 01:57 UTC",
   "lean_exit_code": 1,
-  "commit": "367ec70b8e59a0b9481fb45b63dd4e90d3c41eb6",
+  "commit": "4cb8f46518750eb0865e36707775dc835d173fde",
   "last_passing_commit": "22345f8322b4aa2572c6606d0aecfff95194fe4e",
   "library_declarations_checked": 0,
   "library_declarations": 1505,
   "ledger_inputs_proved_for_operator": 0,
   "ledger_inputs": 6,
   "build_errors": [
-    "error: SteklovAudit/AbstractMourreFinite.lean:64:73: unsolved goals",
+    "error: SteklovAudit/ConcreteMourreExample.lean:46:2: linarith failed to find a contradiction",
     "error: build failed"
   ],
   "theorems": 1505,
