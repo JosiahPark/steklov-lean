@@ -23,7 +23,8 @@ See [docs/collocation_gaps_2026-12-10.md](docs/collocation_gaps_2026-12-10.md) f
 
 [Current dependency diagram](docs/map/map.svg) · [Current verification report](verification/STATUS.md)
 
-The [interactive map](https://josiahpark.github.io/steklov-lean/docs/map/?view=latest) shows the audited counts for each module. In §§9–10, `AbstractMourreFinite` models a commutator on finite matrices and `FiniteDomainPropagationAbstract` proves the finite geometric error budget. The §7 saturation example treats a finite-dimensional Hilbert–Schmidt bound. The continuum estimate (9.1) remains open.
+The [interactive map](https://josiahpark.github.io/steklov-lean/docs/map/) lets you click a module to list
+its theorems, what each checks and where it sits in the paper. In §§9–10, `AbstractMourreFinite` models a commutator on finite matrices and `FiniteDomainPropagationAbstract` proves the finite geometric error budget. The §7 saturation example treats a finite-dimensional Hilbert–Schmidt bound. The continuum estimate (9.1) remains open.
 
 Each box is a Lean module, placed in the section of the paper it formalizes. Its bar splits its theorems
 into green (paper step, outright), amber (paper step, from named hypotheses) and grey (supporting). Lines
@@ -31,8 +32,6 @@ join modules that use each other. The boxes on the right show the six open input
 
 CI redraws the picture after every verification run (`tools/build_map.py`).
 [docs/map/README.md](docs/map/README.md) lists every module with its counts.
-The [interactive map](https://josiahpark.github.io/steklov-lean/docs/map/) lets you click a module to list
-its theorems, what each checks and where it sits in the paper.
 
 ## Verification status
 
