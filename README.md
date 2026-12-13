@@ -17,16 +17,17 @@ See [docs/collocation_gaps_2026-12-10.md](docs/collocation_gaps_2026-12-10.md) f
 
 ## Dependency map
 
-**Last passing audit · December 10, 2026 · 1,483/1,483.** The colored bars in the module boxes show the classifications recorded by that build.
+**Passing snapshot · December 12 · 1,494/1,494.**
 
-![Colored dependency map from the December 10 passing audit](https://raw.githubusercontent.com/JosiahPark/steklov-lean/b1ff2ef22a5276ed641b10014f1d8f19ffc0a48c/docs/map/map.svg)
+![Colored dependency map from the passing snapshot](https://raw.githubusercontent.com/JosiahPark/steklov-lean/22345f8322b4aa2572c6606d0aecfff95194fe4e/docs/map/map.svg)
 
-The [live CI map](docs/map/README.md) tracks the latest run. The December 11 build stopped at a missing import before the audit could check the declarations.
+[Current dependency diagram](docs/map/map.svg) · [Current verification report](verification/STATUS.md)
+
+The [interactive map](https://josiahpark.github.io/steklov-lean/docs/map/?view=latest) shows the audited counts for each module. In §§9–10, `AbstractMourreFinite` models a commutator on finite matrices and `FiniteDomainPropagationAbstract` proves the finite geometric error budget. The §7 saturation example treats a finite-dimensional Hilbert–Schmidt bound. The continuum estimate (9.1) remains open.
 
 Each box is a Lean module, placed in the section of the paper it formalizes. Its bar splits its theorems
 into green (paper step, outright), amber (paper step, from named hypotheses) and grey (supporting). Lines
-join modules that use each other. The dashed red boxes are the inputs H1–H6 of Theorem 11.1; dashed lines
-point to the modules that partly reduce each.
+join modules that use each other. The boxes on the right show the six open inputs H1–H6 of Theorem 11.1. Dashed lines connect them to supporting modules. Unchecked declarations have no colored bar segment.
 
 CI redraws the picture after every verification run (`tools/build_map.py`).
 [docs/map/README.md](docs/map/README.md) lists every module with its counts.
@@ -35,9 +36,9 @@ its theorems, what each checks and where it sits in the paper.
 
 ## Verification status
 
-The December 10, 2026 audit (22:10 UTC) verified **1,483 of 1,483 theorems** using only Lean’s standard axioms. The dependency map classifies 286 results as direct proofs of paper steps and 69 as proofs from named analytic hypotheses. [Audited commit](https://github.com/JosiahPark/steklov-lean/commit/43e8753679fbb7f3b1b9d06454cfb192a5da9952) · [Verification report](verification/STATUS.md) · [Breakdown by module](docs/map/README.md)
+The [verification report](verification/STATUS.md) records the audited commit, checked declarations and axioms. The [module breakdown](docs/map/README.md) distinguishes direct proofs of paper steps, conditional steps and supporting lemmas.
 
-The latest addition proves that localizing a finite matrix by an orthogonal projection preserves its squared Hilbert–Schmidt upper bound. It also proves a scalar cumulative error is `o(L)` under a vanishing-tail hypothesis. The continuum estimates (7.2) and (7.29) remain open for the tetrahedron operator. [IntegratedHSTransfer.lean](SteklovAudit/IntegratedHSTransfer.lean)
+The finite-dimensional transfer model proves that localizing a finite matrix by an orthogonal projection preserves its squared Hilbert–Schmidt upper bound. It also proves a scalar cumulative error is `o(L)` under a vanishing-tail hypothesis. The continuum estimates (7.2) and (7.29) remain open for the tetrahedron operator. [IntegratedHSTransfer.lean](SteklovAudit/IntegratedHSTransfer.lean)
 
 - **Not checked: the main theorem.** Theorem 11.1 is proved in Lean only from six named hypotheses H1–H6
   (`SteklovAudit/MainConditional.lean`). None of them is proved for the tetrahedron's

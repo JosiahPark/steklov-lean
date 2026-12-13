@@ -56,12 +56,13 @@ theorem concrete_linear_growth (ψ : Fin 2 → ℝ) (hunit : normSq ψ = 1) :
 theorem discrete_escape_from_mourre (t : ℕ) :
     ∀ x : ℤ, |x| ≤ (t / 2 : ℕ) → x ∈ discrete_evol 1 t := by
   intro x hx
-  simp only [discrete_evol, Set.mem_setOf_eq]
-  omega
+  change |x| ≤ (1 : ℤ) * |(t : ℤ)|
+  rw [one_mul, abs_of_nonneg (Int.natCast_nonneg t)]
+  exact hx.trans (by exact_mod_cast Nat.div_le_self t 2)
 
 /-- The concrete instance re-uses the abstract multi-scale geometric budget. -/
 theorem concrete_feeds_multi_scale (C r : ℝ) (hr : 0 ≤ r) (hr1 : r < 1) (hC : 0 ≤ C) :
     ∀ n : ℕ, ∑ k ∈ Finset.range n, C * r ^ k ≤ C / (1 - r) :=
-  multi_scale_error_bounded C r hr hr1 hC
+  discrete_feeds_propagation C r hr hr1 hC
 
 end SteklovAudit.ConcreteMourreExample
