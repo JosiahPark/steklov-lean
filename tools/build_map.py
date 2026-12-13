@@ -334,10 +334,15 @@ def main():
                 thms=T, tedges=tedges, hyp=hyp, total=st["theorems"], ver=st["verified"],
                 layout=dict(W=X0 + PER * (NW + GX) + 260, H=y + 20, NW=NW, NH=NH, bands=bands,
                             spineX=X0 + PER * (NW + GX) + 40))
-    key = hashlib.sha256(json.dumps(data, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+    template = (MAP / "template.html").read_text()
+    snapshot = (MAP / "audit-2026-12-12.json").read_text().strip()
+    data["error"] = (st.get("build_errors") or [""])[0][:240]
+    # Include both UI inputs, but avoid a fresh CI commit for a timestamp alone.
+    key = hashlib.sha256((template + snapshot + json.dumps(data, sort_keys=True, ensure_ascii=False)).encode()).hexdigest()
+    data["commit"] = st.get("commit", "")
     data["build"] = st.get("checked_at", "")
-    html = (MAP / "template.html").read_text().replace("__DATA__", json.dumps(data, ensure_ascii=False))
-    html = html.replace("__SNAPSHOT__", (MAP / "audit-2026-12-10.json").read_text().strip())
+    html = template.replace("__DATA__", json.dumps(data, ensure_ascii=False).replace("<", "\\u003c"))
+    html = html.replace("__SNAPSHOT__", snapshot.replace("<", "\\u003c"))
     (MAP / "index.html").write_text(html)
     (MAP / "map.svg").write_text(render_svg(data) + "\n")
     (MAP / "README.md").write_text(render_readme(data))
