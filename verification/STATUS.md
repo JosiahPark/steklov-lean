@@ -1,8 +1,8 @@
 # Lean verification status: FAIL
 
-Checked 2026-12-14 14:57 UTC at commit `f40b6b84fe03`. Last passing commit: `8df86097b585`.
+Checked 2026-12-14 17:13 UTC at commit `99ad96211f3c`. Last passing commit: `8df86097b585`.
 
-Library declarations checked: 0 of 1570 theorems compile with only Lean's standard axioms.
+Library declarations checked: 0 of 1573 theorems compile with only Lean's standard axioms.
 
 Ledger inputs proved for the actual operator: 0 of 6. The other inputs are named hypotheses; the two counts are separate.
 
@@ -19,7 +19,7 @@ Named hypotheses behind the conditional main theorem (`MainConditional.lean`): 6
 - H5 edge: (11.3), fed by (7.29), (7.38)/(7.45), (9.1).
 - H6 face: Lemma 7.4 with Section 10.2.
 
-Modules audited: 267 files; files declaring theorems but with 0 audited declarations: 266 FOUND
+Modules audited: 268 files; files declaring theorems but with 0 audited declarations: 267 FOUND
   - SteklovAudit.lean
   - AbstractHSDefect.lean
   - AbstractHSDefectClosed.lean
@@ -210,6 +210,7 @@ Modules audited: 267 files; files declaring theorems but with 0 audited declarat
   - MourreLightConeFinite.lean
   - MultiChartTrace.lean
   - NestedCutoffsFinite.lean
+  - PartitionAdaptedRadius.lean
   - PartitionAreaAdditivity.lean
   - PartitionEdgeArea.lean
   - PartitionKeptLength.lean
@@ -1436,6 +1437,8 @@ Tautologies (proof is one of the theorem's own hypotheses): none
 | NestedCutoffsFinite.lean | `SteklovAudit.NestedCutoffsFinite.nested_preserves_hs_bound` | NOT CHECKED (name not found by Lean) |
 | NestedCutoffsFinite.lean | `SteklovAudit.NestedCutoffsFinite.nested_multi_scale_budget` | NOT CHECKED (name not found by Lean) |
 | NestedCutoffsFinite.lean | `SteklovAudit.NestedCutoffsFinite.nested_remainder` | NOT CHECKED (name not found by Lean) |
+| PartitionAdaptedRadius.lean | `SteklovAudit.PartitionAdaptedRadius.euclid_radius_defect` | NOT CHECKED (name not found by Lean) |
+| PartitionAdaptedRadius.lean | `SteklovAudit.PartitionAdaptedRadius.euclid_radius_defect_on_strip` | NOT CHECKED (name not found by Lean) |
 | PartitionAreaAdditivity.lean | `SteklovAudit.PartitionAreaAdditivity.integral_one_eq` | NOT CHECKED (name not found by Lean) |
 | PartitionAreaAdditivity.lean | `SteklovAudit.PartitionAreaAdditivity.sum_integral_weights` | NOT CHECKED (name not found by Lean) |
 | PartitionAreaAdditivity.lean | `SteklovAudit.PartitionAreaAdditivity.area_coeffs_add` | NOT CHECKED (name not found by Lean) |
@@ -1447,6 +1450,7 @@ Tautologies (proof is one of the theorem's own hypotheses): none
 | PartitionEdgeArea.lean | `SteklovAudit.PartitionEdgeArea.edge_strip_mass` | NOT CHECKED (name not found by Lean) |
 | PartitionEdgeArea.lean | `SteklovAudit.PartitionEdgeArea.edge_area_coeff` | NOT CHECKED (name not found by Lean) |
 | PartitionEdgeArea.lean | `SteklovAudit.PartitionEdgeArea.edge_area_integral` | NOT CHECKED (name not found by Lean) |
+| PartitionEdgeArea.lean | `SteklovAudit.PartitionEdgeArea.ledger_length_all_scales` | NOT CHECKED (name not found by Lean) |
 | PartitionKeptLength.lean | `SteklovAudit.PartitionKeptLength.sin_profile_of_two_le` | NOT CHECKED (name not found by Lean) |
 | PartitionKeptLength.lean | `SteklovAudit.PartitionKeptLength.two_le_div` | NOT CHECKED (name not found by Lean) |
 | PartitionKeptLength.lean | `SteklovAudit.PartitionKeptLength.edgeCut_mid` | NOT CHECKED (name not found by Lean) |
@@ -1867,17 +1871,34 @@ Tautologies (proof is one of the theorem's own hypotheses): none
 ## Build errors
 
 ```
-error: SteklovAudit/MourreLightConeFinite.lean:42:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.linearOrder', which is 'noncomputable'
-error: SteklovAudit/MourreLightConeFinite.lean:56:4: mod_cast has type
-  ?m.109 ≤ ↑t
-but is expected to have type
-  mourre_radius θ t ≤ t
+error: SteklovAudit/PartitionEdgeArea.lean:147:6: linarith failed to find a contradiction
+β : ℝ → ℝ
+hβ : Continuous β
+h : IsProfile β
+a ε : ℝ
+ha : 0 ≤ a
+hε : 0 < ε
+hq : Continuous fun z => edgeCut β ε a z ^ 2
+hupper : ∫ (z : ℝ) in 0..a, edgeCut β ε a z ^ 2 ≤ a
+hshort : ¬a ≤ 2 * ε
+f : ℝ → ℝ := fun z => transCut β ε z ^ 2
+hf : Continuous f
+href : Continuous fun z => f (a - z)
+hleft : ∫ (z : ℝ) in 0..a, f z = 3 * ε / 2
+hright : ∫ (z : ℝ) in 0..a, f (a - z) = 3 * ε / 2
+z : ℝ
+a✝¹ : z ∈ Set.Icc 0 a
+a✝ :
+  ((fun z => cos (β (z / ε)) ^ 2) + fun z => cos (β ((a - z) / ε)) ^ 2) z <
+    1 - (1 - cos (β (z / ε)) ^ 2) * (1 - cos (β ((a - z) / ε)) ^ 2)
+⊢ False
+failed
 error: build failed
 ```
 
 ## Lean output
 
 ```
-/home/runner/work/steklov-lean/steklov-lean/AxiomAudit.lean:1:0: error: object file '/home/runner/work/steklov-lean/steklov-lean/.lake/build/lib/lean/SteklovAudit/MourreLightConeFinite.olean' of module SteklovAudit.MourreLightConeFinite does not exist
+/home/runner/work/steklov-lean/steklov-lean/AxiomAudit.lean:1:0: error: object file '/home/runner/work/steklov-lean/steklov-lean/.lake/build/lib/lean/SteklovAudit/PartitionEdgeArea.olean' of module SteklovAudit.PartitionEdgeArea does not exist
 
 ```

@@ -1,18 +1,17 @@
 {
-  "checked_at": "2026-12-14 14:57 UTC",
+  "checked_at": "2026-12-14 17:13 UTC",
   "lean_exit_code": 1,
-  "commit": "f40b6b84fe03ba343d4081e5973ce54565d8f65d",
+  "commit": "99ad96211f3c914b78ca16245780f4fd17297bbd",
   "last_passing_commit": "8df86097b585650e9f92587230298cc026672dc8",
   "library_declarations_checked": 0,
-  "library_declarations": 1570,
+  "library_declarations": 1573,
   "ledger_inputs_proved_for_operator": 0,
   "ledger_inputs": 6,
   "build_errors": [
-    "error: SteklovAudit/MourreLightConeFinite.lean:42:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.linearOrder', which is 'noncomputable'",
-    "error: SteklovAudit/MourreLightConeFinite.lean:56:4: mod_cast has type",
+    "error: SteklovAudit/PartitionEdgeArea.lean:147:6: linarith failed to find a contradiction",
     "error: build failed"
   ],
-  "theorems": 1570,
+  "theorems": 1573,
   "verified": 0,
   "problems": [
     "SteklovAudit.tetra_face_count",
@@ -1158,6 +1157,8 @@
     "SteklovAudit.NestedCutoffsFinite.nested_preserves_hs_bound",
     "SteklovAudit.NestedCutoffsFinite.nested_multi_scale_budget",
     "SteklovAudit.NestedCutoffsFinite.nested_remainder",
+    "SteklovAudit.PartitionAdaptedRadius.euclid_radius_defect",
+    "SteklovAudit.PartitionAdaptedRadius.euclid_radius_defect_on_strip",
     "SteklovAudit.PartitionAreaAdditivity.integral_one_eq",
     "SteklovAudit.PartitionAreaAdditivity.sum_integral_weights",
     "SteklovAudit.PartitionAreaAdditivity.area_coeffs_add",
@@ -1169,6 +1170,7 @@
     "SteklovAudit.PartitionEdgeArea.edge_strip_mass",
     "SteklovAudit.PartitionEdgeArea.edge_area_coeff",
     "SteklovAudit.PartitionEdgeArea.edge_area_integral",
+    "SteklovAudit.PartitionEdgeArea.ledger_length_all_scales",
     "SteklovAudit.PartitionKeptLength.sin_profile_of_two_le",
     "SteklovAudit.PartitionKeptLength.two_le_div",
     "SteklovAudit.PartitionKeptLength.edgeCut_mid",
@@ -1775,6 +1777,7 @@
     "module with theorems but 0 audited declarations: MourreLightConeFinite.lean",
     "module with theorems but 0 audited declarations: MultiChartTrace.lean",
     "module with theorems but 0 audited declarations: NestedCutoffsFinite.lean",
+    "module with theorems but 0 audited declarations: PartitionAdaptedRadius.lean",
     "module with theorems but 0 audited declarations: PartitionAreaAdditivity.lean",
     "module with theorems but 0 audited declarations: PartitionEdgeArea.lean",
     "module with theorems but 0 audited declarations: PartitionKeptLength.lean",
@@ -2804,13 +2807,18 @@
       "audited": 0
     },
     {
+      "file": "PartitionAdaptedRadius.lean",
+      "declared": 2,
+      "audited": 0
+    },
+    {
       "file": "PartitionAreaAdditivity.lean",
       "declared": 4,
       "audited": 0
     },
     {
       "file": "PartitionEdgeArea.lean",
-      "declared": 7,
+      "declared": 8,
       "audited": 0
     },
     {
@@ -3380,6 +3388,7 @@
     "MourreLightConeFinite.lean",
     "MultiChartTrace.lean",
     "NestedCutoffsFinite.lean",
+    "PartitionAdaptedRadius.lean",
     "PartitionAreaAdditivity.lean",
     "PartitionEdgeArea.lean",
     "PartitionKeptLength.lean",
@@ -10329,6 +10338,18 @@
       "status": "NOT CHECKED (name not found by Lean)"
     },
     {
+      "file": "PartitionAdaptedRadius.lean",
+      "theorem": "SteklovAudit.PartitionAdaptedRadius.euclid_radius_defect",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "PartitionAdaptedRadius.lean",
+      "theorem": "SteklovAudit.PartitionAdaptedRadius.euclid_radius_defect_on_strip",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
       "file": "PartitionAreaAdditivity.lean",
       "theorem": "SteklovAudit.PartitionAreaAdditivity.integral_one_eq",
       "axioms": null,
@@ -10391,6 +10412,12 @@
     {
       "file": "PartitionEdgeArea.lean",
       "theorem": "SteklovAudit.PartitionEdgeArea.edge_area_integral",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "PartitionEdgeArea.lean",
+      "theorem": "SteklovAudit.PartitionEdgeArea.ledger_length_all_scales",
       "axioms": null,
       "status": "NOT CHECKED (name not found by Lean)"
     },
