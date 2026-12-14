@@ -1,8 +1,8 @@
 # Lean verification status: FAIL
 
-Checked 2026-12-14 03:42 UTC at commit `80a2726874ec`. Last passing commit: `a3c18bd3b255`.
+Checked 2026-12-14 03:52 UTC at commit `2e86bb3e944d`. Last passing commit: `a3c18bd3b255`.
 
-Library declarations checked: 0 of 1542 theorems compile with only Lean's standard axioms.
+Library declarations checked: 0 of 1562 theorems compile with only Lean's standard axioms.
 
 Ledger inputs proved for the actual operator: 0 of 6. The other inputs are named hypotheses; the two counts are separate.
 
@@ -19,7 +19,7 @@ Named hypotheses behind the conditional main theorem (`MainConditional.lean`): 6
 - H5 edge: (11.3), fed by (7.29), (7.38)/(7.45), (9.1).
 - H6 face: Lemma 7.4 with Section 10.2.
 
-Modules audited: 263 files; files declaring theorems but with 0 audited declarations: 262 FOUND
+Modules audited: 265 files; files declaring theorems but with 0 audited declarations: 264 FOUND
   - SteklovAudit.lean
   - AbstractHSDefect.lean
   - AbstractHSDefectClosed.lean
@@ -247,6 +247,8 @@ Modules audited: 263 files; files declaring theorems but with 0 audited declarat
   - Section7RankLeakage.lean
   - Section7TraceRankAmplification.lean
   - Section7WeightedLeakage.lean
+  - Section9InwardFlux.lean
+  - Section9MovingCutoff.lean
   - Section9NearResonanceObstruction.lean
   - Section9Reentry.lean
   - Section9RotationLeakage.lean
@@ -1619,6 +1621,26 @@ Tautologies (proof is one of the theorem's own hypotheses): none
 | Section7TraceRankAmplification.lean | `SteklovAudit.trace_budget_quadratic` | NOT CHECKED (name not found by Lean) |
 | Section7WeightedLeakage.lean | `SteklovAudit.weighted_gap_square` | NOT CHECKED (name not found by Lean) |
 | Section7WeightedLeakage.lean | `SteklovAudit.weighted_tail_bound` | NOT CHECKED (name not found by Lean) |
+| Section9InwardFlux.lean | `SteklovAudit.Section9InwardFlux.inward_continuous` | NOT CHECKED (name not found by Lean) |
+| Section9InwardFlux.lean | `SteklovAudit.Section9InwardFlux.inward_balance` | NOT CHECKED (name not found by Lean) |
+| Section9InwardFlux.lean | `SteklovAudit.Section9InwardFlux.inward_return_count` | NOT CHECKED (name not found by Lean) |
+| Section9InwardFlux.lean | `SteklovAudit.Section9InwardFlux.exit_with_inward_error` | NOT CHECKED (name not found by Lean) |
+| Section9InwardFlux.lean | `SteklovAudit.Section9InwardFlux.inward_le_norm` | NOT CHECKED (name not found by Lean) |
+| Section9InwardFlux.lean | `SteklovAudit.Section9InwardFlux.cutoff_inward_count` | NOT CHECKED (name not found by Lean) |
+| Section9InwardFlux.lean | `SteklovAudit.Section9InwardFlux.rotation_mass_derivative` | NOT CHECKED (name not found by Lean) |
+| Section9InwardFlux.lean | `SteklovAudit.Section9InwardFlux.outward_cost_zero` | NOT CHECKED (name not found by Lean) |
+| Section9InwardFlux.lean | `SteklovAudit.Section9InwardFlux.returning_cost` | NOT CHECKED (name not found by Lean) |
+| Section9InwardFlux.lean | `SteklovAudit.Section9InwardFlux.half_turn_cost` | NOT CHECKED (name not found by Lean) |
+| Section9MovingCutoff.lean | `SteklovAudit.Section9MovingCutoff.moving_derivative` | NOT CHECKED (name not found by Lean) |
+| Section9MovingCutoff.lean | `SteklovAudit.Section9MovingCutoff.square_loss` | NOT CHECKED (name not found by Lean) |
+| Section9MovingCutoff.lean | `SteklovAudit.Section9MovingCutoff.square_loss_attained` | NOT CHECKED (name not found by Lean) |
+| Section9MovingCutoff.lean | `SteklovAudit.Section9MovingCutoff.paired_factor` | NOT CHECKED (name not found by Lean) |
+| Section9MovingCutoff.lean | `SteklovAudit.Section9MovingCutoff.inward_le_square` | NOT CHECKED (name not found by Lean) |
+| Section9MovingCutoff.lean | `SteklovAudit.Section9MovingCutoff.integrated_inward_le_square` | NOT CHECKED (name not found by Lean) |
+| Section9MovingCutoff.lean | `SteklovAudit.Section9MovingCutoff.moving_return_count` | NOT CHECKED (name not found by Lean) |
+| Section9MovingCutoff.lean | `SteklovAudit.Section9MovingCutoff.moving_persistent_exit` | NOT CHECKED (name not found by Lean) |
+| Section9MovingCutoff.lean | `SteklovAudit.Section9MovingCutoff.energy_le_duration` | NOT CHECKED (name not found by Lean) |
+| Section9MovingCutoff.lean | `SteklovAudit.Section9MovingCutoff.rotation_energy_lower` | NOT CHECKED (name not found by Lean) |
 | Section9NearResonanceObstruction.lean | `SteklovAudit.resonant_defect_identity` | NOT CHECKED (name not found by Lean) |
 | Section9NearResonanceObstruction.lean | `SteklovAudit.exact_resonance_zero_defect` | NOT CHECKED (name not found by Lean) |
 | Section9NearResonanceObstruction.lean | `SteklovAudit.small_gap_unit_identification` | NOT CHECKED (name not found by Lean) |

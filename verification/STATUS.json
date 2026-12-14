@@ -1,10 +1,10 @@
 {
-  "checked_at": "2026-12-14 03:42 UTC",
+  "checked_at": "2026-12-14 03:52 UTC",
   "lean_exit_code": 1,
-  "commit": "80a2726874ecd92ac5bf213b60d8dfd74bae8e35",
+  "commit": "2e86bb3e944d164548ee8ef9a7ba6a958da71e86",
   "last_passing_commit": "a3c18bd3b255034554ac0b199836e2596163d219",
   "library_declarations_checked": 0,
-  "library_declarations": 1542,
+  "library_declarations": 1562,
   "ledger_inputs_proved_for_operator": 0,
   "ledger_inputs": 6,
   "build_errors": [
@@ -12,7 +12,7 @@
     "error: SteklovAudit/Foundations/KBesselIntegrand.lean:91:7: ring failed, ring expressions not equal",
     "error: build failed"
   ],
-  "theorems": 1542,
+  "theorems": 1562,
   "verified": 0,
   "problems": [
     "SteklovAudit.tetra_face_count",
@@ -1345,6 +1345,26 @@
     "SteklovAudit.trace_budget_quadratic",
     "SteklovAudit.weighted_gap_square",
     "SteklovAudit.weighted_tail_bound",
+    "SteklovAudit.Section9InwardFlux.inward_continuous",
+    "SteklovAudit.Section9InwardFlux.inward_balance",
+    "SteklovAudit.Section9InwardFlux.inward_return_count",
+    "SteklovAudit.Section9InwardFlux.exit_with_inward_error",
+    "SteklovAudit.Section9InwardFlux.inward_le_norm",
+    "SteklovAudit.Section9InwardFlux.cutoff_inward_count",
+    "SteklovAudit.Section9InwardFlux.rotation_mass_derivative",
+    "SteklovAudit.Section9InwardFlux.outward_cost_zero",
+    "SteklovAudit.Section9InwardFlux.returning_cost",
+    "SteklovAudit.Section9InwardFlux.half_turn_cost",
+    "SteklovAudit.Section9MovingCutoff.moving_derivative",
+    "SteklovAudit.Section9MovingCutoff.square_loss",
+    "SteklovAudit.Section9MovingCutoff.square_loss_attained",
+    "SteklovAudit.Section9MovingCutoff.paired_factor",
+    "SteklovAudit.Section9MovingCutoff.inward_le_square",
+    "SteklovAudit.Section9MovingCutoff.integrated_inward_le_square",
+    "SteklovAudit.Section9MovingCutoff.moving_return_count",
+    "SteklovAudit.Section9MovingCutoff.moving_persistent_exit",
+    "SteklovAudit.Section9MovingCutoff.energy_le_duration",
+    "SteklovAudit.Section9MovingCutoff.rotation_energy_lower",
     "SteklovAudit.resonant_defect_identity",
     "SteklovAudit.exact_resonance_zero_defect",
     "SteklovAudit.small_gap_unit_identification",
@@ -1784,6 +1804,8 @@
     "module with theorems but 0 audited declarations: Section7RankLeakage.lean",
     "module with theorems but 0 audited declarations: Section7TraceRankAmplification.lean",
     "module with theorems but 0 audited declarations: Section7WeightedLeakage.lean",
+    "module with theorems but 0 audited declarations: Section9InwardFlux.lean",
+    "module with theorems but 0 audited declarations: Section9MovingCutoff.lean",
     "module with theorems but 0 audited declarations: Section9NearResonanceObstruction.lean",
     "module with theorems but 0 audited declarations: Section9Reentry.lean",
     "module with theorems but 0 audited declarations: Section9RotationLeakage.lean",
@@ -2962,6 +2984,16 @@
       "audited": 0
     },
     {
+      "file": "Section9InwardFlux.lean",
+      "declared": 10,
+      "audited": 0
+    },
+    {
+      "file": "Section9MovingCutoff.lean",
+      "declared": 10,
+      "audited": 0
+    },
+    {
       "file": "Section9NearResonanceObstruction.lean",
       "declared": 5,
       "audited": 0
@@ -3365,6 +3397,8 @@
     "Section7RankLeakage.lean",
     "Section7TraceRankAmplification.lean",
     "Section7WeightedLeakage.lean",
+    "Section9InwardFlux.lean",
+    "Section9MovingCutoff.lean",
     "Section9NearResonanceObstruction.lean",
     "Section9Reentry.lean",
     "Section9RotationLeakage.lean",
@@ -11391,6 +11425,126 @@
     {
       "file": "Section7WeightedLeakage.lean",
       "theorem": "SteklovAudit.weighted_tail_bound",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "Section9InwardFlux.lean",
+      "theorem": "SteklovAudit.Section9InwardFlux.inward_continuous",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "Section9InwardFlux.lean",
+      "theorem": "SteklovAudit.Section9InwardFlux.inward_balance",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "Section9InwardFlux.lean",
+      "theorem": "SteklovAudit.Section9InwardFlux.inward_return_count",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "Section9InwardFlux.lean",
+      "theorem": "SteklovAudit.Section9InwardFlux.exit_with_inward_error",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "Section9InwardFlux.lean",
+      "theorem": "SteklovAudit.Section9InwardFlux.inward_le_norm",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "Section9InwardFlux.lean",
+      "theorem": "SteklovAudit.Section9InwardFlux.cutoff_inward_count",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "Section9InwardFlux.lean",
+      "theorem": "SteklovAudit.Section9InwardFlux.rotation_mass_derivative",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "Section9InwardFlux.lean",
+      "theorem": "SteklovAudit.Section9InwardFlux.outward_cost_zero",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "Section9InwardFlux.lean",
+      "theorem": "SteklovAudit.Section9InwardFlux.returning_cost",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "Section9InwardFlux.lean",
+      "theorem": "SteklovAudit.Section9InwardFlux.half_turn_cost",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "Section9MovingCutoff.lean",
+      "theorem": "SteklovAudit.Section9MovingCutoff.moving_derivative",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "Section9MovingCutoff.lean",
+      "theorem": "SteklovAudit.Section9MovingCutoff.square_loss",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "Section9MovingCutoff.lean",
+      "theorem": "SteklovAudit.Section9MovingCutoff.square_loss_attained",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "Section9MovingCutoff.lean",
+      "theorem": "SteklovAudit.Section9MovingCutoff.paired_factor",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "Section9MovingCutoff.lean",
+      "theorem": "SteklovAudit.Section9MovingCutoff.inward_le_square",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "Section9MovingCutoff.lean",
+      "theorem": "SteklovAudit.Section9MovingCutoff.integrated_inward_le_square",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "Section9MovingCutoff.lean",
+      "theorem": "SteklovAudit.Section9MovingCutoff.moving_return_count",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "Section9MovingCutoff.lean",
+      "theorem": "SteklovAudit.Section9MovingCutoff.moving_persistent_exit",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "Section9MovingCutoff.lean",
+      "theorem": "SteklovAudit.Section9MovingCutoff.energy_le_duration",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "Section9MovingCutoff.lean",
+      "theorem": "SteklovAudit.Section9MovingCutoff.rotation_energy_lower",
       "axioms": null,
       "status": "NOT CHECKED (name not found by Lean)"
     },
