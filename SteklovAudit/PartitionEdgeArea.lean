@@ -143,7 +143,7 @@ theorem ledger_length_all_scales (β : ℝ → ℝ) (hβ : Continuous β) (h : I
         (intervalIntegrable_const.sub (hq.intervalIntegrable _ _))
         ((hf.add href).intervalIntegrable _ _)
       intro z _
-      simp only [f, transCut, edgeCut, mul_pow, sin_sq]
+      simp only [Pi.add_apply, f, transCut, edgeCut, mul_pow, sin_sq]
       nlinarith [mul_nonneg (sq_nonneg (cos (β (z / ε)))) (sq_nonneg (cos (β ((a - z) / ε))))]
     rw [intervalIntegral.integral_sub intervalIntegrable_const (hq.intervalIntegrable _ _),
       intervalIntegral.integral_add (hf.intervalIntegrable _ _) (href.intervalIntegrable _ _),
