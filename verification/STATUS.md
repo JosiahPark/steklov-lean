@@ -1,8 +1,8 @@
 # Lean verification status: PASS
 
-Checked 2026-12-14 00:16 UTC at commit `2906cbd587fd`. Last passing commit: `2906cbd587fd`.
+Checked 2026-12-14 00:26 UTC at commit `18b61adf09c7`. Last passing commit: `18b61adf09c7`.
 
-Library declarations checked: 1516 of 1516 theorems compile with only Lean's standard axioms.
+Library declarations checked: 1529 of 1529 theorems compile with only Lean's standard axioms.
 
 Ledger inputs proved for the actual operator: 0 of 6. The other inputs are named hypotheses; the two counts are separate.
 
@@ -19,7 +19,7 @@ Named hypotheses behind the conditional main theorem (`MainConditional.lean`): 6
 - H5 edge: (11.3), fed by (7.29), (7.38)/(7.45), (9.1).
 - H6 face: Lemma 7.4 with Section 10.2.
 
-Modules audited: 260 files; files declaring theorems but with 0 audited declarations: none
+Modules audited: 261 files; files declaring theorems but with 0 audited declarations: none
 
 Escape hatches (sorry, admit, axiom, maxHeartbeats, native_decide, unsafe, opaque): none
 
@@ -1357,6 +1357,19 @@ Tautologies (proof is one of the theorem's own hypotheses): none
 | Section9NearResonanceObstruction.lean | `SteklovAudit.small_gap_unit_identification` | verified (standard axioms only) |
 | Section9NearResonanceObstruction.lean | `SteklovAudit.resonant_entry_decomposition` | verified (standard axioms only) |
 | Section9NearResonanceObstruction.lean | `SteklovAudit.near_resonance_upper_defect` | verified (standard axioms only) |
+| Section9RotationLeakage.lean | `SteklovAudit.Section9RotationLeakage.rate_identity` | verified (standard axioms only) |
+| Section9RotationLeakage.lean | `SteklovAudit.Section9RotationLeakage.positive_iff` | verified (standard axioms only) |
+| Section9RotationLeakage.lean | `SteklovAudit.Section9RotationLeakage.orbit_unit` | verified (standard axioms only) |
+| Section9RotationLeakage.lean | `SteklovAudit.Section9RotationLeakage.orbit_evolves` | verified (standard axioms only) |
+| Section9RotationLeakage.lean | `SteklovAudit.Section9RotationLeakage.orbit_rate` | verified (standard axioms only) |
+| Section9RotationLeakage.lean | `SteklovAudit.Section9RotationLeakage.first_zero` | verified (standard axioms only) |
+| Section9RotationLeakage.lean | `SteklovAudit.Section9RotationLeakage.observable_eq` | verified (standard axioms only) |
+| Section9RotationLeakage.lean | `SteklovAudit.Section9RotationLeakage.observable_derivative` | verified (standard axioms only) |
+| Section9RotationLeakage.lean | `SteklovAudit.Section9RotationLeakage.integrated_rate` | verified (standard axioms only) |
+| Section9RotationLeakage.lean | `SteklovAudit.Section9RotationLeakage.integrated_leakage` | verified (standard axioms only) |
+| Section9RotationLeakage.lean | `SteklovAudit.Section9RotationLeakage.leakage_from_growth_cap` | verified (standard axioms only) |
+| Section9RotationLeakage.lean | `SteklovAudit.Section9RotationLeakage.must_leave` | verified (standard axioms only) |
+| Section9RotationLeakage.lean | `SteklovAudit.Section9RotationLeakage.average_leakage_error` | verified (standard axioms only) |
 | Section9SpectralGapLeakage.lean | `SteklovAudit.spectral_gap_entry_identity` | verified (standard axioms only) |
 | Section9SpectralGapLeakage.lean | `SteklovAudit.spectral_gap_entry_budget` | verified (standard axioms only) |
 | Section9SpectralGapLeakage.lean | `SteklovAudit.spectral_gap_finite_budget` | verified (standard axioms only) |

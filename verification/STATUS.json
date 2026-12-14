@@ -1,15 +1,15 @@
 {
-  "checked_at": "2026-12-14 00:16 UTC",
+  "checked_at": "2026-12-14 00:26 UTC",
   "lean_exit_code": 0,
-  "commit": "2906cbd587fdce467c4d3f2f535808a99b2c16f1",
-  "last_passing_commit": "2906cbd587fdce467c4d3f2f535808a99b2c16f1",
-  "library_declarations_checked": 1516,
-  "library_declarations": 1516,
+  "commit": "18b61adf09c79da23ecd86591bb0d5aeb57b2de0",
+  "last_passing_commit": "18b61adf09c79da23ecd86591bb0d5aeb57b2de0",
+  "library_declarations_checked": 1529,
+  "library_declarations": 1529,
   "ledger_inputs_proved_for_operator": 0,
   "ledger_inputs": 6,
   "build_errors": [],
-  "theorems": 1516,
-  "verified": 1516,
+  "theorems": 1529,
+  "verified": 1529,
   "problems": [],
   "modules_audited": [
     {
@@ -1151,6 +1151,11 @@
       "file": "Section9NearResonanceObstruction.lean",
       "declared": 5,
       "audited": 5
+    },
+    {
+      "file": "Section9RotationLeakage.lean",
+      "declared": 13,
+      "audited": 13
     },
     {
       "file": "Section9SpectralGapLeakage.lean",
@@ -14597,6 +14602,136 @@
     {
       "file": "Section9NearResonanceObstruction.lean",
       "theorem": "SteklovAudit.near_resonance_upper_defect",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "Section9RotationLeakage.lean",
+      "theorem": "SteklovAudit.Section9RotationLeakage.rate_identity",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "Section9RotationLeakage.lean",
+      "theorem": "SteklovAudit.Section9RotationLeakage.positive_iff",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "Section9RotationLeakage.lean",
+      "theorem": "SteklovAudit.Section9RotationLeakage.orbit_unit",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "Section9RotationLeakage.lean",
+      "theorem": "SteklovAudit.Section9RotationLeakage.orbit_evolves",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "Section9RotationLeakage.lean",
+      "theorem": "SteklovAudit.Section9RotationLeakage.orbit_rate",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "Section9RotationLeakage.lean",
+      "theorem": "SteklovAudit.Section9RotationLeakage.first_zero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "Section9RotationLeakage.lean",
+      "theorem": "SteklovAudit.Section9RotationLeakage.observable_eq",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "Section9RotationLeakage.lean",
+      "theorem": "SteklovAudit.Section9RotationLeakage.observable_derivative",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "Section9RotationLeakage.lean",
+      "theorem": "SteklovAudit.Section9RotationLeakage.integrated_rate",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "Section9RotationLeakage.lean",
+      "theorem": "SteklovAudit.Section9RotationLeakage.integrated_leakage",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "Section9RotationLeakage.lean",
+      "theorem": "SteklovAudit.Section9RotationLeakage.leakage_from_growth_cap",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "Section9RotationLeakage.lean",
+      "theorem": "SteklovAudit.Section9RotationLeakage.must_leave",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "Section9RotationLeakage.lean",
+      "theorem": "SteklovAudit.Section9RotationLeakage.average_leakage_error",
       "axioms": [
         "propext",
         "Classical.choice",
