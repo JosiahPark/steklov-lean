@@ -1,15 +1,15 @@
 {
-  "checked_at": "2026-12-14 17:22 UTC",
+  "checked_at": "2026-12-14 22:22 UTC",
   "lean_exit_code": 0,
-  "commit": "121f689d81940cae331564aef073f7439995fe28",
-  "last_passing_commit": "121f689d81940cae331564aef073f7439995fe28",
-  "library_declarations_checked": 1573,
-  "library_declarations": 1573,
+  "commit": "321d37283fa34dad1577232548fd9bbbfed024cf",
+  "last_passing_commit": "321d37283fa34dad1577232548fd9bbbfed024cf",
+  "library_declarations_checked": 1581,
+  "library_declarations": 1581,
   "ledger_inputs_proved_for_operator": 0,
   "ledger_inputs": 6,
   "build_errors": [],
-  "theorems": 1573,
-  "verified": 1573,
+  "theorems": 1581,
+  "verified": 1581,
   "problems": [],
   "modules_audited": [
     {
@@ -281,6 +281,16 @@
       "file": "FullTraceSmallSeparate.lean",
       "declared": 6,
       "audited": 6
+    },
+    {
+      "file": "GeometricMourreNested.lean",
+      "declared": 5,
+      "audited": 5
+    },
+    {
+      "file": "GeometricRateNested.lean",
+      "declared": 3,
+      "audited": 3
     },
     {
       "file": "GridLaw.lean",
@@ -5727,6 +5737,86 @@
     {
       "file": "FullTraceSmallSeparate.lean",
       "theorem": "SteklovAudit.FullTraceSmallSeparate.fullTraceSmall_not_target",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "GeometricMourreNested.lean",
+      "theorem": "SteklovAudit.GeometricMourreNested.geometric_speeds_nonneg",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "GeometricMourreNested.lean",
+      "theorem": "SteklovAudit.GeometricMourreNested.geometric_radius_in_unit_cone",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "GeometricMourreNested.lean",
+      "theorem": "SteklovAudit.GeometricMourreNested.geometric_multi_scale_budget",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "GeometricMourreNested.lean",
+      "theorem": "SteklovAudit.GeometricMourreNested.relative_nested_commutator_expansion",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "GeometricMourreNested.lean",
+      "theorem": "SteklovAudit.GeometricMourreNested.relative_rate_of_upper_bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "GeometricRateNested.lean",
+      "theorem": "SteklovAudit.GeometricRateNested.geometric_const_budget",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "GeometricRateNested.lean",
+      "theorem": "SteklovAudit.GeometricRateNested.geometric_const_remainder",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "GeometricRateNested.lean",
+      "theorem": "SteklovAudit.GeometricRateNested.nested_geometric_budget",
       "axioms": [
         "propext",
         "Classical.choice",

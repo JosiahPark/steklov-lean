@@ -1,8 +1,8 @@
 # Lean verification status: PASS
 
-Checked 2026-12-14 17:22 UTC at commit `121f689d8194`. Last passing commit: `121f689d8194`.
+Checked 2026-12-14 22:22 UTC at commit `321d37283fa3`. Last passing commit: `321d37283fa3`.
 
-Library declarations checked: 1573 of 1573 theorems compile with only Lean's standard axioms.
+Library declarations checked: 1581 of 1581 theorems compile with only Lean's standard axioms.
 
 Ledger inputs proved for the actual operator: 0 of 6. The other inputs are named hypotheses; the two counts are separate.
 
@@ -19,7 +19,7 @@ Named hypotheses behind the conditional main theorem (`MainConditional.lean`): 6
 - H5 edge: (11.3), fed by (7.29), (7.38)/(7.45), (9.1).
 - H6 face: Lemma 7.4 with Section 10.2.
 
-Modules audited: 268 files; files declaring theorems but with 0 audited declarations: none
+Modules audited: 270 files; files declaring theorems but with 0 audited declarations: none
 
 Escape hatches (sorry, admit, axiom, maxHeartbeats, native_decide, unsafe, opaque): none
 
@@ -466,6 +466,14 @@ Tautologies (proof is one of the theorem's own hypotheses): none
 | FullTraceSmallSeparate.lean | `SteklovAudit.FullTraceSmallSeparate.not_littleO_idD` | verified (standard axioms only) |
 | FullTraceSmallSeparate.lean | `SteklovAudit.FullTraceSmallSeparate.traceMatches_fails` | verified (standard axioms only) |
 | FullTraceSmallSeparate.lean | `SteklovAudit.FullTraceSmallSeparate.fullTraceSmall_not_target` | verified (standard axioms only) |
+| GeometricMourreNested.lean | `SteklovAudit.GeometricMourreNested.geometric_speeds_nonneg` | verified (standard axioms only) |
+| GeometricMourreNested.lean | `SteklovAudit.GeometricMourreNested.geometric_radius_in_unit_cone` | verified (standard axioms only) |
+| GeometricMourreNested.lean | `SteklovAudit.GeometricMourreNested.geometric_multi_scale_budget` | verified (standard axioms only) |
+| GeometricMourreNested.lean | `SteklovAudit.GeometricMourreNested.relative_nested_commutator_expansion` | verified (standard axioms only) |
+| GeometricMourreNested.lean | `SteklovAudit.GeometricMourreNested.relative_rate_of_upper_bound` | verified (standard axioms only) |
+| GeometricRateNested.lean | `SteklovAudit.GeometricRateNested.geometric_const_budget` | verified (standard axioms only) |
+| GeometricRateNested.lean | `SteklovAudit.GeometricRateNested.geometric_const_remainder` | verified (standard axioms only) |
+| GeometricRateNested.lean | `SteklovAudit.GeometricRateNested.nested_geometric_budget` | verified (standard axioms only) |
 | GridLaw.lean | `SteklovAudit.GridLaw.stepN_monotone` | verified (standard axioms only) |
 | GridLaw.lean | `SteklovAudit.GridLaw.stepN_nat` | verified (standard axioms only) |
 | GridLaw.lean | `SteklovAudit.GridLaw.stepN_half` | verified (standard axioms only) |
