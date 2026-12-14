@@ -36,6 +36,19 @@ $Q(a,b)=\int_a^b 2\|Pu(t)\|\,\|P G(u(t))-G(Pu(t))\|\,dt.$
 
 The [main build and axiom audit](https://github.com/JosiahPark/steklov-lean/actions/runs/49195230288) verified all 1,537 declarations at [`bdd67bb`](https://github.com/JosiahPark/steklov-lean/commit/bdd67bba3939ab32616025787c6395df34a7963f), including `cutoff_return_count` and `persistent_exit` under the assumptions above. Both use only standard axioms. [Audit record](https://github.com/JosiahPark/steklov-lean/blob/674e443f35753d59e96eb5a317373b9d776ddc5d/verification/STATUS.json)
 
+### Counting inward transfer only
+
+[Section9InwardFlux.lean](SteklovAudit/Section9InwardFlux.lean) replaces the unsigned norm bound by the inward part of the signed mass derivative. For a continuously differentiable exterior mass $M$, put
+
+$$
+I(a,b)=\int_a^b\max(0,-M'(t))\,dt
+=\frac{\int_a^b|M'(t)|\,dt+M(a)-M(b)}{2}
+$$
+
+Every collection of $N$ ordered, nonoverlapping returns across thresholds $h>\ell$ satisfies $N(h-\ell)\le I(a,b)$. The cutoff calculation gives $I(a,b)\le Q(a,b)$. In the rotation model, $M(t)=\sin^2 t$ and $I(0,t)$ vanishes up to $\pi/2$, then equals $1-\sin^2 t$ up to $\pi$. One complete return across the unit gap attains equality.
+
+If the observable criterion forces a crossing above $h$ by time $b$, the weaker one-sided hypothesis $M'\ge -L$ with continuous $L\ge0$ and $\int_a^T L\le h-\ell$ keeps the mass above $\ell$ from that crossing through $T\ge b$. The next operator estimate can therefore target the negative part of the commutator pairing alone.
+
 **Open for (9.1).** Construct the localized observable and cutoff for the actual tetrahedron evolution. Verify the generator-domain and regularity conditions, prove the derivative lower bound with integrated error, and estimate inward transfer uniformly over the required time and frequency scales. The absolute commutator integral can overestimate inward transfer because it also charges outward motion.
 
 [PR #8](https://github.com/JosiahPark/steklov-lean/pull/8) merged the propagation and saturation repairs into main. Its [proof commit](https://github.com/JosiahPark/steklov-lean/commit/0aa01589cc90a99c4b60072d766081e6634fb10c) passed `lake build` and the axiom audit on Lean 4.35.0. All 1,491 declarations verified using only standard axioms. See the [passing branch run](https://github.com/JosiahPark/steklov-lean/actions/runs/48904099790), the [merge build on main](https://github.com/JosiahPark/steklov-lean/actions/runs/48905605058), and the [current audit](verification/STATUS.md).

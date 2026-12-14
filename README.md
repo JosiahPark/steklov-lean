@@ -17,16 +17,16 @@ See [docs/collocation_gaps_2026-12-10.md](docs/collocation_gaps_2026-12-10.md) f
 
 ## Dependency map
 
-**Passing snapshot · December 14 UTC · 1,529/1,529.**
+**Passing snapshot · December 14 UTC · 1,537/1,537.**
 
-![Colored dependency map from the passing snapshot](https://raw.githubusercontent.com/JosiahPark/steklov-lean/61d02c1c20c6b9684da85c7dd2d902b2e1e66e11/docs/map/map.svg)
+![Colored dependency map from the passing snapshot](https://raw.githubusercontent.com/JosiahPark/steklov-lean/44c047fe77d8457e1517187047294e1104cd5138/docs/map/map.svg)
 
 [Current dependency diagram](docs/map/map.svg) · [Current verification report](verification/STATUS.md)
 
 The [interactive map](https://josiahpark.github.io/steklov-lean/docs/map/) lets you click a module to list
 its theorems, what each checks and where it sits in the paper. In §§9–10, `AbstractMourreFinite` models a commutator on finite matrices and `FiniteDomainPropagationAbstract` proves the finite geometric error budget. The §7 saturation example treats a finite-dimensional Hilbert–Schmidt bound. The continuum estimate (9.1) remains open.
 
-The [rotation example](SteklovAudit/Section9RotationLeakage.lean) shows why positivity on a cutoff alone cannot certify propagation. Starting at (1, 0), the state rotates to (cos t, sin t). The commutator rate 2 cos(2t) first reaches zero at π/4. The [interactive §9 model](https://josiahpark.github.io/steklov-lean/docs/map/?view=latest) shows the return to the same axis at π. The [re-entry estimates](SteklovAudit/Section9Reentry.lean) bound completed returns across a fixed mass gap in terms of an integrated commutator norm. A uniform bound for the tetrahedron evolution is still needed.
+The [rotation example](SteklovAudit/Section9RotationLeakage.lean) shows why positivity on a cutoff alone cannot certify propagation. Starting at (1, 0), the state rotates to (cos t, sin t). The commutator rate 2 cos(2t) first reaches zero at π/4. The [interactive §9 model](https://josiahpark.github.io/steklov-lean/docs/map/?view=latest) shows the return to the same axis at π. The [re-entry estimates](SteklovAudit/Section9Reentry.lean) bound completed returns across a fixed mass gap in terms of an integrated commutator norm. The [one-sided estimate](SteklovAudit/Section9InwardFlux.lean) counts only decreases in exterior mass. The rotation incurs exactly one unit of inward transfer during the first half-turn. A uniform bound for the tetrahedron evolution is still needed.
 
 Each box is a Lean module, placed in the section of the paper it formalizes. Its bar splits its theorems
 into green (paper step, outright), amber (paper step, from named hypotheses) and grey (supporting). Lines

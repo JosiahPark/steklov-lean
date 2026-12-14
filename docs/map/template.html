@@ -124,12 +124,12 @@ const snapshot = __SNAPSHOT__;
 const view = new URLSearchParams(location.search).get("view");
 const showSnapshot = view === "snapshot" || (view !== "latest" && latest.ver < latest.total);
 const DATA = showSnapshot ? snapshot : latest;
-document.getElementById("audit-label").textContent = showSnapshot ? "December 13 passing audit" : "Latest mapped audit";
+document.getElementById("audit-label").textContent = showSnapshot ? "December 14 passing audit" : "Latest mapped audit";
 const switchLink = document.getElementById("audit-switch");
 switchLink.href = showSnapshot ? "?view=latest" : "?view=snapshot";
 switchLink.textContent = showSnapshot
   ? `View latest mapped audit (${latest.ver}/${latest.total} verified)`
-  : "View December 13 passing audit (1516/1516)";
+  : "View December 14 passing audit (1537/1537)";
 const repo = "https://github.com/JosiahPark/steklov-lean";
 if (!showSnapshot && latest.error) {
   const failure = document.getElementById("failure");
@@ -294,7 +294,7 @@ function inputDetail(id) {
   side.scrollTop = 0;
 }
 const routes = [
-  ["(9.1) Finite-domain propagation", "Prove propagation for the continuum operator. The rotation exits and returns. A bound on the cutoff commutator can prevent a return over a finite interval. Establishing that bound for the tetrahedron remains open.", ["Section9Reentry","Section9RotationLeakage","FiniteDomainPropagationAbstract","AbstractMourreFinite","ConcreteMourreExample","FiniteDimGoodFamilyCutoff","ProjectedMourreCutoff","DiscretePropagationModel"]],
+  ["(9.1) Finite-domain propagation", "Prove propagation for the continuum operator. Each completed return consumes inward transfer. Bounding this transfer for the tetrahedron evolution remains open.", ["Section9InwardFlux","Section9Reentry","Section9RotationLeakage","FiniteDomainPropagationAbstract","AbstractMourreFinite","ConcreteMourreExample","FiniteDimGoodFamilyCutoff","ProjectedMourreCutoff","DiscretePropagationModel"]],
   ["(7.2) Localized gluing", "Obtain a uniform Hilbert–Schmidt bound for the localized operators.", ["UniformHS71","IntegratedHSTransfer","SaturationExample"]],
   ["(7.29) Cumulative transfer", "Control the accumulated error at fixed time to order o(L).", ["Section7CumulativeTransfer","CumulativeTransferAbstract","Section7HSTails"]],
   ["(7.38) / (7.45) Wedge coefficient", "Identify the model edge coefficient and transfer it to all six edges.", ["ModelEdgeLawReduction","ModelEdgeLawSixEdges","H5Compare"]]
@@ -316,7 +316,10 @@ function rotationModel() {
     <input aria-label="Rotation time from zero to pi" id="rotationTime" type="range" min="0" max="200" value="100" style="width:100%;accent-color:var(--accent)">
     <div style="display:flex;justify-content:space-between"><span>0</span><span>π/4</span><span>π/2</span><span>3π/4</span><span>π</span></div>
     <p id="rotationReadout"></p>
-    <a href="${repo}/blob/main/SteklovAudit/Section9Reentry.lean">Read the re-entry proofs</a>
+    <div style="display:flex;justify-content:space-between"><b>Cumulative inward transfer</b><span id="fluxValue"></span></div>
+    <div style="margin:5px 0;background:var(--rule);height:6px;border-radius:4px;overflow:hidden"><div id="fluxBar" style="height:100%;background:var(--accent)"></div></div>
+    <p>Only decreases in outside mass count. The first half of the path contributes zero. The return contributes one unit.</p>
+    <a href="${repo}/blob/main/SteklovAudit/Section9InwardFlux.lean">Read the inward transfer proofs</a>
   </div>`;
 }
 function updateRotation(input) {
@@ -329,13 +332,16 @@ function updateRotation(input) {
   element("tip").setAttribute("cy", y);
   element("mass").textContent = (Math.sin(t) ** 2).toFixed(3);
   element("rate").textContent = (k === 50 || k === 150 ? 0 : 2 * Math.cos(2 * t)).toFixed(3);
+  const flux = k <= 100 ? 0 : Math.cos(t) ** 2;
+  element("fluxValue").textContent = flux.toFixed(3);
+  element("fluxBar").style.width = (100 * flux) + "%";
   const marks = {0:"0", 50:"π/4", 100:"π/2", 150:"3π/4", 200:"π"};
   const state = k === 0 ? "On the first axis" : k === 200 ? "Back on the first axis" :
     k === 100 ? "All mass outside" : k === 50 || k === 150 ? "Rate crosses zero" :
     k < 100 ? "Moving out" : "Returning";
   const label = "t = " + (marks[k] || t.toFixed(3)) + " · " + state;
   element("rotationReadout").textContent = label;
-  input.setAttribute("aria-valuetext", label);
+  input.setAttribute("aria-valuetext", label + ", inward transfer " + flux.toFixed(3));
 }
 function roadmap() {
   sel = null; hot(null);
