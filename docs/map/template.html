@@ -91,6 +91,8 @@ header{padding-block:8px;gap:6px}h1{font-size:20px}.sub,.stats .stat:not(:first-
 .controls{flex-wrap:nowrap;overflow-x:auto}.controls>*{flex:none}#q{order:-1}
 aside{flex:0 1 38%;min-height:0}#wrap{min-height:100px}
 }
+.rotation{background:var(--band);padding:10px;border-radius:6px;margin:8px 0;font-size:12px}
+.rotation svg{height:auto;max-width:320px}
 </style>
 
 </head>
@@ -122,12 +124,12 @@ const snapshot = __SNAPSHOT__;
 const view = new URLSearchParams(location.search).get("view");
 const showSnapshot = view === "snapshot" || (view !== "latest" && latest.ver < latest.total);
 const DATA = showSnapshot ? snapshot : latest;
-document.getElementById("audit-label").textContent = showSnapshot ? "December 12 passing audit" : "Latest mapped audit";
+document.getElementById("audit-label").textContent = showSnapshot ? "December 13 passing audit" : "Latest mapped audit";
 const switchLink = document.getElementById("audit-switch");
 switchLink.href = showSnapshot ? "?view=latest" : "?view=snapshot";
 switchLink.textContent = showSnapshot
   ? `View latest mapped audit (${latest.ver}/${latest.total} verified)`
-  : "View December 12 passing audit (1494/1494)";
+  : "View December 13 passing audit (1516/1516)";
 const repo = "https://github.com/JosiahPark/steklov-lean";
 if (!showSnapshot && latest.error) {
   const failure = document.getElementById("failure");
@@ -292,11 +294,46 @@ function inputDetail(id) {
   side.scrollTop = 0;
 }
 const routes = [
-  ["(9.1) Finite-domain propagation", "Prove propagation for the continuum operator. A positive rate on one axis leaves leakage under evolution uncontrolled. The edge and face terms require continuum estimates.", ["FiniteDomainPropagationAbstract","AbstractMourreFinite","ConcreteMourreExample","FiniteDimGoodFamilyCutoff","ProjectedMourreCutoff","DiscretePropagationModel"]],
+  ["(9.1) Finite-domain propagation", "Prove propagation for the continuum operator. The rotating two-coordinate model loses its positive rate at π/4. The tetrahedron still needs a propagation estimate for the edge and face terms.", ["Section9RotationLeakage","FiniteDomainPropagationAbstract","AbstractMourreFinite","ConcreteMourreExample","FiniteDimGoodFamilyCutoff","ProjectedMourreCutoff","DiscretePropagationModel"]],
   ["(7.2) Localized gluing", "Obtain a uniform Hilbert–Schmidt bound for the localized operators.", ["UniformHS71","IntegratedHSTransfer","SaturationExample"]],
   ["(7.29) Cumulative transfer", "Control the accumulated error at fixed time to order o(L).", ["Section7CumulativeTransfer","CumulativeTransferAbstract","Section7HSTails"]],
   ["(7.38) / (7.45) Wedge coefficient", "Identify the model edge coefficient and transfer it to all six edges.", ["ModelEdgeLawReduction","ModelEdgeLawSixEdges","H5Compare"]]
 ];
+function rotationModel() {
+  return `<div class="rotation">
+    <strong>Rotation from the first axis</strong>
+    <p>Move time forward to follow the state (cos t, sin t). Its squared second coordinate is the mass outside the cutoff.</p>
+    <svg viewBox="0 0 270 112" width="100%" role="img" aria-label="Quarter circle with rotating unit vector and coordinate projections">
+      <path d="M15 10V99H105 M15 10A89 89 0 0 1 104 99" fill="none" stroke="var(--muted)"/>
+      <path id="projection" stroke="var(--muted)" stroke-dasharray="3 3" fill="none"/>
+      <path id="vector" stroke="var(--accent)" stroke-width="2.5"/>
+      <circle id="tip" r="4" fill="var(--accent)"/>
+      <g fill="var(--ink)" font-size="12">
+        <text x="125" y="25">Outside mass · sin² t</text><text id="mass" x="125" y="44" font-size="16"/>
+        <text x="125" y="73">Rate · 2 cos(2t)</text><text id="rate" x="125" y="92" font-size="16"/>
+      </g>
+    </svg>
+    <input aria-label="Rotation time from zero to pi over two" id="rotationTime" type="range" min="0" max="100" value="50" style="width:100%;accent-color:var(--accent)">
+    <div style="display:flex;justify-content:space-between"><span>0</span><span>π/4</span><span>π/2</span></div>
+    <p id="rotationReadout"></p>
+    <a href="${repo}/blob/main/SteklovAudit/Section9RotationLeakage.lean">Read the Lean proof</a>
+  </div>`;
+}
+function updateRotation(input) {
+  const k = Number(input.value), t = Math.PI * k / 200;
+  const x = 15 + 89 * Math.cos(t), y = 99 - 89 * Math.sin(t);
+  const element = id => document.getElementById(id);
+  element("vector").setAttribute("d", "M15 99L" + x + " " + y);
+  element("projection").setAttribute("d", "M15 " + y + "H" + x + "V99");
+  element("tip").setAttribute("cx", x);
+  element("tip").setAttribute("cy", y);
+  element("mass").textContent = (Math.sin(t) ** 2).toFixed(3);
+  element("rate").textContent = (2 * Math.cos(2 * t)).toFixed(3);
+  const state = k < 50 ? "Positive rate" : k === 50 ? "First zero" : "Negative rate";
+  const label = "t = " + (k === 50 ? "π/4" : t.toFixed(3)) + " · " + state;
+  element("rotationReadout").textContent = label;
+  input.setAttribute("aria-valuetext", label);
+}
 function roadmap() {
   sel = null; hot(null);
   side.innerHTML = `<h2>Theorem 11.1</h2>
@@ -306,8 +343,10 @@ function roadmap() {
       ${DATA.error.includes("ConcreteMourreExample.lean") ? linkModule("ConcreteMourreExample") : ""}
       <a href="${repo}/commit/${DATA.commit}">Audited commit</a></div>` : ""}
     <h2>Open analytic steps</h2>
-    ${routes.map(([title,goal,ids]) => `<div class="route"><b>${title}</b><p>${goal}</p>${ids.map(linkModule).join(" ")}</div>`).join("")}
+    ${routes.map(([title,goal,ids], index) => `<div class="route"><b>${title}</b><p>${goal}</p>${index === 0 && !showSnapshot ? rotationModel() : ""}${ids.map(linkModule).join(" ")}</div>`).join("")}
     <a href="${repo}/blob/main/docs/collocation_gaps_2026-12-10.md">Read the gap analysis</a>`;
+  const slider = document.getElementById("rotationTime");
+  if (slider) { updateRotation(slider); slider.oninput = () => updateRotation(slider); }
   side.scrollTop = 0;
 }
 side.addEventListener("click", e => {

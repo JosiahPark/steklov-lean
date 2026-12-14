@@ -17,14 +17,16 @@ See [docs/collocation_gaps_2026-12-10.md](docs/collocation_gaps_2026-12-10.md) f
 
 ## Dependency map
 
-**Passing snapshot · December 12 · 1,494/1,494.**
+**Passing snapshot · December 13 · 1,516/1,516.**
 
-![Colored dependency map from the passing snapshot](https://raw.githubusercontent.com/JosiahPark/steklov-lean/22345f8322b4aa2572c6606d0aecfff95194fe4e/docs/map/map.svg)
+![Colored dependency map from the passing snapshot](https://raw.githubusercontent.com/JosiahPark/steklov-lean/baa5a07dfea17805350cd9b626935a9fa3d06b26/docs/map/map.svg)
 
 [Current dependency diagram](docs/map/map.svg) · [Current verification report](verification/STATUS.md)
 
 The [interactive map](https://josiahpark.github.io/steklov-lean/docs/map/) lets you click a module to list
 its theorems, what each checks and where it sits in the paper. In §§9–10, `AbstractMourreFinite` models a commutator on finite matrices and `FiniteDomainPropagationAbstract` proves the finite geometric error budget. The §7 saturation example treats a finite-dimensional Hilbert–Schmidt bound. The continuum estimate (9.1) remains open.
+
+The [rotation example](SteklovAudit/Section9RotationLeakage.lean) shows why positivity on a cutoff alone cannot certify propagation. Starting at (1, 0), the state rotates to (cos t, sin t). The commutator rate 2 cos(2t) first reaches zero at π/4. The [interactive §9 model](https://josiahpark.github.io/steklov-lean/docs/map/?view=latest) plots the state, rate and mass outside the cutoff.
 
 Each box is a Lean module, placed in the section of the paper it formalizes. Its bar splits its theorems
 into green (paper step, outright), amber (paper step, from named hypotheses) and grey (supporting). Lines

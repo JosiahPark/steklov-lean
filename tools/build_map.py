@@ -335,7 +335,7 @@ def main():
                 layout=dict(W=X0 + PER * (NW + GX) + 260, H=y + 20, NW=NW, NH=NH, bands=bands,
                             spineX=X0 + PER * (NW + GX) + 40))
     template = (MAP / "template.html").read_text()
-    snapshot = (MAP / "audit-2026-12-12.json").read_text().strip()
+    snapshot = (MAP / "audit-2026-12-13.json").read_text().strip()
     data["error"] = (st.get("build_errors") or [""])[0][:240]
     # Include both UI inputs, but avoid a fresh CI commit for a timestamp alone.
     key = hashlib.sha256((template + snapshot + json.dumps(data, sort_keys=True, ensure_ascii=False)).encode()).hexdigest()
