@@ -294,7 +294,7 @@ function inputDetail(id) {
   side.scrollTop = 0;
 }
 const routes = [
-  ["(9.1) Finite-domain propagation", "Prove propagation for the continuum operator. Each completed return consumes inward transfer. Bounding this transfer for the tetrahedron evolution remains open.", ["Section9InwardFlux","Section9Reentry","Section9RotationLeakage","FiniteDomainPropagationAbstract","AbstractMourreFinite","ConcreteMourreExample","FiniteDimGoodFamilyCutoff","ProjectedMourreCutoff","DiscretePropagationModel"]],
+  ["(9.1) Finite-domain propagation", "Prove propagation for the continuum operator. For a moving cutoff, a lower bound on the signed flux controls returns through the integrated squared error. Proving this lower bound for the tetrahedron remains open.", ["Section9MovingCutoff","Section9InwardFlux","Section9Reentry","Section9RotationLeakage","FiniteDomainPropagationAbstract","AbstractMourreFinite","ConcreteMourreExample","FiniteDimGoodFamilyCutoff","ProjectedMourreCutoff","DiscretePropagationModel"]],
   ["(7.2) Localized gluing", "Obtain a uniform Hilbert–Schmidt bound for the localized operators.", ["UniformHS71","IntegratedHSTransfer","SaturationExample"]],
   ["(7.29) Cumulative transfer", "Control the accumulated error at fixed time to order o(L).", ["Section7CumulativeTransfer","CumulativeTransferAbstract","Section7HSTails"]],
   ["(7.38) / (7.45) Wedge coefficient", "Identify the model edge coefficient and transfer it to all six edges.", ["ModelEdgeLawReduction","ModelEdgeLawSixEdges","H5Compare"]]
@@ -319,7 +319,13 @@ function rotationModel() {
     <div style="display:flex;justify-content:space-between"><b>Cumulative inward transfer</b><span id="fluxValue"></span></div>
     <div style="margin:5px 0;background:var(--rule);height:6px;border-radius:4px;overflow:hidden"><div id="fluxBar" style="height:100%;background:var(--accent)"></div></div>
     <p>Only decreases in outside mass count. The first half of the path contributes zero. The return contributes one unit.</p>
-    <a href="${repo}/blob/main/SteklovAudit/Section9InwardFlux.lean">Read the inward transfer proofs</a>
+    <a href="${repo}/blob/main/SteklovAudit/Section9InwardFlux.lean">Inward transfer proofs</a>
+    <details style="margin-top:10px"><summary style="cursor:pointer">What does this require of the error?</summary>
+      <p>Suppose the exterior mass satisfies M′ ≥ ‖z‖² + 2⟨z, r⟩. Completing the square gives M′ ≥ −‖r‖². The integrated squared error must cover all inward transfer.</p>
+      <p id="energyFloor" style="font-weight:600"></p>
+      <p>For the rotation, n half-turns require at least n units. The tetrahedron still needs its own estimate.</p>
+      <a href="${repo}/blob/main/SteklovAudit/Section9MovingCutoff.lean">Moving cutoff proofs</a>
+    </details>
   </div>`;
 }
 function updateRotation(input) {
@@ -334,6 +340,7 @@ function updateRotation(input) {
   element("rate").textContent = (k === 50 || k === 150 ? 0 : 2 * Math.cos(2 * t)).toFixed(3);
   const flux = k <= 100 ? 0 : Math.cos(t) ** 2;
   element("fluxValue").textContent = flux.toFixed(3);
+  element("energyFloor").textContent = "Lower bound on error energy ≈ " + flux.toFixed(3) + " (rounded)";
   element("fluxBar").style.width = (100 * flux) + "%";
   const marks = {0:"0", 50:"π/4", 100:"π/2", 150:"3π/4", 200:"π"};
   const state = k === 0 ? "On the first axis" : k === 200 ? "Back on the first axis" :

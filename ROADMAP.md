@@ -49,6 +49,22 @@ Every collection of $N$ ordered, nonoverlapping returns across thresholds $h>\el
 
 If the observable criterion forces a crossing above $h$ by time $b$, the weaker one-sided hypothesis $M'\ge -L$ with continuous $L\ge0$ and $\int_a^T L\le h-\ell$ keeps the mass above $\ell$ from that crossing through $T\ge b$. The next operator estimate can therefore target the negative part of the commutator pairing alone.
 
+### Moving cutoffs and a quadratic error bound
+
+[Section9MovingCutoff.lean](SteklovAudit/Section9MovingCutoff.lean) lets the observation window move. For $u'=G(u)$ and an operator-norm differentiable cutoff $P(t)$, set $x=P(t)u(t)$ and $M=\|x\|^2$. If $\langle x,G(x)\rangle=0$, the exact signed derivative is
+
+$$
+M'=2\langle x,P'u+P G(u)-G(x)\rangle.
+$$
+
+Suppose this derivative is at least $\|z\|^2+2\langle z,r\rangle$. Completing the square shows that the inward rate is at most $\|r\|^2$. Equality is possible at $z=-r$. The module also gives a sufficient factorization for the pairing using an adjoint relation on the observed state.
+
+- For $N$ completed returns across a mass gap $h-\ell>0$, the integrated squared error is at least $N(h-\ell)$.
+- If the earlier growth criterion forces a strict crossing above $h$, a residual bounded by $\varepsilon$ with $(T-a)\varepsilon^2\le h-\ell$ prevents a return to $\ell$ through time $T$.
+- For the rotation, the squared error must integrate to at least $n$ over $n$ half-turns. This restricts any proposed factorization even when its outgoing term is large.
+
+The critical missing step is a construction of $P$, $z$ and $r$ for the actual evolution with a residual estimate uniform in the required scales.
+
 **Open for (9.1).** Construct the localized observable and cutoff for the actual tetrahedron evolution. Verify the generator-domain and regularity conditions, prove the derivative lower bound with integrated error, and estimate inward transfer uniformly over the required time and frequency scales. The absolute commutator integral can overestimate inward transfer because it also charges outward motion.
 
 [PR #8](https://github.com/JosiahPark/steklov-lean/pull/8) merged the propagation and saturation repairs into main. Its [proof commit](https://github.com/JosiahPark/steklov-lean/commit/0aa01589cc90a99c4b60072d766081e6634fb10c) passed `lake build` and the axiom audit on Lean 4.35.0. All 1,491 declarations verified using only standard axioms. See the [passing branch run](https://github.com/JosiahPark/steklov-lean/actions/runs/48904099790), the [merge build on main](https://github.com/JosiahPark/steklov-lean/actions/runs/48905605058), and the [current audit](verification/STATUS.md).
