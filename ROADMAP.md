@@ -17,6 +17,14 @@ The [December 12 build](https://github.com/JosiahPark/steklov-lean/actions/runs/
 
 [FiniteDimGoodFamilyCutoff.lean](SteklovAudit/FiniteDimGoodFamilyCutoff.lean) pairs that restricted rate with a rank-one projection. Removing the second row contracts the squared Frobenius norm for every defect matrix. The unit vector (1, 0) witnesses the rate. Neither estimate gives finite-time propagation. The next analytic task is still (9.1), including control of leakage outside the cutoff. The December 13 [main build and axiom audit](https://github.com/JosiahPark/steklov-lean/actions/runs/49170583078) verified all 1,516 declarations at [`425ad41`](https://github.com/JosiahPark/steklov-lean/commit/425ad41f6ade346b8f426c1da0a99480856a78ad), including `original_expectation_zero` and `first_axis_witness`, using only standard axioms. [Audit record](https://github.com/JosiahPark/steklov-lean/blob/baa5a07dfea17805350cd9b626935a9fa3d06b26/verification/STATUS.json)
 
+### Geometric scales in §9
+
+[GeometricRateNested.lean](SteklovAudit/GeometricRateNested.lean) sums the scalar allowances `Cρᵏ` for `0 ≤ ρ < 1`. After the first `m` scales the unused allowance is exactly `Cρᵐ/(1−ρ)`. Each nested projection inherits the assumed Hilbert–Schmidt bound on the full defect. Proving decay of the defect itself would require a scale-dependent estimate.
+
+[GeometricMourreNested.lean](SteklovAudit/GeometricMourreNested.lean) puts each integer radius `⌊θrᵏt⌋` inside the discrete unit-speed cone for `0 ≤ θ,r ≤ 1`. Its weighted budget is at most `θC/(1−r)` for `r < 1` and `C ≥ 0`. The relative quadratic-form identity keeps both mixed terms. A lower bound on the difference of two expectations also uses an upper bound on the subtracted expectation.
+
+Two finite examples explain those hypotheses. With the swap Hamiltonian, skew generator giving commutator `diag(2,−2)`, successive cutoffs `I,0`, zero defect and state `e₁`, the expectation of the difference is 2 while the difference of expectations is −2. With `H=A=0`, rate `θ=−1`, cutoffs `P=0, Q=I` and a unit state, subtracting the two lower bounds would give `0 ≥ 1`. The continuum step in (9.1) still requires control of the evolved, localized waves on the tetrahedron and the wedge.
+
 ### Finite-time leakage in §9
 
 [Section9RotationLeakage.lean](SteklovAudit/Section9RotationLeakage.lean) treats the skew generator as a continuous-time evolution. On the unit orbit the signed rate is $2-4\sin^2 t$. Its first zero occurs at $\pi/4$. Over any interval of length $T>0$, the average mass outside the first axis differs from $1/2$ by at most $1/(2T)$.
@@ -253,11 +261,11 @@ tetrahedron, so the main theorem stays conditional. Gaps (7.2), (7.29), (7.38)/(
 
 | H | Paper | Says | Lean so far | Still open | Related paper proofs |
 |---|---|---|---|---|---|
-| H1 splitting | §11.2 | `N = V + E + F`: trace linearity of the squared partition | C5: Tr P = Σ_k Tr(χ_k P χ_k) when Σ χ_k² = 1, in finite dimensions; H1 derived from a partition structure | A squared partition for the actual spectral projector | R01.1, R02.1, R13.1, R14.1, R15.1 |
-| H2 area | §11.2 | The area coefficients add to √3 a²/(4π) | C5: additivity of the area coefficients | The area terms for the actual operator | R01.1 |
-| H3 length | §11.2 (vertex cutoffs) | Edge length kept by the vertex cutoffs is 6a + O(ε) | C6: from the cutoff support lengths (interval arithmetic) | The cutoffs themselves | — |
-| H4 vertex | (7.49) | Vertex part, error O(εL) + o(L) | D5: the (7.49) form C_V εL + K(log L + 1) implies H4 (a restatement; the count is unchanged) | (7.49) itself | — |
-| H5 edge | (11.3) | Edge part, error C_ε γ L + o(L) | C4: from the model edge law (7.38)/(7.45) and a cumulative comparison o(L) (B4/B5, with a named tail hypothesis); A: Lemma 7.1′ replaces (7.2); E1/E6/E8: counting transfer at shift δ = L^(−β) when ‖K P‖²_HS = O(L^α), α < 1 | (7.2) for the DtN operator (replaced by 7.1′, whose PDE inputs are not proved), (7.29), (7.38)/(7.45), (9.1) | R16.2, R20.2, R25.1, R27.1, R29.1, R30.1, R32.1, R32.2, R33.1, R33.2, R37.1, R39.1 |
+| H1 splitting | §11.2 | `N = V + E + F`: trace linearity of the squared partition | C5 gives the finite trace identity. K9 splits the integral for normalized eigenfunctions when the weights sum to one and each weighted density is integrable | Identify the boundary spectral projector and verify these conditions for its vertex, edge and face weights | R01.1, R02.1, R13.1, R14.1, R15.1 |
+| H2 area | §11.2 | The area coefficients add to √3 a²/(4π) | K10a adds the localized area coefficients. K10b computes the planar equilateral triangle area and derives the coefficient under the four-face measure identity | Identify the tetrahedron boundary measure with the sum of its four planar face measures and the weights with the operator partition | R01.1 |
+| H3 length | §11.2 (vertex cutoffs) | Edge length kept by the vertex cutoffs is 6a + O(ε) | For the six model edges, `ledger_length_all_scales` bounds the loss by 18ε for every ε > 0 and a ≥ 0. The kept length is exactly 6a − 18ε when 4ε ≤ a | Identify the model weights with the boundary cutoffs. K11b bounds the Euclidean radius error by 2γ²/ε on the strip for z ≥ ε. The adapted radius and its support identities remain open | — |
+| H4 vertex | (7.49) | Vertex part, error O(εL) + o(L) | D5 absorbs the logarithmic remainder K(log L + 1) into o(L) at fixed ε | Establish (7.49) for the vertex-localized count with a leading constant uniform in ε | — |
+| H5 edge | (11.3) | Edge part, error C_ε γ L + o(L) | C4 combines the wedge model law (7.38)/(7.45) with an o(L) cumulative comparison at each fixed ε, γ (B4/B5, with a named tail hypothesis); A: Lemma 7.1′ replaces (7.2); E1/E6/E8: counting transfer at shift δ = L^(−β) when ‖K P‖²_HS = O(L^α), α < 1 | (7.2) for the DtN operator (replaced by 7.1′, whose PDE inputs are not proved), (7.29), (7.38)/(7.45), (9.1) | R16.2, R20.2, R25.1, R27.1, R29.1, R30.1, R32.1, R32.2, R33.1, R33.2, R37.1, R39.1 |
 | H6 face | Lemma 7.4, §10.2 | Face part: zero linear coefficient, error o(L) | Nothing beyond the ledger | Lemma 7.4 and §10.2 | R26.1, R26.2 |
 
 ## R. Paper proofs from the hourly runs that are not yet in Lean
@@ -372,7 +380,7 @@ anywhere, it writes new items in section G aimed at the table below.
 | Low-energy defect bound κ | (7.29) proof | B4 low-energy hypothesis | open |
 | Lipschitz-type bounds Λ, λ for the smoothed counting function | §7 | B3/B4 | not recorded (Josiah to fill) |
 | Finite cutoff → continuous model spectrum | §7 | not formalized (B1 docstring) | open; to be stated as its own field in F1 |
-| Propagation (9.1) | §9 | — | open; whether it enters H5b or only the model law H5a is to be confirmed |
+| Propagation (9.1) | §9 | Geometric error budgets and discrete radii (see “Geometric scales in §9”) | Open for the continuum evolution. Its role in H5b versus the H5a model law still needs confirmation. |
 
 ## G. Next items toward the F table (from 2026-11-05)
 

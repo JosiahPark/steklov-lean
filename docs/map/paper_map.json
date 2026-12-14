@@ -53,6 +53,8 @@
   "ProjectedMourreCutoff": 5,
   "DiscretePropagationModel": 5,
   "FiniteDomainPropagationAbstract": 5,
+  "GeometricRateNested": 5,
+  "GeometricMourreNested": 5,
   "SaturationExample": 3,
   "IntegratedHSTransfer": 3,
   "CumulativeTransferAbstract": 3,
