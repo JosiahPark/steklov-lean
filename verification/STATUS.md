@@ -1,8 +1,8 @@
 # Lean verification status: PASS
 
-Checked 2026-12-14 04:01 UTC at commit `af699d94ff98`. Last passing commit: `af699d94ff98`.
+Checked 2026-12-14 05:11 UTC at commit `944fa00727eb`. Last passing commit: `944fa00727eb`.
 
-Library declarations checked: 1562 of 1562 theorems compile with only Lean's standard axioms.
+Library declarations checked: 1565 of 1565 theorems compile with only Lean's standard axioms.
 
 Ledger inputs proved for the actual operator: 0 of 6. The other inputs are named hypotheses; the two counts are separate.
 
@@ -19,7 +19,7 @@ Named hypotheses behind the conditional main theorem (`MainConditional.lean`): 6
 - H5 edge: (11.3), fed by (7.29), (7.38)/(7.45), (9.1).
 - H6 face: Lemma 7.4 with Section 10.2.
 
-Modules audited: 265 files; files declaring theorems but with 0 audited declarations: none
+Modules audited: 266 files; files declaring theorems but with 0 audited declarations: none
 
 Escape hatches (sorry, admit, axiom, maxHeartbeats, native_decide, unsafe, opaque): none
 
@@ -1162,6 +1162,9 @@ Tautologies (proof is one of the theorem's own hypotheses): none
 | MultiChartTrace.lean | `SteklovAudit.MultiChartTrace.sharp_example_hs2` | verified (standard axioms only) |
 | MultiChartTrace.lean | `SteklovAudit.MultiChartTrace.sharp_example_trace` | verified (standard axioms only) |
 | MultiChartTrace.lean | `SteklovAudit.MultiChartTrace.sharp_example_norm` | verified (standard axioms only) |
+| NestedCutoffsFinite.lean | `SteklovAudit.NestedCutoffsFinite.nested_preserves_hs_bound` | verified (standard axioms only) |
+| NestedCutoffsFinite.lean | `SteklovAudit.NestedCutoffsFinite.nested_multi_scale_budget` | verified (standard axioms only) |
+| NestedCutoffsFinite.lean | `SteklovAudit.NestedCutoffsFinite.nested_remainder` | verified (standard axioms only) |
 | PartitionAreaAdditivity.lean | `SteklovAudit.PartitionAreaAdditivity.integral_one_eq` | verified (standard axioms only) |
 | PartitionAreaAdditivity.lean | `SteklovAudit.PartitionAreaAdditivity.sum_integral_weights` | verified (standard axioms only) |
 | PartitionAreaAdditivity.lean | `SteklovAudit.PartitionAreaAdditivity.area_coeffs_add` | verified (standard axioms only) |
