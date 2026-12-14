@@ -37,11 +37,8 @@ theorem hasDerivAt_r (ν r t : ℝ) :
       (-(cosh t) * (exp (-r * cosh t) * cos (ν * t))) r := by
   have h := ((((hasDerivAt_id' r).neg).mul_const (cosh t)).exp).mul_const (cos (ν * t))
   refine h.congr_deriv ?_
-  first
-    | ring
-    | (beta_reduce; ring)
-    | (simp only []; ring)
-    | (norm_num; ring)
+  simp only [Pi.neg_apply, Pi.mul_apply]
+  ring
 
 /-- Second `r`-derivative of the integrand: `∂_r (-(cosh t) · k) = cosh² t · k`. -/
 theorem hasDerivAt_r2 (ν r t : ℝ) :
@@ -57,9 +54,7 @@ theorem hasDerivAt_exp_cosh (r t : ℝ) :
   refine h.congr_deriv ?_
   first
     | ring
-    | (beta_reduce; ring)
-    | (simp only []; ring)
-    | (norm_num; ring)
+    | (simp only [Pi.neg_apply, Pi.mul_apply]; ring)
 
 /-- The modified Bessel operator applied to the integrand is the `t`-derivative of
 `H ν r t = ν e^{-r cosh t} sin (ν t) - r sinh t e^{-r cosh t} cos (ν t)`. -/
@@ -82,13 +77,10 @@ theorem hasDerivAt_H (ν r t : ℝ) :
       | linarith [Real.cosh_sq_sub_sinh_sq t]
       | simp [Real.cosh_sq]
   refine (h1.sub h2).congr_deriv ?_
+  simp only [Pi.mul_apply]
   first
     | linear_combination (-(r ^ 2 * (exp (-r * cosh t) * cos (ν * t)))) * hc
     | linear_combination (r ^ 2 * (exp (-r * cosh t) * cos (ν * t))) * hc
-    | (beta_reduce;
-       linear_combination (-(r ^ 2 * (exp (-r * cosh t) * cos (ν * t)))) * hc)
-    | (beta_reduce;
-       linear_combination (r ^ 2 * (exp (-r * cosh t) * cos (ν * t))) * hc)
 
 /-- The boundary term at `t = 0` vanishes. -/
 theorem H_zero (ν r : ℝ) :
