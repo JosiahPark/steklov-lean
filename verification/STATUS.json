@@ -1,15 +1,15 @@
 {
-  "checked_at": "2026-12-14 00:26 UTC",
+  "checked_at": "2026-12-14 02:08 UTC",
   "lean_exit_code": 0,
-  "commit": "18b61adf09c79da23ecd86591bb0d5aeb57b2de0",
-  "last_passing_commit": "18b61adf09c79da23ecd86591bb0d5aeb57b2de0",
-  "library_declarations_checked": 1529,
-  "library_declarations": 1529,
+  "commit": "bdd67bba3939ab32616025787c6395df34a7963f",
+  "last_passing_commit": "bdd67bba3939ab32616025787c6395df34a7963f",
+  "library_declarations_checked": 1537,
+  "library_declarations": 1537,
   "ledger_inputs_proved_for_operator": 0,
   "ledger_inputs": 6,
   "build_errors": [],
-  "theorems": 1529,
-  "verified": 1529,
+  "theorems": 1537,
+  "verified": 1537,
   "problems": [],
   "modules_audited": [
     {
@@ -1151,6 +1151,11 @@
       "file": "Section9NearResonanceObstruction.lean",
       "declared": 5,
       "audited": 5
+    },
+    {
+      "file": "Section9Reentry.lean",
+      "declared": 8,
+      "audited": 8
     },
     {
       "file": "Section9RotationLeakage.lean",
@@ -14602,6 +14607,86 @@
     {
       "file": "Section9NearResonanceObstruction.lean",
       "theorem": "SteklovAudit.near_resonance_upper_defect",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "Section9Reentry.lean",
+      "theorem": "SteklovAudit.Section9Reentry.repeated_return",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "Section9Reentry.lean",
+      "theorem": "SteklovAudit.Section9Reentry.drop_le_integral",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "Section9Reentry.lean",
+      "theorem": "SteklovAudit.Section9Reentry.return_count",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "Section9Reentry.lean",
+      "theorem": "SteklovAudit.Section9Reentry.cutoff_derivative",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "Section9Reentry.lean",
+      "theorem": "SteklovAudit.Section9Reentry.cutoff_drop",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "Section9Reentry.lean",
+      "theorem": "SteklovAudit.Section9Reentry.persistent_exit",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "Section9Reentry.lean",
+      "theorem": "SteklovAudit.Section9Reentry.cutoff_return_count",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "Section9Reentry.lean",
+      "theorem": "SteklovAudit.Section9Reentry.rotation_budget_lower",
       "axioms": [
         "propext",
         "Classical.choice",
