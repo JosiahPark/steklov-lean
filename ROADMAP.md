@@ -23,7 +23,18 @@ The [December 12 build](https://github.com/JosiahPark/steklov-lean/actions/runs/
 
 The general result `must_leave` applies to a differentiable observable with $F' \ge c-4M-e$, integrable derivative, mass $M$ and error $e$, and net increase at most $B$. If $(c-4m)T>B+\int e$, some time has $M>m$. This gives an exit criterion, without asserting that the trajectory stays outside afterward.
 
-For (9.1), construct the localized observable for the actual evolution, prove its derivative inequality with an integrated error uniform over the required scales, and control re-entry. None of these operator estimates follows from the rotating example.
+### Re-entry after an exit
+
+The [full audit of the rotation model](https://github.com/JosiahPark/steklov-lean/blob/61d02c1c20c6b9684da85c7dd2d902b2e1e66e11/verification/STATUS.json) checked 1,529 declarations. [Section9Reentry.lean](SteklovAudit/Section9Reentry.lean) extends that model. At each half-turn the exterior mass returns from one to zero. Any continuous nonnegative function whose integral bounds each mass drop must therefore have integral at least $n$ on $[0,n\pi]$.
+
+For a trajectory $u'=G(u)$ in a real inner product space and a bounded linear exterior cutoff $P$, write $M(t)=\|Pu(t)\|^2$. Assume $\langle Pu,G(Pu)\rangle=0$ along the trajectory and the continuity hypotheses in the module. Define
+
+$Q(a,b)=\int_a^b 2\|Pu(t)\|\,\|P G(u(t))-G(Pu(t))\|\,dt.$
+
+- `cutoff_return_count` bounds the number of ordered, nonoverlapping drops from at least $h$ to at most $\ell<h$ by $Q(a,b)/(h-\ell)$. This counts completed transitions across a gap. Arbitrarily small fluctuations need not obey a finite crossing count.
+- `persistent_exit` combines the earlier growth criterion with $Q(a,T)\le h-\ell$. If the growth criterion forces $M(s)>h$ by time $b\le T$, then $M(t)>\ell$ from that crossing through $T$.
+
+**Open for (9.1).** Construct the localized observable and cutoff for the actual tetrahedron evolution. Verify the generator-domain and regularity conditions, prove the derivative lower bound with integrated error, and estimate inward transfer uniformly over the required time and frequency scales. The absolute commutator integral can overestimate inward transfer because it also charges outward motion.
 
 [PR #8](https://github.com/JosiahPark/steklov-lean/pull/8) merged the propagation and saturation repairs into main. Its [proof commit](https://github.com/JosiahPark/steklov-lean/commit/0aa01589cc90a99c4b60072d766081e6634fb10c) passed `lake build` and the axiom audit on Lean 4.35.0. All 1,491 declarations verified using only standard axioms. See the [passing branch run](https://github.com/JosiahPark/steklov-lean/actions/runs/48904099790), the [merge build on main](https://github.com/JosiahPark/steklov-lean/actions/runs/48905605058), and the [current audit](verification/STATUS.md).
 
