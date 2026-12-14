@@ -7,15 +7,11 @@ import SteklovAudit.FiniteDomainPropagationAbstract
 /-!
 # Mourre-controlled discrete light-cone for nested cutoffs
 
-Links a positive commutator constant θ to an explicit discrete light-cone radius.
-Under the abstract Mourre estimate the Heisenberg derivative is at least θ, so
-the conjugate observable grows at least linearly with rate θ. The corresponding
-integer light cone of radius floor(θ · t) is contained in the unit-speed reachable
-set when θ ≤ 1 (or scaled appropriately). Nested good cutoffs inherit the localized
-HS bound while the multi-scale geometric remainder remains controlled by the same θ.
-
-This is still a pure finite-dimensional / discrete model. It does NOT prove the
-continuum estimates (7.2), (7.29), (7.38)/(7.45), (9.1) or the main theorem.
+For a unit state, a commutator lower bound θ gives a lower bound θ·T after
+multiplication by a nonnegative time T. For 0 ≤ θ ≤ 1 the integer radius
+⌊θ·t⌋ lies inside the unit-speed cone defined by `discrete_evol`.
+The nested-cutoff and geometric-sum estimates keep their respective
+contraction and scale assumptions. Continuum propagation in (9.1) remains open.
 -/
 
 namespace SteklovAudit.MourreLightConeFinite
@@ -27,7 +23,7 @@ open SteklovAudit.FiniteDomainPropagationAbstract
 
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- Abstract linear growth of the conjugate observable under a positive rate θ. -/
+/-- Scale the unit-state commutator lower bound by a nonnegative time. -/
 theorem mourre_linear_growth
     (H A : Matrix n n ℝ) (θ : ℝ) (hθ : 0 ≤ θ)
     (hmourre : HasPositiveCommutator H A θ)
@@ -39,7 +35,7 @@ theorem mourre_linear_growth
   linarith
 
 /-- Discrete light-cone radius controlled by the Mourre constant (integer part). -/
-def mourre_radius (θ : ℝ) (t : ℕ) : ℕ :=
+noncomputable def mourre_radius (θ : ℝ) (t : ℕ) : ℕ :=
   Nat.floor (θ * t)
 
 /-- When 0 ≤ θ ≤ 1 the Mourre-controlled radius is contained in the unit-speed cone. -/
@@ -51,10 +47,8 @@ theorem mourre_radius_in_unit_cone
   have hθt : θ * t ≤ t := mul_le_of_le_one_left (Nat.cast_nonneg t) hθ1
   change |x| ≤ (1 : ℤ) * |(t : ℤ)|
   rw [one_mul, abs_of_nonneg (Int.natCast_nonneg t)]
-  have hx' : |x| ≤ (t : ℤ) := by
-    refine hx.trans ?_
-    exact_mod_cast (le_trans (by exact_mod_cast hrad) hθt)
-  exact hx'
+  have hbound : (mourre_radius θ t : ℝ) ≤ (t : ℝ) := hrad.trans hθt
+  exact hx.trans (by exact_mod_cast hbound)
 
 /-- Nested cutoffs preserve the localized HS bound independently of the Mourre radius. -/
 theorem nested_hs_independent_of_radius

@@ -109,4 +109,46 @@ theorem edge_area_integral (β : ℝ → ℝ) (hβ : Continuous β) (h : IsProfi
   rw [edge_strip_mass β hβ h hε ha hγ]
   exact edge_area_coeff a ε γ
 
+/-- For all positive cutoff scales, the six model edges lose at most `18 * ε` in total.
+When the endpoint supports overlap, their separate losses still give an upper bound. -/
+theorem ledger_length_all_scales (β : ℝ → ℝ) (hβ : Continuous β) (h : IsProfile β)
+    {a ε : ℝ} (ha : 0 ≤ a) (hε : 0 < ε) :
+    |6 * (∫ z in (0 : ℝ)..a, edgeCut β ε a z ^ 2) - 6 * a| ≤ 18 * ε := by
+  have hq := edgeCut_continuous β hβ ε a
+  have hupper : (∫ z in (0 : ℝ)..a, edgeCut β ε a z ^ 2) ≤ a := by
+    calc
+      _ ≤ ∫ _z in (0 : ℝ)..a, (1 : ℝ) := by
+        apply intervalIntegral.integral_mono_on ha (hq.intervalIntegrable _ _) intervalIntegrable_const
+        intro z _
+        simp only [edgeCut, mul_pow]
+        simpa using mul_le_mul (sin_sq_le_one (β (z / ε))) (sin_sq_le_one (β ((a - z) / ε)))
+          (sq_nonneg _) zero_le_one
+      _ = a := by simp
+  apply abs_le.mpr
+  refine ⟨?_, by linarith⟩
+  by_cases hshort : a ≤ 2 * ε
+  · have hnonneg := intervalIntegral.integral_nonneg (μ := MeasureTheory.volume) ha
+        (fun z _ => sq_nonneg (edgeCut β ε a z))
+    linarith
+  · let f : ℝ → ℝ := fun z => transCut β ε z ^ 2
+    have hf : Continuous f := transCut_continuous β hβ ε
+    have href : Continuous (fun z => f (a - z)) := hf.comp (continuous_const.sub continuous_id)
+    have hleft : (∫ z in (0 : ℝ)..a, f z) = 3 * ε / 2 :=
+      transverse_width_of_le β hβ h hε (le_of_not_ge hshort)
+    have hright : (∫ z in (0 : ℝ)..a, f (a - z)) = 3 * ε / 2 := by
+      simpa [intervalIntegral.integral_comp_sub_left f a] using hleft
+    have hloss : (∫ z in (0 : ℝ)..a, 1 - edgeCut β ε a z ^ 2) ≤
+        ∫ z in (0 : ℝ)..a, f z + f (a - z) := by
+      apply intervalIntegral.integral_mono_on ha
+        (intervalIntegrable_const.sub (hq.intervalIntegrable _ _))
+        ((hf.add href).intervalIntegrable _ _)
+      intro z _
+      simp only [f, transCut, edgeCut, mul_pow, sin_sq]
+      nlinarith [mul_nonneg (sq_nonneg (cos (β (z / ε)))) (sq_nonneg (cos (β ((a - z) / ε))))]
+    rw [intervalIntegral.integral_sub intervalIntegrable_const (hq.intervalIntegrable _ _),
+      intervalIntegral.integral_add (hf.intervalIntegrable _ _) (href.intervalIntegrable _ _),
+      hleft, hright] at hloss
+    simp only [intervalIntegral.integral_const, sub_zero, smul_eq_mul, mul_one] at hloss
+    linarith
+
 end SteklovAudit.PartitionEdgeArea
