@@ -19,6 +19,8 @@ The [December 12 build](https://github.com/JosiahPark/steklov-lean/actions/runs/
 
 ### Geometric scales in §9
 
+The December 14 [build and axiom audit](https://github.com/JosiahPark/steklov-lean/actions/runs/49406123295) verified all 1,581 declarations at [`321d372`](https://github.com/JosiahPark/steklov-lean/commit/321d37283fa34dad1577232548fd9bbbfed024cf), including all three theorems in `GeometricRateNested` and all five in `GeometricMourreNested`. The eight use only `propext`, `Classical.choice` and `Quot.sound`. [Audit record](https://github.com/JosiahPark/steklov-lean/blob/8e6d52cb827404d13b55ff6078b26446ec31c2c2/verification/STATUS.json)
+
 [GeometricRateNested.lean](SteklovAudit/GeometricRateNested.lean) sums the scalar allowances `Cρᵏ` for `0 ≤ ρ < 1`. After the first `m` scales the unused allowance is exactly `Cρᵐ/(1−ρ)`. Each nested projection inherits the assumed Hilbert–Schmidt bound on the full defect. Proving decay of the defect itself would require a scale-dependent estimate.
 
 [GeometricMourreNested.lean](SteklovAudit/GeometricMourreNested.lean) puts each integer radius `⌊θrᵏt⌋` inside the discrete unit-speed cone for `0 ≤ θ,r ≤ 1`. Its weighted budget is at most `θC/(1−r)` for `r < 1` and `C ≥ 0`. The relative quadratic-form identity keeps both mixed terms. A lower bound on the difference of two expectations also uses an upper bound on the subtracted expectation.

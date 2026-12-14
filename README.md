@@ -17,14 +17,14 @@ See [docs/collocation_gaps_2026-12-10.md](docs/collocation_gaps_2026-12-10.md) f
 
 ## Dependency map
 
-**Passing snapshot · December 14 UTC · 1,537/1,537.**
+**Passing snapshot · December 14 UTC · 1,581/1,581.**
 
-![Colored dependency map from the passing snapshot](https://raw.githubusercontent.com/JosiahPark/steklov-lean/44c047fe77d8457e1517187047294e1104cd5138/docs/map/map.svg)
+![Colored dependency map from the passing snapshot](https://raw.githubusercontent.com/JosiahPark/steklov-lean/8e6d52cb827404d13b55ff6078b26446ec31c2c2/docs/map/map.svg)
 
 [Current dependency diagram](docs/map/map.svg) · [Current verification report](verification/STATUS.md)
 
 The [interactive map](https://josiahpark.github.io/steklov-lean/docs/map/) lets you click a module to list
-its theorems, what each checks and where it sits in the paper. In §§9–10, `AbstractMourreFinite` models a commutator on finite matrices and `FiniteDomainPropagationAbstract` proves the finite geometric error budget. The §7 saturation example treats a finite-dimensional Hilbert–Schmidt bound. The continuum estimate (9.1) remains open.
+its theorems, what each checks and where it sits in the paper. In §§9–10, `GeometricRateNested` gives the exact unused allowance after each cutoff scale. `GeometricMourreNested` places each radius inside the discrete unit-speed cone and expands the commutator expectation for successive projected states, including both mixed terms. The §7 saturation example treats a finite-dimensional Hilbert–Schmidt bound. The continuum estimate (9.1) remains open.
 
 The [rotation example](SteklovAudit/Section9RotationLeakage.lean) shows why positivity on a cutoff alone cannot certify propagation. Starting at (1, 0), the state rotates to (cos t, sin t). The commutator rate 2 cos(2t) first reaches zero at π/4. The [interactive §9 model](https://josiahpark.github.io/steklov-lean/docs/map/?view=latest) shows the return to the same axis at π. The [re-entry estimates](SteklovAudit/Section9Reentry.lean) bound completed returns across a fixed mass gap in terms of an integrated commutator norm. The [one-sided estimate](SteklovAudit/Section9InwardFlux.lean) counts only decreases in exterior mass. The rotation incurs exactly one unit of inward transfer during the first half-turn. For [moving cutoffs](SteklovAudit/Section9MovingCutoff.lean), a conditional estimate bounds inward transfer by the integrated squared error. The signed flux inequality and uniform error estimate for the tetrahedron remain open.
 
@@ -37,7 +37,7 @@ CI redraws the picture after every verification run (`tools/build_map.py`).
 
 ## Verification status
 
-The December 13 source inventory contains **1,516 theorem and lemma declarations**. The [module breakdown](docs/map/README.md) lists them by file. The [verification report](verification/STATUS.md) gives the number checked by the axiom audit and identifies the commit it checked.
+On December 14 the build and axiom audit verified **1,581 of 1,581 theorem and lemma declarations** at `321d372` on Lean and Mathlib 4.35.0. [Passing run](https://github.com/JosiahPark/steklov-lean/actions/runs/49406123295) · [Audit record](https://github.com/JosiahPark/steklov-lean/blob/8e6d52cb827404d13b55ff6078b26446ec31c2c2/verification/STATUS.json) · [Module breakdown](docs/map/README.md)
 
 The finite-dimensional transfer model proves that localizing a finite matrix by an orthogonal projection preserves its squared Hilbert–Schmidt upper bound. It also proves a scalar cumulative error is `o(L)` under a vanishing-tail hypothesis. The continuum estimates (7.2) and (7.29) remain open for the tetrahedron operator. [IntegratedHSTransfer.lean](SteklovAudit/IntegratedHSTransfer.lean)
 
