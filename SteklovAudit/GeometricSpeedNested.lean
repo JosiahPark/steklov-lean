@@ -38,16 +38,10 @@ theorem geometric_radius_in_unit_cone
     (k t : ℕ) :
     ∀ x : ℤ, |x| ≤ (mourre_radius (geometric_speed θ ρ k) t : ℤ) →
       x ∈ discrete_evol 1 t := by
-  intro x hx
-  have hspeed : 0 ≤ geometric_speed θ ρ k := mul_nonneg hθ0 (pow_nonneg hρ0 k)
-  have hspeed1 : geometric_speed θ ρ k ≤ 1 := by
-    calc geometric_speed θ ρ k = θ * ρ ^ k
-      _ ≤ θ * 1 := by
-          gcongr
-          · exact hθ0
-          · exact pow_le_one₀ hρ0 hρ1
-      _ ≤ 1 := hθ1
-  exact mourre_radius_in_unit_cone (geometric_speed θ ρ k) hspeed hspeed1 t x hx
+  have hspeed : geometric_speed θ ρ k ≤ θ :=
+    mul_le_of_le_one_right hθ0 (pow_le_one₀ hρ0 hρ1)
+  exact mourre_radius_in_unit_cone _ (mul_nonneg hθ0 (pow_nonneg hρ0 k))
+    (hspeed.trans hθ1) t
 
 /-- Absolute difference of two quadratic forms is bounded by the sum of absolute entrywise
     differences contracted against absolute state values (elementary majorant). -/
@@ -55,20 +49,13 @@ theorem relative_expectation_majorant
     (M N : Matrix n n ℝ) (ψ : n → ℝ) :
     |expectation M ψ - expectation N ψ| ≤
       ∑ i, ∑ j, |M i j - N i j| * |ψ i| * |ψ j| := by
-  -- The difference of expectations expands to a double sum of the entrywise differences.
-  -- The absolute value of a sum is at most the sum of absolute values, and
-  -- |ψ i * d * ψ j| = |ψ i| * |d| * |ψ j|.
-  unfold expectation
-  rw [← Finset.sum_sub_distrib]
-  apply le_trans (abs_sum_le_sum_abs _ _)
-  apply Finset.sum_le_sum
-  intro i hi
-  rw [← Finset.sum_sub_distrib]
-  apply le_trans (abs_sum_le_sum_abs _ _)
-  apply Finset.sum_le_sum
-  intro j hj
-  simp only [mul_sub, sub_mul, abs_mul]
-  exact le_rfl
+  let d (i j : n) := ψ i * (M i j - N i j) * ψ j
+  calc
+    |expectation M ψ - expectation N ψ| = |∑ i, ∑ j, d i j| := by
+      simp only [expectation, d, mul_sub, sub_mul, Finset.sum_sub_distrib]
+    _ ≤ ∑ i, |∑ j, d i j| := Finset.abs_sum_le_sum_abs _ _
+    _ ≤ ∑ i, ∑ j, |d i j| := Finset.sum_le_sum fun _ _ => Finset.abs_sum_le_sum_abs _ _
+    _ = _ := by simp only [d, abs_mul, mul_comm (|ψ _|) (|_ - _|)]
 
 /-- Multi-scale budget under geometrically decaying per-scale constants
     C_k = C · ρ^k. The total remains bounded independently of the number of scales
@@ -79,22 +66,15 @@ theorem geometric_speed_multi_scale_budget
     ∀ m : ℕ, ∑ k ∈ Finset.range m, (geometric_speed θ ρ k * C) * r ^ k ≤
       (θ * C) / (1 - ρ * r) := by
   intro m
-  have hsum : ∑ k ∈ Finset.range m, (θ * ρ ^ k * C) * r ^ k =
-      θ * C * ∑ k ∈ Finset.range m, (ρ * r) ^ k := by
-    simp [geometric_speed, mul_assoc, mul_left_comm, mul_comm, Finset.mul_sum]
-  rw [hsum]
-  exact multi_scale_error_bounded (θ * C) (ρ * r)
-    (mul_nonneg hρ hr) hρr (mul_nonneg hθ hC) m
+  simpa only [geometric_speed, mul_pow, mul_assoc, mul_left_comm, mul_comm] using
+    multi_scale_error_bounded (θ * C) (ρ * r) (mul_nonneg hρ hr) hρr (mul_nonneg hθ hC) m
 
 /-- Exact remainder when speeds decay geometrically. -/
 theorem geometric_speed_remainder
     (θ C ρ r : ℝ) (hρr : ρ * r < 1) (m : ℕ) :
     (θ * C) / (1 - ρ * r) - (∑ k ∈ Finset.range m, (geometric_speed θ ρ k * C) * r ^ k) =
       (θ * C) * (ρ * r) ^ m / (1 - ρ * r) := by
-  have hsum : ∑ k ∈ Finset.range m, (θ * ρ ^ k * C) * r ^ k =
-      θ * C * ∑ k ∈ Finset.range m, (ρ * r) ^ k := by
-    simp [geometric_speed, mul_assoc, mul_left_comm, mul_comm, Finset.mul_sum]
-  rw [hsum]
-  exact multi_scale_error_remainder (θ * C) (ρ * r) hρr m
+  simpa only [geometric_speed, mul_pow, mul_assoc, mul_left_comm, mul_comm] using
+    multi_scale_error_remainder (θ * C) (ρ * r) hρr m
 
 end SteklovAudit.GeometricSpeedNested

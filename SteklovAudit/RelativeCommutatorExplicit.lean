@@ -40,9 +40,6 @@ theorem first_axis_nested_relative_zero
       ((ngc.P (k + 1)).mulVec ψ) =
     expectation (Apos * generator - generator * Apos)
       ((ngc.P k).mulVec ψ) := by
-  dsimp
-  rw [first_axis_nested]
-  -- both projections are literally the same matrix
   rfl
 
 /-- Explicit difference between the unprojected signed form and the first-axis localization. -/
@@ -53,10 +50,9 @@ theorem first_axis_relative_remainder
         (fun i => ∑ j, firstAxis i j * ψ j) =
       -2 * ψ 1 ^ 2 := by
   rw [signed_form, first_axis_rate]
-  simp only [normSq, Fin.sum_univ_two, firstAxis]
-  ring
+  simp [normSq, Fin.sum_univ_two, firstAxis] <;> ring
 
-/-- The relative remainder is non-positive (localization does not increase the signed form). -/
+/-- The relative remainder is non-positive (localization increases or preserves the signed form). -/
 theorem first_axis_relative_nonpos
     (ψ : Fin 2 → ℝ) :
     expectation (Apos * generator - generator * Apos) ψ ≤
@@ -66,8 +62,7 @@ theorem first_axis_relative_nonpos
   nlinarith [sq_nonneg (ψ 1)]
 
 /-- Geometric multi-scale remainder, after fixed-time factor cancellation, is bounded
-    independently of the number of scales (abstract form of the o(L) budget under
-    geometric speed decay). -/
+    independently of the number of scales after the fixed-time scalar cancellation. -/
 theorem geometric_speed_cumulative_cancellation
     (θ C ρ r t : ℝ) (hθ : 0 ≤ θ) (hC : 0 ≤ C) (hρ : 0 ≤ ρ) (hr : 0 ≤ r)
     (hρr : ρ * r < 1) (ht : 0 < |t|) (m : ℕ) :
@@ -80,8 +75,8 @@ theorem geometric_speed_cancelled_le_budget
     (θ C ρ r : ℝ) (hθ : 0 ≤ θ) (hC : 0 ≤ C) (hρ : 0 ≤ ρ) (hr : 0 ≤ r)
     (hρr : ρ * r < 1) (m : ℕ) :
     (θ * C) * (ρ * r) ^ m / (1 - ρ * r) ≤ (θ * C) / (1 - ρ * r) := by
-  have hpos : 0 < 1 - ρ * r := sub_pos.mpr hρr
-  have hpow : 0 ≤ (ρ * r) ^ m := pow_nonneg (mul_nonneg hρ hr) m
-  exact div_le_div_of_nonneg_right (mul_le_of_le_one_right (mul_nonneg hθ hC) (pow_le_one_of_le_one (mul_le_of_le_one_left (mul_nonneg hρ hr) (by linarith)) hpow)) hpos.le
+  exact div_le_div_of_nonneg_right
+    (mul_le_of_le_one_right (mul_nonneg hθ hC) (pow_le_one₀ (mul_nonneg hρ hr) hρr.le))
+    (sub_pos.mpr hρr).le
 
 end SteklovAudit.RelativeCommutatorExplicit
