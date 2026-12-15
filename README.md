@@ -17,9 +17,9 @@ See [docs/collocation_gaps_2026-12-10.md](docs/collocation_gaps_2026-12-10.md) f
 
 ## Dependency map
 
-**Passing snapshot · December 14 UTC · 1,581/1,581.**
+**Passing snapshot · December 15 UTC · 1,601/1,601.**
 
-![Colored dependency map from the passing snapshot](https://raw.githubusercontent.com/JosiahPark/steklov-lean/8e6d52cb827404d13b55ff6078b26446ec31c2c2/docs/map/map.svg)
+![Colored dependency map from the passing snapshot](https://raw.githubusercontent.com/JosiahPark/steklov-lean/19b7d1ac2ed33d0886695b9ecb3533764c8edac8/docs/map/map.svg)
 
 [Current dependency diagram](docs/map/map.svg) · [Current verification report](verification/STATUS.md)
 
@@ -37,7 +37,7 @@ CI redraws the picture after every verification run (`tools/build_map.py`).
 
 ## Verification status
 
-On December 14 the build and axiom audit verified **1,581 of 1,581 theorem and lemma declarations** at `321d372` on Lean and Mathlib 4.35.0. [Passing run](https://github.com/JosiahPark/steklov-lean/actions/runs/49406123295) · [Audit record](https://github.com/JosiahPark/steklov-lean/blob/8e6d52cb827404d13b55ff6078b26446ec31c2c2/verification/STATUS.json) · [Module breakdown](docs/map/README.md)
+On December 15 the build and axiom audit verified **1,601 of 1,601 theorem and lemma declarations** at `9df2dfb` on Lean and Mathlib 4.35.0. [Passing run](https://github.com/JosiahPark/steklov-lean/actions/runs/49646601560) · [Audit record](https://github.com/JosiahPark/steklov-lean/blob/19b7d1ac2ed33d0886695b9ecb3533764c8edac8/verification/STATUS.json) · [Module breakdown](docs/map/README.md)
 
 The finite-dimensional transfer model proves that localizing a finite matrix by an orthogonal projection preserves its squared Hilbert–Schmidt upper bound. It also proves a scalar cumulative error is `o(L)` under a vanishing-tail hypothesis. The continuum estimates (7.2) and (7.29) remain open for the tetrahedron operator. [IntegratedHSTransfer.lean](SteklovAudit/IntegratedHSTransfer.lean)
 
