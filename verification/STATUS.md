@@ -1,8 +1,8 @@
 # Lean verification status: FAIL
 
-Checked 2026-12-15 11:12 UTC at commit `28f2d83a7d4b`. Last passing commit: `65a71ef4705f`.
+Checked 2026-12-15 11:21 UTC at commit `54f90724c3f2`. Last passing commit: `65a71ef4705f`.
 
-Library declarations checked: 0 of 1581 theorems compile with only Lean's standard axioms.
+Library declarations checked: 0 of 1585 theorems compile with only Lean's standard axioms.
 
 Ledger inputs proved for the actual operator: 0 of 6. The other inputs are named hypotheses; the two counts are separate.
 
@@ -19,7 +19,7 @@ Named hypotheses behind the conditional main theorem (`MainConditional.lean`): 6
 - H5 edge: (11.3), fed by (7.29), (7.38)/(7.45), (9.1).
 - H6 face: Lemma 7.4 with Section 10.2.
 
-Modules audited: 271 files; files declaring theorems but with 0 audited declarations: 269 FOUND
+Modules audited: 271 files; files declaring theorems but with 0 audited declarations: 270 FOUND
   - SteklovAudit.lean
   - AbstractHSDefect.lean
   - AbstractHSDefectClosed.lean
@@ -76,6 +76,7 @@ Modules audited: 271 files; files declaring theorems but with 0 audited declarat
   - FullTraceSmallSeparate.lean
   - GeometricMourreNested.lean
   - GeometricRateNested.lean
+  - GeometricSpeedNested.lean
   - GridLaw.lean
   - GrowthInputsWitness.lean
   - H5ColCount.lean
@@ -743,6 +744,10 @@ Tautologies (proof is one of the theorem's own hypotheses): none
 | GeometricRateNested.lean | `SteklovAudit.GeometricRateNested.geometric_const_budget` | NOT CHECKED (name not found by Lean) |
 | GeometricRateNested.lean | `SteklovAudit.GeometricRateNested.geometric_const_remainder` | NOT CHECKED (name not found by Lean) |
 | GeometricRateNested.lean | `SteklovAudit.GeometricRateNested.nested_geometric_budget` | NOT CHECKED (name not found by Lean) |
+| GeometricSpeedNested.lean | `SteklovAudit.GeometricSpeedNested.geometric_radius_in_unit_cone` | NOT CHECKED (name not found by Lean) |
+| GeometricSpeedNested.lean | `SteklovAudit.GeometricSpeedNested.relative_expectation_majorant` | NOT CHECKED (name not found by Lean) |
+| GeometricSpeedNested.lean | `SteklovAudit.GeometricSpeedNested.geometric_speed_multi_scale_budget` | NOT CHECKED (name not found by Lean) |
+| GeometricSpeedNested.lean | `SteklovAudit.GeometricSpeedNested.geometric_speed_remainder` | NOT CHECKED (name not found by Lean) |
 | GridLaw.lean | `SteklovAudit.GridLaw.stepN_monotone` | NOT CHECKED (name not found by Lean) |
 | GridLaw.lean | `SteklovAudit.GridLaw.stepN_nat` | NOT CHECKED (name not found by Lean) |
 | GridLaw.lean | `SteklovAudit.GridLaw.stepN_half` | NOT CHECKED (name not found by Lean) |
@@ -1881,7 +1886,91 @@ Tautologies (proof is one of the theorem's own hypotheses): none
 ## Build errors
 
 ```
-error: SteklovAudit/GeometricSpeedNested.lean:1:0: unexpected identifier; expected command
+error: SteklovAudit/GeometricSpeedNested.lean:45:10: failed to synthesize instance of type class
+  HMul ℝ ℕ Prop
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: SteklovAudit/GeometricSpeedNested.lean:49:10: failed to synthesize instance of type class
+  OfNat Prop 1
+numerals are polymorphic in Lean, but the numeral `1` cannot be used in a context where the expected type is
+  Prop
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: SteklovAudit/GeometricSpeedNested.lean:46:10: `gcongr` did not make progress.
+
+θ ρ : ℝ
+hθ0 : 0 ≤ θ
+hθ1 : θ ≤ 1
+hρ0 : 0 ≤ ρ
+hρ1 : ρ ≤ 1
+k t : ℕ
+x : ℤ
+hx : |x| ≤ ↑(mourre_radius (geometric_speed θ ρ k) t)
+hspeed : 0 ≤ geometric_speed θ ρ k
+⊢ (geometric_speed θ ρ k = θ * ρ ^ k) ≤ θ * 1
+error: SteklovAudit/GeometricSpeedNested.lean:44:4: 'calc' expression has type
+  (geometric_speed θ ρ k = θ * ρ ^ k) ≤ 1
+but is expected to have type
+  geometric_speed θ ρ k ≤ 1
+error: SteklovAudit/GeometricSpeedNested.lean:63:18: Unknown identifier `abs_sum_le_sum_abs`
+error: SteklovAudit/GeometricSpeedNested.lean:66:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑ x ∈ ?m.78, ?f x - ∑ x ∈ ?m.78, ?g x
+in the target expression
+  ?f✝ i ≤ ∑ j, |M i j - N i j| * |ψ i| * |ψ j|
+
+case h
+n : Type u_1
+inst✝¹ : Fintype n
+inst✝ : DecidableEq n
+M N : Matrix n n ℝ
+ψ : n → ℝ
+i : n
+hi : i ∈ Finset.univ
+⊢ ?f✝ i ≤ ∑ j, |M i j - N i j| * |ψ i| * |ψ j|
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  function expected
+    M i
+error: SteklovAudit/GeometricSpeedNested.lean:83:51: unsolved goals
+θ C ρ r : ℝ
+hθ : 0 ≤ θ
+hC : 0 ≤ C
+hρ : 0 ≤ ρ
+hr : 0 ≤ r
+hρr : ρ * r < 1
+m : ℕ
+⊢ ∑ x ∈ Finset.range m, θ * (C * (ρ ^ x * r ^ x)) = ∑ x ∈ Finset.range m, θ * (C * (ρ * r) ^ x)
+error: SteklovAudit/GeometricSpeedNested.lean:85:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑ k ∈ Finset.range m, θ * ρ ^ k * C * r ^ k
+in the target expression
+  ∑ k ∈ Finset.range m, geometric_speed θ ρ k * C * r ^ k ≤ θ * C / (1 - ρ * r)
+
+θ C ρ r : ℝ
+hθ : 0 ≤ θ
+hC : 0 ≤ C
+hρ : 0 ≤ ρ
+hr : 0 ≤ r
+hρr : ρ * r < 1
+m : ℕ
+hsum : ∑ k ∈ Finset.range m, θ * ρ ^ k * C * r ^ k = θ * C * ∑ k ∈ Finset.range m, (ρ * r) ^ k
+⊢ ∑ k ∈ Finset.range m, geometric_speed θ ρ k * C * r ^ k ≤ θ * C / (1 - ρ * r)
+error: SteklovAudit/GeometricSpeedNested.lean:95:51: unsolved goals
+θ C ρ r : ℝ
+hρr : ρ * r < 1
+m : ℕ
+⊢ ∑ x ∈ Finset.range m, θ * (C * (ρ ^ x * r ^ x)) = ∑ x ∈ Finset.range m, θ * (C * (ρ * r) ^ x)
+error: SteklovAudit/GeometricSpeedNested.lean:97:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑ k ∈ Finset.range m, θ * ρ ^ k * C * r ^ k
+in the target expression
+  θ * C / (1 - ρ * r) - ∑ k ∈ Finset.range m, geometric_speed θ ρ k * C * r ^ k = θ * C * (ρ * r) ^ m / (1 - ρ * r)
+
+θ C ρ r : ℝ
+hρr : ρ * r < 1
+m : ℕ
+hsum : ∑ k ∈ Finset.range m, θ * ρ ^ k * C * r ^ k = θ * C * ∑ k ∈ Finset.range m, (ρ * r) ^ k
+⊢ θ * C / (1 - ρ * r) - ∑ k ∈ Finset.range m, geometric_speed θ ρ k * C * r ^ k = θ * C * (ρ * r) ^ m / (1 - ρ * r)
 error: build failed
 ```
 

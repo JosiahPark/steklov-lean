@@ -1,17 +1,27 @@
 {
-  "checked_at": "2026-12-15 11:12 UTC",
+  "checked_at": "2026-12-15 11:21 UTC",
   "lean_exit_code": 1,
-  "commit": "28f2d83a7d4bad5bc6cf1d6ba0c01c231337f4ae",
+  "commit": "54f90724c3f28dfd71b0a965059a55b9e29ed005",
   "last_passing_commit": "65a71ef4705febf3e8b972b0842cd7df20aed3ac",
   "library_declarations_checked": 0,
-  "library_declarations": 1581,
+  "library_declarations": 1585,
   "ledger_inputs_proved_for_operator": 0,
   "ledger_inputs": 6,
   "build_errors": [
-    "error: SteklovAudit/GeometricSpeedNested.lean:1:0: unexpected identifier; expected command",
+    "error: SteklovAudit/GeometricSpeedNested.lean:45:10: failed to synthesize instance of type class",
+    "error: SteklovAudit/GeometricSpeedNested.lean:49:10: failed to synthesize instance of type class",
+    "error: SteklovAudit/GeometricSpeedNested.lean:46:10: `gcongr` did not make progress.",
+    "error: SteklovAudit/GeometricSpeedNested.lean:44:4: 'calc' expression has type",
+    "error: SteklovAudit/GeometricSpeedNested.lean:63:18: Unknown identifier `abs_sum_le_sum_abs`",
+    "error: SteklovAudit/GeometricSpeedNested.lean:66:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+    "Full error:",
+    "error: SteklovAudit/GeometricSpeedNested.lean:83:51: unsolved goals",
+    "error: SteklovAudit/GeometricSpeedNested.lean:85:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+    "error: SteklovAudit/GeometricSpeedNested.lean:95:51: unsolved goals",
+    "error: SteklovAudit/GeometricSpeedNested.lean:97:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
     "error: build failed"
   ],
-  "theorems": 1581,
+  "theorems": 1585,
   "verified": 0,
   "problems": [
     "SteklovAudit.tetra_face_count",
@@ -461,6 +471,10 @@
     "SteklovAudit.GeometricRateNested.geometric_const_budget",
     "SteklovAudit.GeometricRateNested.geometric_const_remainder",
     "SteklovAudit.GeometricRateNested.nested_geometric_budget",
+    "SteklovAudit.GeometricSpeedNested.geometric_radius_in_unit_cone",
+    "SteklovAudit.GeometricSpeedNested.relative_expectation_majorant",
+    "SteklovAudit.GeometricSpeedNested.geometric_speed_multi_scale_budget",
+    "SteklovAudit.GeometricSpeedNested.geometric_speed_remainder",
     "SteklovAudit.GridLaw.stepN_monotone",
     "SteklovAudit.GridLaw.stepN_nat",
     "SteklovAudit.GridLaw.stepN_half",
@@ -1651,6 +1665,7 @@
     "module with theorems but 0 audited declarations: FullTraceSmallSeparate.lean",
     "module with theorems but 0 audited declarations: GeometricMourreNested.lean",
     "module with theorems but 0 audited declarations: GeometricRateNested.lean",
+    "module with theorems but 0 audited declarations: GeometricSpeedNested.lean",
     "module with theorems but 0 audited declarations: GridLaw.lean",
     "module with theorems but 0 audited declarations: GrowthInputsWitness.lean",
     "module with theorems but 0 audited declarations: H5ColCount.lean",
@@ -2148,7 +2163,7 @@
     },
     {
       "file": "GeometricSpeedNested.lean",
-      "declared": 0,
+      "declared": 4,
       "audited": 0
     },
     {
@@ -3279,6 +3294,7 @@
     "FullTraceSmallSeparate.lean",
     "GeometricMourreNested.lean",
     "GeometricRateNested.lean",
+    "GeometricSpeedNested.lean",
     "GridLaw.lean",
     "GrowthInputsWitness.lean",
     "H5ColCount.lean",
@@ -6185,6 +6201,30 @@
     {
       "file": "GeometricRateNested.lean",
       "theorem": "SteklovAudit.GeometricRateNested.nested_geometric_budget",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "GeometricSpeedNested.lean",
+      "theorem": "SteklovAudit.GeometricSpeedNested.geometric_radius_in_unit_cone",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "GeometricSpeedNested.lean",
+      "theorem": "SteklovAudit.GeometricSpeedNested.relative_expectation_majorant",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "GeometricSpeedNested.lean",
+      "theorem": "SteklovAudit.GeometricSpeedNested.geometric_speed_multi_scale_budget",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "GeometricSpeedNested.lean",
+      "theorem": "SteklovAudit.GeometricSpeedNested.geometric_speed_remainder",
       "axioms": null,
       "status": "NOT CHECKED (name not found by Lean)"
     },
