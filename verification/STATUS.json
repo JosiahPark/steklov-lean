@@ -1,10 +1,10 @@
 {
-  "checked_at": "2026-12-15 11:21 UTC",
+  "checked_at": "2026-12-15 13:14 UTC",
   "lean_exit_code": 1,
-  "commit": "54f90724c3f28dfd71b0a965059a55b9e29ed005",
+  "commit": "b983d2b41ceb33506fafcb447773a4db04a1b409",
   "last_passing_commit": "65a71ef4705febf3e8b972b0842cd7df20aed3ac",
   "library_declarations_checked": 0,
-  "library_declarations": 1585,
+  "library_declarations": 1590,
   "ledger_inputs_proved_for_operator": 0,
   "ledger_inputs": 6,
   "build_errors": [
@@ -21,7 +21,7 @@
     "error: SteklovAudit/GeometricSpeedNested.lean:97:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
     "error: build failed"
   ],
-  "theorems": 1585,
+  "theorems": 1590,
   "verified": 0,
   "problems": [
     "SteklovAudit.tetra_face_count",
@@ -1253,6 +1253,11 @@
     "SteklovAudit.RealToIntegerLaw.twoTerm_eq_real",
     "SteklovAudit.RealToIntegerLaw.integer_law_of_real_law",
     "SteklovAudit.RealToIntegerLaw.integer_law_of_inputs",
+    "SteklovAudit.RelativeCommutatorExplicit.first_axis_nested_relative_zero",
+    "SteklovAudit.RelativeCommutatorExplicit.first_axis_relative_remainder",
+    "SteklovAudit.RelativeCommutatorExplicit.first_axis_relative_nonpos",
+    "SteklovAudit.RelativeCommutatorExplicit.geometric_speed_cumulative_cancellation",
+    "SteklovAudit.RelativeCommutatorExplicit.geometric_speed_cancelled_le_budget",
     "SteklovAudit.ResidualLink.slopes_phi0",
     "SteklovAudit.ResidualLink.slopes_phi1",
     "SteklovAudit.ResidualLink.slopes_phi2",
@@ -1815,6 +1820,7 @@
     "module with theorems but 0 audited declarations: ProjectedMourreCutoff.lean",
     "module with theorems but 0 audited declarations: PropagatorTrace.lean",
     "module with theorems but 0 audited declarations: RealToIntegerLaw.lean",
+    "module with theorems but 0 audited declarations: RelativeCommutatorExplicit.lean",
     "module with theorems but 0 audited declarations: ResidualLink.lean",
     "module with theorems but 0 audited declarations: ReviewCandidates.lean",
     "module with theorems but 0 audited declarations: ReviewExtensions.lean",
@@ -2917,6 +2923,11 @@
       "audited": 0
     },
     {
+      "file": "RelativeCommutatorExplicit.lean",
+      "declared": 5,
+      "audited": 0
+    },
+    {
       "file": "ResidualLink.lean",
       "declared": 10,
       "audited": 0
@@ -3444,6 +3455,7 @@
     "ProjectedMourreCutoff.lean",
     "PropagatorTrace.lean",
     "RealToIntegerLaw.lean",
+    "RelativeCommutatorExplicit.lean",
     "ResidualLink.lean",
     "ReviewCandidates.lean",
     "ReviewExtensions.lean",
@@ -10893,6 +10905,36 @@
     {
       "file": "RealToIntegerLaw.lean",
       "theorem": "SteklovAudit.RealToIntegerLaw.integer_law_of_inputs",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "RelativeCommutatorExplicit.lean",
+      "theorem": "SteklovAudit.RelativeCommutatorExplicit.first_axis_nested_relative_zero",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "RelativeCommutatorExplicit.lean",
+      "theorem": "SteklovAudit.RelativeCommutatorExplicit.first_axis_relative_remainder",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "RelativeCommutatorExplicit.lean",
+      "theorem": "SteklovAudit.RelativeCommutatorExplicit.first_axis_relative_nonpos",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "RelativeCommutatorExplicit.lean",
+      "theorem": "SteklovAudit.RelativeCommutatorExplicit.geometric_speed_cumulative_cancellation",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "RelativeCommutatorExplicit.lean",
+      "theorem": "SteklovAudit.RelativeCommutatorExplicit.geometric_speed_cancelled_le_budget",
       "axioms": null,
       "status": "NOT CHECKED (name not found by Lean)"
     },

@@ -1,8 +1,8 @@
 # Lean verification status: FAIL
 
-Checked 2026-12-15 11:21 UTC at commit `54f90724c3f2`. Last passing commit: `65a71ef4705f`.
+Checked 2026-12-15 13:14 UTC at commit `b983d2b41ceb`. Last passing commit: `65a71ef4705f`.
 
-Library declarations checked: 0 of 1585 theorems compile with only Lean's standard axioms.
+Library declarations checked: 0 of 1590 theorems compile with only Lean's standard axioms.
 
 Ledger inputs proved for the actual operator: 0 of 6. The other inputs are named hypotheses; the two counts are separate.
 
@@ -19,7 +19,7 @@ Named hypotheses behind the conditional main theorem (`MainConditional.lean`): 6
 - H5 edge: (11.3), fed by (7.29), (7.38)/(7.45), (9.1).
 - H6 face: Lemma 7.4 with Section 10.2.
 
-Modules audited: 271 files; files declaring theorems but with 0 audited declarations: 270 FOUND
+Modules audited: 272 files; files declaring theorems but with 0 audited declarations: 271 FOUND
   - SteklovAudit.lean
   - AbstractHSDefect.lean
   - AbstractHSDefectClosed.lean
@@ -226,6 +226,7 @@ Modules audited: 271 files; files declaring theorems but with 0 audited declarat
   - ProjectedMourreCutoff.lean
   - PropagatorTrace.lean
   - RealToIntegerLaw.lean
+  - RelativeCommutatorExplicit.lean
   - ResidualLink.lean
   - ReviewCandidates.lean
   - ReviewExtensions.lean
@@ -1526,6 +1527,11 @@ Tautologies (proof is one of the theorem's own hypotheses): none
 | RealToIntegerLaw.lean | `SteklovAudit.RealToIntegerLaw.twoTerm_eq_real` | NOT CHECKED (name not found by Lean) |
 | RealToIntegerLaw.lean | `SteklovAudit.RealToIntegerLaw.integer_law_of_real_law` | NOT CHECKED (name not found by Lean) |
 | RealToIntegerLaw.lean | `SteklovAudit.RealToIntegerLaw.integer_law_of_inputs` | NOT CHECKED (name not found by Lean) |
+| RelativeCommutatorExplicit.lean | `SteklovAudit.RelativeCommutatorExplicit.first_axis_nested_relative_zero` | NOT CHECKED (name not found by Lean) |
+| RelativeCommutatorExplicit.lean | `SteklovAudit.RelativeCommutatorExplicit.first_axis_relative_remainder` | NOT CHECKED (name not found by Lean) |
+| RelativeCommutatorExplicit.lean | `SteklovAudit.RelativeCommutatorExplicit.first_axis_relative_nonpos` | NOT CHECKED (name not found by Lean) |
+| RelativeCommutatorExplicit.lean | `SteklovAudit.RelativeCommutatorExplicit.geometric_speed_cumulative_cancellation` | NOT CHECKED (name not found by Lean) |
+| RelativeCommutatorExplicit.lean | `SteklovAudit.RelativeCommutatorExplicit.geometric_speed_cancelled_le_budget` | NOT CHECKED (name not found by Lean) |
 | ResidualLink.lean | `SteklovAudit.ResidualLink.slopes_phi0` | NOT CHECKED (name not found by Lean) |
 | ResidualLink.lean | `SteklovAudit.ResidualLink.slopes_phi1` | NOT CHECKED (name not found by Lean) |
 | ResidualLink.lean | `SteklovAudit.ResidualLink.slopes_phi2` | NOT CHECKED (name not found by Lean) |
