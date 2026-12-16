@@ -62,6 +62,7 @@
   "SaturationExample": 3,
   "IntegratedHSTransfer": 3,
   "CumulativeTransferAbstract": 3,
+  "DiscreteHSCumulative": 3,
   "ReviewCandidates": 3,
   "ReviewExtensions": 3,
   "AbstractHSDefect": 3,
