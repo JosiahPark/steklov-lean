@@ -1,8 +1,8 @@
 # Lean verification status: PASS
 
-Checked 2026-12-16 05:28 UTC at commit `1e8645fc38fc`. Last passing commit: `1e8645fc38fc`.
+Checked 2026-12-16 06:13 UTC at commit `9bedf61a5820`. Last passing commit: `9bedf61a5820`.
 
-Library declarations checked: 1605 of 1605 theorems compile with only Lean's standard axioms.
+Library declarations checked: 1610 of 1610 theorems compile with only Lean's standard axioms.
 
 Ledger inputs proved for the actual operator: 0 of 6. The other inputs are named hypotheses; the two counts are separate.
 
@@ -19,7 +19,7 @@ Named hypotheses behind the conditional main theorem (`MainConditional.lean`): 6
 - H5 edge: (11.3), fed by (7.29), (7.38)/(7.45), (9.1).
 - H6 face: Lemma 7.4 with Section 10.2.
 
-Modules audited: 275 files; files declaring theorems but with 0 audited declarations: none
+Modules audited: 276 files; files declaring theorems but with 0 audited declarations: none
 
 Escape hatches (sorry, admit, axiom, maxHeartbeats, native_decide, unsafe, opaque): none
 
@@ -1588,6 +1588,11 @@ Tautologies (proof is one of the theorem's own hypotheses): none
 | WedgeChannel.lean | `SteklovAudit.WedgeChannel.anti_upper` | verified (standard axioms only) |
 | WedgeChannel.lean | `SteklovAudit.WedgeChannel.channel_lower` | verified (standard axioms only) |
 | WedgeChannel.lean | `SteklovAudit.WedgeChannel.antisym_physical` | verified (standard axioms only) |
+| WedgeCoeffComparison.lean | `SteklovAudit.WedgeCoeffComparison.flat_frobenius_sq` | verified (standard axioms only) |
+| WedgeCoeffComparison.lean | `SteklovAudit.WedgeCoeffComparison.wedgeMinusFlat_frobenius_sq` | verified (standard axioms only) |
+| WedgeCoeffComparison.lean | `SteklovAudit.WedgeCoeffComparison.wedgeMinusFlat_linear_growth` | verified (standard axioms only) |
+| WedgeCoeffComparison.lean | `SteklovAudit.WedgeCoeffComparison.wedge_cumulative_oL` | verified (standard axioms only) |
+| WedgeCoeffComparison.lean | `SteklovAudit.WedgeCoeffComparison.model_coefficient_positive` | verified (standard axioms only) |
 | WeightedModelLaw.lean | `SteklovAudit.WeightedModelLaw.weighted_law_of_decomp` | verified (standard axioms only) |
 | WeightedModelLaw.lean | `SteklovAudit.WeightedModelLaw.unweighted_model_law` | verified (standard axioms only) |
 | WeightedModelLawNonvacuous.lean | `SteklovAudit.WeightedModelLawNonvacuous.witness_decomp` | verified (standard axioms only) |

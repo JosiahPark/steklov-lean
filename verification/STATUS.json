@@ -1,15 +1,15 @@
 {
-  "checked_at": "2026-12-16 05:28 UTC",
+  "checked_at": "2026-12-16 06:13 UTC",
   "lean_exit_code": 0,
-  "commit": "1e8645fc38fc20794caa87866d9aebf98b025eae",
-  "last_passing_commit": "1e8645fc38fc20794caa87866d9aebf98b025eae",
-  "library_declarations_checked": 1605,
-  "library_declarations": 1605,
+  "commit": "9bedf61a5820c6e324e81c71ee479bb2b6868575",
+  "last_passing_commit": "9bedf61a5820c6e324e81c71ee479bb2b6868575",
+  "library_declarations_checked": 1610,
+  "library_declarations": 1610,
   "ledger_inputs_proved_for_operator": 0,
   "ledger_inputs": 6,
   "build_errors": [],
-  "theorems": 1605,
-  "verified": 1605,
+  "theorems": 1610,
+  "verified": 1610,
   "problems": [],
   "modules_audited": [
     {
@@ -1331,6 +1331,11 @@
       "file": "WedgeChannel.lean",
       "declared": 15,
       "audited": 15
+    },
+    {
+      "file": "WedgeCoeffComparison.lean",
+      "declared": 5,
+      "audited": 5
     },
     {
       "file": "WeightedModelLaw.lean",
@@ -16982,6 +16987,56 @@
     {
       "file": "WedgeChannel.lean",
       "theorem": "SteklovAudit.WedgeChannel.antisym_physical",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "WedgeCoeffComparison.lean",
+      "theorem": "SteklovAudit.WedgeCoeffComparison.flat_frobenius_sq",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "WedgeCoeffComparison.lean",
+      "theorem": "SteklovAudit.WedgeCoeffComparison.wedgeMinusFlat_frobenius_sq",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "WedgeCoeffComparison.lean",
+      "theorem": "SteklovAudit.WedgeCoeffComparison.wedgeMinusFlat_linear_growth",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "WedgeCoeffComparison.lean",
+      "theorem": "SteklovAudit.WedgeCoeffComparison.wedge_cumulative_oL",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "WedgeCoeffComparison.lean",
+      "theorem": "SteklovAudit.WedgeCoeffComparison.model_coefficient_positive",
       "axioms": [
         "propext",
         "Classical.choice",
