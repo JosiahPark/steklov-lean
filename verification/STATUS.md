@@ -1,8 +1,8 @@
 # Lean verification status: PASS
 
-Checked 2026-12-15 23:14 UTC at commit `c2766050a2d6`. Last passing commit: `c2766050a2d6`.
+Checked 2026-12-16 05:18 UTC at commit `cbbcd94d8ce1`. Last passing commit: `cbbcd94d8ce1`.
 
-Library declarations checked: 1601 of 1601 theorems compile with only Lean's standard axioms.
+Library declarations checked: 1605 of 1605 theorems compile with only Lean's standard axioms.
 
 Ledger inputs proved for the actual operator: 0 of 6. The other inputs are named hypotheses; the two counts are separate.
 
@@ -19,7 +19,7 @@ Named hypotheses behind the conditional main theorem (`MainConditional.lean`): 6
 - H5 edge: (11.3), fed by (7.29), (7.38)/(7.45), (9.1).
 - H6 face: Lemma 7.4 with Section 10.2.
 
-Modules audited: 274 files; files declaring theorems but with 0 audited declarations: none
+Modules audited: 275 files; files declaring theorems but with 0 audited declarations: none
 
 Escape hatches (sorry, admit, axiom, maxHeartbeats, native_decide, unsafe, opaque): none
 
@@ -325,6 +325,10 @@ Tautologies (proof is one of the theorem's own hypotheses): none
 | DihedralThird.lean | `SteklovAudit.DihedralThird.upper_num` | verified (standard axioms only) |
 | DihedralThird.lean | `SteklovAudit.DihedralThird.lower_num` | verified (standard axioms only) |
 | DihedralThird.lean | `SteklovAudit.DihedralThird.dihedralCoeff_tetra_decimal` | verified (standard axioms only) |
+| DiscreteHSCumulative.lean | `SteklovAudit.DiscreteHSCumulative.rankOne_frobenius_sq` | verified (standard axioms only) |
+| DiscreteHSCumulative.lean | `SteklovAudit.DiscreteHSCumulative.rankOne_linear_growth` | verified (standard axioms only) |
+| DiscreteHSCumulative.lean | `SteklovAudit.DiscreteHSCumulative.expTail_vanishes` | verified (standard axioms only) |
+| DiscreteHSCumulative.lean | `SteklovAudit.DiscreteHSCumulative.discrete_cumulative_oL` | verified (standard axioms only) |
 | DiscretePropagationModel.lean | `SteklovAudit.DiscretePropagationModel.discrete_finite_speed_int` | verified (standard axioms only) |
 | DiscretePropagationModel.lean | `SteklovAudit.DiscretePropagationModel.discrete_feeds_propagation` | verified (standard axioms only) |
 | DiscretePropagationModel.lean | `SteklovAudit.DiscretePropagationModel.discrete_remainder` | verified (standard axioms only) |

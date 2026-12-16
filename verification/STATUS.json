@@ -1,15 +1,15 @@
 {
-  "checked_at": "2026-12-15 23:14 UTC",
+  "checked_at": "2026-12-16 05:18 UTC",
   "lean_exit_code": 0,
-  "commit": "c2766050a2d6dbf2cc0c4baace23be498ae1e755",
-  "last_passing_commit": "c2766050a2d6dbf2cc0c4baace23be498ae1e755",
-  "library_declarations_checked": 1601,
-  "library_declarations": 1601,
+  "commit": "cbbcd94d8ce1c774be25a5f2e6a06b26dddbeec8",
+  "last_passing_commit": "cbbcd94d8ce1c774be25a5f2e6a06b26dddbeec8",
+  "library_declarations_checked": 1605,
+  "library_declarations": 1605,
   "ledger_inputs_proved_for_operator": 0,
   "ledger_inputs": 6,
   "build_errors": [],
-  "theorems": 1601,
-  "verified": 1601,
+  "theorems": 1605,
+  "verified": 1605,
   "problems": [],
   "modules_audited": [
     {
@@ -156,6 +156,11 @@
       "file": "DihedralThird.lean",
       "declared": 11,
       "audited": 11
+    },
+    {
+      "file": "DiscreteHSCumulative.lean",
+      "declared": 4,
+      "audited": 4
     },
     {
       "file": "DiscretePropagationModel.lean",
@@ -4349,6 +4354,46 @@
     {
       "file": "DihedralThird.lean",
       "theorem": "SteklovAudit.DihedralThird.dihedralCoeff_tetra_decimal",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "DiscreteHSCumulative.lean",
+      "theorem": "SteklovAudit.DiscreteHSCumulative.rankOne_frobenius_sq",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "DiscreteHSCumulative.lean",
+      "theorem": "SteklovAudit.DiscreteHSCumulative.rankOne_linear_growth",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "DiscreteHSCumulative.lean",
+      "theorem": "SteklovAudit.DiscreteHSCumulative.expTail_vanishes",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "verified (standard axioms only)"
+    },
+    {
+      "file": "DiscreteHSCumulative.lean",
+      "theorem": "SteklovAudit.DiscreteHSCumulative.discrete_cumulative_oL",
       "axioms": [
         "propext",
         "Classical.choice",
