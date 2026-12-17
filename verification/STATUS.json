@@ -1,8 +1,8 @@
 {
-  "checked_at": "2026-12-17 21:23 UTC",
+  "checked_at": "2026-12-17 22:35 UTC",
   "lean_exit_code": 0,
-  "commit": "d2f10acb89030696460dba6f68f37396996f7458",
-  "last_passing_commit": "d2f10acb89030696460dba6f68f37396996f7458",
+  "commit": "ffb67c399ff084509b992350be955c4fff413301",
+  "last_passing_commit": "ffb67c399ff084509b992350be955c4fff413301",
   "library_declarations_checked": 1612,
   "library_declarations": 1612,
   "ledger_inputs_proved_for_operator": 0,
