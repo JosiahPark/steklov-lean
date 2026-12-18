@@ -58,9 +58,9 @@ theorem multiEntry_frobenius_sq (N : ℕ) (α : ℝ) (h0 : 0 < α) (hπ : α < R
 theorem multiEntry_frobenius_sq_pos (N : ℕ) (hN : 0 < N) (α : ℝ) (h0 : 0 < α) (hπ : α < Real.pi) :
     0 < ∑ i : Fin N, ∑ j : Fin N, (multiEntryDefect N α h0 hπ i j) ^ 2 := by
   rw [multiEntry_frobenius_sq]
-  have h0pos : 0 < (sampledIntegrand N α h0 hπ ⟨0, hN⟩) ^ 2 :=
+  have hpos : 0 < (sampledIntegrand N α h0 hπ ⟨0, hN⟩) ^ 2 :=
     sq_pos_of_pos (sampled_pos N α h0 hπ ⟨0, hN⟩)
-  exact Finset.sum_pos' (fun _ _ => sq_nonneg _) (Finset.mem_univ _) h0pos
+  exact Finset.sum_pos' (fun _ _ => sq_nonneg _) ⟨⟨0, hN⟩, Finset.mem_univ _, hpos⟩
 
 /-- Linear growth bound (model of localized HS estimate). The sum of squares S is a fixed
     nonnegative constant (for fixed N, α), hence S ≤ max(S, 1) * (1 + L)^2 for all L ≥ 0. -/
