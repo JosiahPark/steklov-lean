@@ -1,17 +1,19 @@
 {
-  "checked_at": "2026-12-18 04:11 UTC",
+  "checked_at": "2026-12-18 04:20 UTC",
   "lean_exit_code": 1,
-  "commit": "dafe6a6592e6b8a81bf1aee4357cfcc099b33fcd",
+  "commit": "64aac307f78dbde58cc3d8019dde83633c390b96",
   "last_passing_commit": "ffb67c399ff084509b992350be955c4fff413301",
   "library_declarations_checked": 0,
-  "library_declarations": 1612,
+  "library_declarations": 1618,
   "ledger_inputs_proved_for_operator": 0,
   "ledger_inputs": 6,
   "build_errors": [
-    "error: SteklovAudit/MultiEntryDihedralModel.lean:1:0: unexpected identifier; expected command",
+    "error: SteklovAudit/MultiEntryDihedralModel.lean:63:8: Function expected at",
+    "error: SteklovAudit/MultiEntryDihedralModel.lean:63:49: Application type mismatch: The argument",
+    "error: SteklovAudit/MultiEntryDihedralModel.lean:75:10: typeclass instance problem is stuck",
     "error: build failed"
   ],
-  "theorems": 1612,
+  "theorems": 1618,
   "verified": 0,
   "problems": [
     "SteklovAudit.tetra_face_count",
@@ -1172,6 +1174,12 @@
     "SteklovAudit.MultiChartTrace.sharp_example_hs2",
     "SteklovAudit.MultiChartTrace.sharp_example_trace",
     "SteklovAudit.MultiChartTrace.sharp_example_norm",
+    "SteklovAudit.MultiEntryDihedralModel.sampled_pos",
+    "SteklovAudit.MultiEntryDihedralModel.multiEntry_frobenius_sq",
+    "SteklovAudit.MultiEntryDihedralModel.multiEntry_frobenius_sq_pos",
+    "SteklovAudit.MultiEntryDihedralModel.multiEntry_linear_growth",
+    "SteklovAudit.MultiEntryDihedralModel.multiEntry_cumulative_oL",
+    "SteklovAudit.MultiEntryDihedralModel.model_coefficient_positive",
     "SteklovAudit.NestedCutoffsFinite.nested_preserves_hs_bound",
     "SteklovAudit.NestedCutoffsFinite.nested_multi_scale_budget",
     "SteklovAudit.NestedCutoffsFinite.nested_remainder",
@@ -1820,6 +1828,7 @@
     "module with theorems but 0 audited declarations: MourreGrowthFinite.lean",
     "module with theorems but 0 audited declarations: MourreLightConeFinite.lean",
     "module with theorems but 0 audited declarations: MultiChartTrace.lean",
+    "module with theorems but 0 audited declarations: MultiEntryDihedralModel.lean",
     "module with theorems but 0 audited declarations: NestedCutoffsFinite.lean",
     "module with theorems but 0 audited declarations: NestedDefectDecay.lean",
     "module with theorems but 0 audited declarations: NestedShellExpectation.lean",
@@ -2876,7 +2885,7 @@
     },
     {
       "file": "MultiEntryDihedralModel.lean",
-      "declared": 0,
+      "declared": 6,
       "audited": 0
     },
     {
@@ -3490,6 +3499,7 @@
     "MourreGrowthFinite.lean",
     "MourreLightConeFinite.lean",
     "MultiChartTrace.lean",
+    "MultiEntryDihedralModel.lean",
     "NestedCutoffsFinite.lean",
     "NestedDefectDecay.lean",
     "NestedShellExpectation.lean",
@@ -10531,6 +10541,42 @@
     {
       "file": "MultiChartTrace.lean",
       "theorem": "SteklovAudit.MultiChartTrace.sharp_example_norm",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "MultiEntryDihedralModel.lean",
+      "theorem": "SteklovAudit.MultiEntryDihedralModel.sampled_pos",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "MultiEntryDihedralModel.lean",
+      "theorem": "SteklovAudit.MultiEntryDihedralModel.multiEntry_frobenius_sq",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "MultiEntryDihedralModel.lean",
+      "theorem": "SteklovAudit.MultiEntryDihedralModel.multiEntry_frobenius_sq_pos",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "MultiEntryDihedralModel.lean",
+      "theorem": "SteklovAudit.MultiEntryDihedralModel.multiEntry_linear_growth",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "MultiEntryDihedralModel.lean",
+      "theorem": "SteklovAudit.MultiEntryDihedralModel.multiEntry_cumulative_oL",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "MultiEntryDihedralModel.lean",
+      "theorem": "SteklovAudit.MultiEntryDihedralModel.model_coefficient_positive",
       "axioms": null,
       "status": "NOT CHECKED (name not found by Lean)"
     },

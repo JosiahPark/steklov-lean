@@ -1,8 +1,8 @@
 # Lean verification status: FAIL
 
-Checked 2026-12-18 04:11 UTC at commit `dafe6a6592e6`. Last passing commit: `ffb67c399ff0`.
+Checked 2026-12-18 04:20 UTC at commit `64aac307f78d`. Last passing commit: `ffb67c399ff0`.
 
-Library declarations checked: 0 of 1612 theorems compile with only Lean's standard axioms.
+Library declarations checked: 0 of 1618 theorems compile with only Lean's standard axioms.
 
 Ledger inputs proved for the actual operator: 0 of 6. The other inputs are named hypotheses; the two counts are separate.
 
@@ -19,7 +19,7 @@ Named hypotheses behind the conditional main theorem (`MainConditional.lean`): 6
 - H5 edge: (11.3), fed by (7.29), (7.38)/(7.45), (9.1).
 - H6 face: Lemma 7.4 with Section 10.2.
 
-Modules audited: 278 files; files declaring theorems but with 0 audited declarations: 276 FOUND
+Modules audited: 278 files; files declaring theorems but with 0 audited declarations: 277 FOUND
   - SteklovAudit.lean
   - AbstractHSDefect.lean
   - AbstractHSDefectClosed.lean
@@ -214,6 +214,7 @@ Modules audited: 278 files; files declaring theorems but with 0 audited declarat
   - MourreGrowthFinite.lean
   - MourreLightConeFinite.lean
   - MultiChartTrace.lean
+  - MultiEntryDihedralModel.lean
   - NestedCutoffsFinite.lean
   - NestedDefectDecay.lean
   - NestedShellExpectation.lean
@@ -1461,6 +1462,12 @@ Tautologies (proof is one of the theorem's own hypotheses): none
 | MultiChartTrace.lean | `SteklovAudit.MultiChartTrace.sharp_example_hs2` | NOT CHECKED (name not found by Lean) |
 | MultiChartTrace.lean | `SteklovAudit.MultiChartTrace.sharp_example_trace` | NOT CHECKED (name not found by Lean) |
 | MultiChartTrace.lean | `SteklovAudit.MultiChartTrace.sharp_example_norm` | NOT CHECKED (name not found by Lean) |
+| MultiEntryDihedralModel.lean | `SteklovAudit.MultiEntryDihedralModel.sampled_pos` | NOT CHECKED (name not found by Lean) |
+| MultiEntryDihedralModel.lean | `SteklovAudit.MultiEntryDihedralModel.multiEntry_frobenius_sq` | NOT CHECKED (name not found by Lean) |
+| MultiEntryDihedralModel.lean | `SteklovAudit.MultiEntryDihedralModel.multiEntry_frobenius_sq_pos` | NOT CHECKED (name not found by Lean) |
+| MultiEntryDihedralModel.lean | `SteklovAudit.MultiEntryDihedralModel.multiEntry_linear_growth` | NOT CHECKED (name not found by Lean) |
+| MultiEntryDihedralModel.lean | `SteklovAudit.MultiEntryDihedralModel.multiEntry_cumulative_oL` | NOT CHECKED (name not found by Lean) |
+| MultiEntryDihedralModel.lean | `SteklovAudit.MultiEntryDihedralModel.model_coefficient_positive` | NOT CHECKED (name not found by Lean) |
 | NestedCutoffsFinite.lean | `SteklovAudit.NestedCutoffsFinite.nested_preserves_hs_bound` | NOT CHECKED (name not found by Lean) |
 | NestedCutoffsFinite.lean | `SteklovAudit.NestedCutoffsFinite.nested_multi_scale_budget` | NOT CHECKED (name not found by Lean) |
 | NestedCutoffsFinite.lean | `SteklovAudit.NestedCutoffsFinite.nested_remainder` | NOT CHECKED (name not found by Lean) |
@@ -1919,7 +1926,27 @@ Tautologies (proof is one of the theorem's own hypotheses): none
 ## Build errors
 
 ```
-error: SteklovAudit/MultiEntryDihedralModel.lean:1:0: unexpected identifier; expected command
+error: SteklovAudit/MultiEntryDihedralModel.lean:63:8: Function expected at
+  Finset.sum_pos' (fun x x_1 => sq_nonneg (?m.104 x)) ?m.112
+but this term has type
+  0 < ∑ i ∈ ?m.90, ?m.104 i ^ 2
+
+Note: Expected a function because this term is being applied to the argument
+  h0pos
+error: SteklovAudit/MultiEntryDihedralModel.lean:63:49: Application type mismatch: The argument
+  Finset.mem_univ ?m.111
+has type
+  ?m.111 ∈ Finset.univ
+but is expected to have type
+  ∃ i ∈ ?m.90, 0 < ?m.104 i ^ 2
+in the application
+  Finset.sum_pos' (fun x x_1 => sq_nonneg (?m.104 x)) (Finset.mem_univ ?m.111)
+error: SteklovAudit/MultiEntryDihedralModel.lean:75:10: typeclass instance problem is stuck
+  LinearOrder ?m.135
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `LinearOrder` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
 error: build failed
 ```
 
