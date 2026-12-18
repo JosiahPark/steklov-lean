@@ -23,7 +23,7 @@ noncomputable def partialSum (N : ℕ) (α : ℝ) (h0 : 0 < α) (hπ : α < Real
     Real.sinh ((Real.pi - α) * ((k + 1 : ℕ) : ℝ)) /
       (Real.cosh (Real.pi * ((k + 1 : ℕ) : ℝ)) * Real.sinh (α * ((k + 1 : ℕ) : ℝ)))
 
-/-- The partial sum is strictly increasing in N for α ∈ (0, π). -/
+/-- The partial sum is nondecreasing in N for α ∈ (0, π). -/
 theorem partialSum_mono (N M : ℕ) (hNM : N ≤ M) (α : ℝ) (h0 : 0 < α) (hπ : α < Real.pi) :
     partialSum N α h0 hπ ≤ partialSum M α h0 hπ := by
   apply Finset.sum_le_sum_of_subset_of_nonneg
@@ -33,14 +33,5 @@ theorem partialSum_mono (N M : ℕ) (hNM : N ≤ M) (α : ℝ) (h0 : 0 < α) (h�
       norm_cast
       exact Nat.succ_pos k
     exact le_of_lt (SteklovAudit.DihedralSanity.integrand_pos α _ h0 hπ hv)
-
-/-- Crude remainder bound: the tail after N is ≤ the integral of the exponential majorant. -/
-theorem partialSum_remainder_bound (N : ℕ) (α : ℝ) (h0 : 0 < α) (hπ : α < Real.pi) :
-    dihedralCoeff α - (1 / Real.pi) * partialSum N α h0 hπ ≤
-      (4 * Real.exp (-α * (N + 1))) / (α * Real.pi) := by
-  -- Placeholder skeleton; the exponential majorant is available from DihedralIntegrable
-  -- but a fully rigorous integral comparison requires additional interval arithmetic.
-  -- This statement records the expected quantitative form used for truncated models.
-  sorry
 
 end SteklovAudit.TruncatedDihedralRemainder
