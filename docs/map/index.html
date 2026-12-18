@@ -54,7 +54,11 @@ svg{display:block}
 .node{cursor:pointer}
 .node:hover rect.box,.node.sel rect.box{stroke:var(--ink);stroke-width:2}
 .node.dim{opacity:.18}
-.edge{fill:none;stroke:var(--edge);stroke-width:1;opacity:.45}
+.edge{fill:none;stroke:var(--edge);stroke-width:1;opacity:.24}
+.edge.hot{marker-end:url(#dep-arrow)}
+.priority-strip{padding:8px 14px;background:var(--panel);border-bottom:1px solid var(--rule);line-height:1.45;color:var(--ink)}
+.priority-strip strong{color:var(--open)}
+.priority-strip a{color:var(--accent)}
 .edge.hot{stroke:var(--accent);opacity:1;stroke-width:2}
 .edge.dim{opacity:.06}
 .hedge{fill:none;stroke:var(--open);stroke-dasharray:4 3;stroke-width:1.2;opacity:.6}
@@ -105,10 +109,12 @@ aside{flex:0 1 38%;min-height:0}#wrap{min-height:100px}
   </div>
   <div class="stats" id="stats"></div>
 </header>
+<div class="priority-strip"><strong>Critical path:</strong> restore Lean build → (9.1) continuum propagation → H5 edge / H6 face estimates → Theorem 11.1. H1–H4 also require concrete operator proofs. <a href="?view=snapshot">Last passing audit</a></div>
 <div class="controls">
   <button class="chip" data-f="paper" aria-pressed="true"><span class="dot" style="background:var(--paper)"></span>Paper step, proved outright</button>
   <button class="chip" data-f="cond" aria-pressed="true"><span class="dot" style="background:var(--cond)"></span>Paper step, from named hypotheses</button>
   <button class="chip" data-f="support" aria-pressed="true"><span class="dot" style="background:var(--supp)"></span>Supporting lemma</button>
+  <span class="chip" style="cursor:default"><span class="dot" style="background:var(--openbg)"></span>Pending audit</span>
   <span class="chip" style="cursor:default"><span class="dot" style="background:var(--openbg);border:1px dashed var(--open)"></span>Unproved input</span>
   <span class="spacer"></span>
   <input type="search" id="q" placeholder="Find theorem or module" aria-label="Find theorem or module">
@@ -154,7 +160,10 @@ const counts = m => { const c = m.c; return {paper: c.paper || 0, cond: c.cond |
 const tot = {paper: 0, cond: 0, support: 0, pending: 0};
 for (const v of Object.values(DATA.thms)) tot[v[1]]++;
 document.getElementById("stats").innerHTML =
+  `<div class="stat"><b>${DATA.total}</b><span>theorems and lemmas</span></div>` +
+  `<div class="stat"><b>${DATA.mods.length}</b><span>modules</span></div>` +
   `<div class="stat"><b>${DATA.ver}/${DATA.total}</b><span>verified in this audit</span></div>` +
+  `<div class="stat"><b>${snapshot.ver}</b><span>passing snapshot</span></div>` +
   `<div class="stat"><b style="color:var(--paper)">${tot.paper}</b><span>paper, outright</span></div>` +
   `<div class="stat"><b style="color:var(--cond)">${tot.cond}</b><span>paper, conditional</span></div>` +
   `<div class="stat"><b style="color:var(--supp)">${tot.support}</b><span>supporting</span></div>` +
@@ -165,6 +174,9 @@ function draw() {
   svg.innerHTML = "";
   svg.setAttribute("viewBox", `0 0 ${L.W} ${L.H}`);
   svg.setAttribute("width", L.W * scale); svg.setAttribute("height", L.H * scale);
+  const defs = el("defs", {}, svg);
+  const marker = el("marker", {id:"dep-arrow",viewBox:"0 0 10 10",refX:9,refY:5,markerWidth:5,markerHeight:5,orient:"auto-start-reverse"}, defs);
+  el("path",{d:"M0 0 L10 5 L0 10 Z",fill:"var(--accent)"},marker);
   const gB = el("g", {}, svg);
   L.bands.forEach((b, i) => {
     el("rect", {x: 8, y: b.y, width: L.spineX - 24, height: b.h, rx: 6, fill: i % 2 ? "var(--bg)" : "var(--band)"}, gB);
@@ -176,8 +188,8 @@ function draw() {
   const H = DATA.hyp.map((h, i) => ({id: h[0], txt: h[1], sec: h[2], sup: h[3], x: sx, y: b3.y + 6 + i * 62, w: 210, h: 50}));
   const gE = el("g", {}, svg), gN = el("g", {}, svg);
   const lbl = el("text", {x: sx, y: L.bands[0].y + 19, class: "bandlbl"}, gB); lbl.textContent = "Theorem 11.1 spine";
-  const ex = el("text", {x: sx, y: L.bands[0].y + 40, class: "small"}, gB); ex.textContent = "Proved in Lean from six named";
-  const ex2 = el("text", {x: sx, y: L.bands[0].y + 55, class: "small"}, gB); ex2.textContent = "hypotheses. None of H1–H6 is";
+  const ex = el("text", {x: sx, y: L.bands[0].y + 40, class: "small"}, gB); ex.textContent = "Conditional Lean reduction from";
+  const ex2 = el("text", {x: sx, y: L.bands[0].y + 55, class: "small"}, gB); ex2.textContent = "six inputs. None of H1–H6 is";
   const ex3 = el("text", {x: sx, y: L.bands[0].y + 70, class: "small"}, gB); ex3.textContent = "proved for the actual operator.";
   const curve = (x1, y1, x2, y2) => { const mx = (x1 + x2) / 2; return `M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}`; };
   // module edges
@@ -219,8 +231,8 @@ function draw() {
     const tot = c.paper + c.cond + c.support + c.pending;
     const ct = el("text", {x: m.x + L.NW - 8, y: m.y + 16, class: "ct", "text-anchor": "end"}, g); ct.textContent = tot;
     let bx = m.x + 8; const bw = L.NW - 16;
-    for (const [k, col] of [["paper", "var(--paper)"], ["cond", "var(--cond)"], ["support", "var(--supp)"]]) {
-      const w = bw * c[k] / tot; if (w > 0) { el("rect", {x: bx, y: m.y + 26, width: w, height: 6, fill: col, opacity: filt[k] ? 1 : .2}, g); bx += w; }
+    for (const [k, col] of [["paper", "var(--paper)"], ["cond", "var(--cond)"], ["support", "var(--supp)"], ["pending", "var(--openbg)"]]) {
+      const w = bw * c[k] / tot; if (w > 0) { el("rect", {x: bx, y: m.y + 26, width: w, height: 6, fill: col, opacity: k === "pending" || filt[k] ? 1 : .2}, g); bx += w; }
     }
     const ti = el("title", {}, g); ti.textContent = `${m.id}: ${c.paper} outright, ${c.cond} conditional, ${c.support} supporting${c.pending ? ` · ${c.pending} awaiting verification` : ""}`;
     g.addEventListener("click", () => select(m.id));
@@ -294,10 +306,10 @@ function inputDetail(id) {
   side.scrollTop = 0;
 }
 const routes = [
-  ["(9.1) Finite-domain propagation", "Prove propagation for the continuum operator. For a moving cutoff, a lower bound on the signed flux controls returns through the integrated squared error. Proving this lower bound for the tetrahedron remains open.", ["Section9MovingCutoff","Section9InwardFlux","Section9Reentry","Section9RotationLeakage","FiniteDomainPropagationAbstract","AbstractMourreFinite","ConcreteMourreExample","FiniteDimGoodFamilyCutoff","ProjectedMourreCutoff","DiscretePropagationModel"]],
-  ["(7.2) Localized gluing", "Obtain a uniform Hilbert–Schmidt bound for the localized operators.", ["UniformHS71","IntegratedHSTransfer","SaturationExample"]],
-  ["(7.29) Cumulative transfer", "Control the accumulated error at fixed time to order o(L).", ["Section7CumulativeTransfer","CumulativeTransferAbstract","Section7HSTails"]],
-  ["(7.38) / (7.45) Wedge coefficient", "Identify the model edge coefficient and transfer it to all six edges.", ["ModelEdgeLawReduction","ModelEdgeLawSixEdges","H5Compare"]]
+  ["(9.1) Finite-domain propagation", "Priority 1 — feeds H5 and H6. Prove propagation for the continuum operator. For a moving cutoff, a lower bound on the signed flux controls returns through the integrated squared error. Proving this lower bound for the tetrahedron remains open.", ["Section9MovingCutoff","Section9InwardFlux","Section9Reentry","Section9RotationLeakage","FiniteDomainPropagationAbstract","AbstractMourreFinite","ConcreteMourreExample","FiniteDimGoodFamilyCutoff","ProjectedMourreCutoff","DiscretePropagationModel"]],
+  ["(7.2) Localized gluing", "Priority 2 — feeds cumulative transfer. Obtain a uniform Hilbert–Schmidt bound for the localized operators.", ["UniformHS71","IntegratedHSTransfer","SaturationExample"]],
+  ["(7.29) Cumulative transfer", "Priority 3 — feeds H5. Control the accumulated error at fixed time to order o(L).", ["Section7CumulativeTransfer","CumulativeTransferAbstract","Section7HSTails"]],
+  ["(7.38) / (7.45) Wedge coefficient", "Priority 4 — feeds H5. Identify the model edge coefficient and transfer it to all six edges.", ["ModelEdgeLawReduction","ModelEdgeLawSixEdges","H5Compare"]]
 ];
 function rotationModel() {
   return `<div class="rotation">
