@@ -72,14 +72,17 @@ theorem multiEntry_linear_growth (N : ℕ) (α : ℝ) (h0 : 0 < α) (hπ : α < 
   let S := ∑ k : Fin N, (sampledIntegrand N α h0 hπ k) ^ 2
   use max S 1
   constructor
-  · exact le_max_left _ _
+  · exact le_trans (by norm_num : (0 : ℝ) ≤ 1) (le_max_right S 1)
   · have hS : S ≤ max S 1 := le_max_left _ _
     have h1 : 1 ≤ (1 + L) ^ 2 := by
       nlinarith [sq_nonneg L]
     calc
       S ≤ max S 1 := hS
       _ ≤ max S 1 * (1 + L) ^ 2 := by
-        nlinarith [h1, le_max_right S 1]
+        calc
+          max S 1 = max S 1 * 1 := by ring
+          _ ≤ max S 1 * (1 + L) ^ 2 :=
+            mul_le_mul_of_nonneg_left h1 (le_trans (by norm_num : (0 : ℝ) ≤ 1) (le_max_right S 1))
 
 /-- Model cumulative comparison is o(L) under the vanishing tail. -/
 theorem multiEntry_cumulative_oL (C : ℝ) (hC : 0 ≤ C) :
