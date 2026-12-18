@@ -19,13 +19,14 @@ open SteklovAudit.MainConditional
 
 /-- Partial sum of the integrand samples at the first N positive integers. -/
 noncomputable def partialSum (N : ℕ) (α : ℝ) (h0 : 0 < α) (hπ : α < Real.pi) : ℝ :=
-  ∑ k in Finset.range N, 
+  ∑ k ∈ Finset.range N, 
     Real.sinh ((Real.pi - α) * ((k + 1 : ℕ) : ℝ)) /
       (Real.cosh (Real.pi * ((k + 1 : ℕ) : ℝ)) * Real.sinh (α * ((k + 1 : ℕ) : ℝ)))
 
 /-- The partial sum is nondecreasing in N for α ∈ (0, π). -/
 theorem partialSum_mono (N M : ℕ) (hNM : N ≤ M) (α : ℝ) (h0 : 0 < α) (hπ : α < Real.pi) :
     partialSum N α h0 hπ ≤ partialSum M α h0 hπ := by
+  unfold partialSum
   apply Finset.sum_le_sum_of_subset_of_nonneg
   · exact Finset.range_subset_range.mpr hNM
   · intro k _ _
