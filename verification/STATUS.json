@@ -1,15 +1,13 @@
 {
-  "checked_at": "2026-12-18 13:24 UTC",
+  "checked_at": "2026-12-18 21:13 UTC",
   "lean_exit_code": 1,
-  "commit": "690e151ed93df6c54316e3a03abfc8c489b4d95e",
+  "commit": "2e03d930706c0c99c5915563277b758ee25f1d8a",
   "last_passing_commit": "ffb67c399ff084509b992350be955c4fff413301",
   "library_declarations_checked": 0,
   "library_declarations": 1618,
   "ledger_inputs_proved_for_operator": 0,
   "ledger_inputs": 6,
   "build_errors": [
-    "error: SteklovAudit/MultiEntryDihedralModel.lean:63:8: Function expected at",
-    "error: SteklovAudit/MultiEntryDihedralModel.lean:63:49: Application type mismatch: The argument",
     "error: SteklovAudit/MultiEntryDihedralModel.lean:75:10: typeclass instance problem is stuck",
     "error: build failed"
   ],

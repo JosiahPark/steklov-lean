@@ -1,6 +1,6 @@
 # Lean verification status: FAIL
 
-Checked 2026-12-18 13:24 UTC at commit `690e151ed93d`. Last passing commit: `ffb67c399ff0`.
+Checked 2026-12-18 21:13 UTC at commit `2e03d930706c`. Last passing commit: `ffb67c399ff0`.
 
 Library declarations checked: 0 of 1618 theorems compile with only Lean's standard axioms.
 
@@ -1926,21 +1926,6 @@ Tautologies (proof is one of the theorem's own hypotheses): none
 ## Build errors
 
 ```
-error: SteklovAudit/MultiEntryDihedralModel.lean:63:8: Function expected at
-  Finset.sum_pos' (fun x x_1 => sq_nonneg (?m.104 x)) ?m.112
-but this term has type
-  0 < ∑ i ∈ ?m.90, ?m.104 i ^ 2
-
-Note: Expected a function because this term is being applied to the argument
-  h0pos
-error: SteklovAudit/MultiEntryDihedralModel.lean:63:49: Application type mismatch: The argument
-  Finset.mem_univ ?m.111
-has type
-  ?m.111 ∈ Finset.univ
-but is expected to have type
-  ∃ i ∈ ?m.90, 0 < ?m.104 i ^ 2
-in the application
-  Finset.sum_pos' (fun x x_1 => sq_nonneg (?m.104 x)) (Finset.mem_univ ?m.111)
 error: SteklovAudit/MultiEntryDihedralModel.lean:75:10: typeclass instance problem is stuck
   LinearOrder ?m.135
 
