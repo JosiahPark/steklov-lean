@@ -1,17 +1,19 @@
 {
-  "checked_at": "2026-12-18 21:13 UTC",
+  "checked_at": "2026-12-18 21:21 UTC",
   "lean_exit_code": 1,
-  "commit": "2e03d930706c0c99c5915563277b758ee25f1d8a",
+  "commit": "3423cc2c5dc59ea2f21495f3474d0faa01718e18",
   "last_passing_commit": "ffb67c399ff084509b992350be955c4fff413301",
   "library_declarations_checked": 0,
-  "library_declarations": 1618,
+  "library_declarations": 1619,
   "ledger_inputs_proved_for_operator": 0,
   "ledger_inputs": 6,
   "build_errors": [
+    "error: SteklovAudit/TruncatedDihedralRemainder.lean:22:5: unexpected token 'in'; expected ','",
+    "error: SteklovAudit/TruncatedDihedralRemainder.lean:29:2: Tactic `apply` failed: could not unify the conclusion of `@Finset.sum_le_sum_of_subset_of_nonneg`",
     "error: SteklovAudit/MultiEntryDihedralModel.lean:75:10: typeclass instance problem is stuck",
     "error: build failed"
   ],
-  "theorems": 1618,
+  "theorems": 1619,
   "verified": 0,
   "problems": [
     "SteklovAudit.tetra_face_count",
@@ -1535,6 +1537,7 @@
     "SteklovAudit.TriangleQuadrature.tri_int_st",
     "SteklovAudit.TriangleQuadrature.midpoint_rule_exact_deg2",
     "SteklovAudit.TriangleQuadrature.midpoint_eq_integral",
+    "SteklovAudit.TruncatedDihedralRemainder.partialSum_mono",
     "SteklovAudit.TwoParameterSmoothing.error_budget",
     "SteklovAudit.TwoParameterSmoothing.sharp_law_of_two_parameter_smoothing",
     "SteklovAudit.UniformHS71.inv_add_sq_le_one_add_sq",
@@ -1893,6 +1896,7 @@
     "module with theorems but 0 audited declarations: TraceLocalMassGrowth.lean",
     "module with theorems but 0 audited declarations: TraceNormBudget.lean",
     "module with theorems but 0 audited declarations: TriangleQuadrature.lean",
+    "module with theorems but 0 audited declarations: TruncatedDihedralRemainder.lean",
     "module with theorems but 0 audited declarations: TwoParameterSmoothing.lean",
     "module with theorems but 0 audited declarations: UniformHS71.lean",
     "module with theorems but 0 audited declarations: VertexLog.lean",
@@ -3222,6 +3226,11 @@
       "audited": 0
     },
     {
+      "file": "TruncatedDihedralRemainder.lean",
+      "declared": 1,
+      "audited": 0
+    },
+    {
       "file": "TwoParameterSmoothing.lean",
       "declared": 2,
       "audited": 0
@@ -3564,6 +3573,7 @@
     "TraceLocalMassGrowth.lean",
     "TraceNormBudget.lean",
     "TriangleQuadrature.lean",
+    "TruncatedDihedralRemainder.lean",
     "TwoParameterSmoothing.lean",
     "UniformHS71.lean",
     "VertexLog.lean",
@@ -12717,6 +12727,12 @@
     {
       "file": "TriangleQuadrature.lean",
       "theorem": "SteklovAudit.TriangleQuadrature.midpoint_eq_integral",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "TruncatedDihedralRemainder.lean",
+      "theorem": "SteklovAudit.TruncatedDihedralRemainder.partialSum_mono",
       "axioms": null,
       "status": "NOT CHECKED (name not found by Lean)"
     },

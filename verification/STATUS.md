@@ -1,8 +1,8 @@
 # Lean verification status: FAIL
 
-Checked 2026-12-18 21:13 UTC at commit `2e03d930706c`. Last passing commit: `ffb67c399ff0`.
+Checked 2026-12-18 21:21 UTC at commit `3423cc2c5dc5`. Last passing commit: `ffb67c399ff0`.
 
-Library declarations checked: 0 of 1618 theorems compile with only Lean's standard axioms.
+Library declarations checked: 0 of 1619 theorems compile with only Lean's standard axioms.
 
 Ledger inputs proved for the actual operator: 0 of 6. The other inputs are named hypotheses; the two counts are separate.
 
@@ -19,7 +19,7 @@ Named hypotheses behind the conditional main theorem (`MainConditional.lean`): 6
 - H5 edge: (11.3), fed by (7.29), (7.38)/(7.45), (9.1).
 - H6 face: Lemma 7.4 with Section 10.2.
 
-Modules audited: 278 files; files declaring theorems but with 0 audited declarations: 277 FOUND
+Modules audited: 279 files; files declaring theorems but with 0 audited declarations: 278 FOUND
   - SteklovAudit.lean
   - AbstractHSDefect.lean
   - AbstractHSDefectClosed.lean
@@ -281,6 +281,7 @@ Modules audited: 278 files; files declaring theorems but with 0 audited declarat
   - TraceLocalMassGrowth.lean
   - TraceNormBudget.lean
   - TriangleQuadrature.lean
+  - TruncatedDihedralRemainder.lean
   - TwoParameterSmoothing.lean
   - UniformHS71.lean
   - VertexLog.lean
@@ -1825,6 +1826,7 @@ Tautologies (proof is one of the theorem's own hypotheses): none
 | TriangleQuadrature.lean | `SteklovAudit.TriangleQuadrature.tri_int_st` | NOT CHECKED (name not found by Lean) |
 | TriangleQuadrature.lean | `SteklovAudit.TriangleQuadrature.midpoint_rule_exact_deg2` | NOT CHECKED (name not found by Lean) |
 | TriangleQuadrature.lean | `SteklovAudit.TriangleQuadrature.midpoint_eq_integral` | NOT CHECKED (name not found by Lean) |
+| TruncatedDihedralRemainder.lean | `SteklovAudit.TruncatedDihedralRemainder.partialSum_mono` | NOT CHECKED (name not found by Lean) |
 | TwoParameterSmoothing.lean | `SteklovAudit.TwoParameterSmoothing.error_budget` | NOT CHECKED (name not found by Lean) |
 | TwoParameterSmoothing.lean | `SteklovAudit.TwoParameterSmoothing.sharp_law_of_two_parameter_smoothing` | NOT CHECKED (name not found by Lean) |
 | UniformHS71.lean | `SteklovAudit.UniformHS71.inv_add_sq_le_one_add_sq` | NOT CHECKED (name not found by Lean) |
@@ -1926,6 +1928,22 @@ Tautologies (proof is one of the theorem's own hypotheses): none
 ## Build errors
 
 ```
+error: SteklovAudit/TruncatedDihedralRemainder.lean:22:5: unexpected token 'in'; expected ','
+error: SteklovAudit/TruncatedDihedralRemainder.lean:29:2: Tactic `apply` failed: could not unify the conclusion of `@Finset.sum_le_sum_of_subset_of_nonneg`
+  ∑ i ∈ ?s, ?f i ≤ ∑ i ∈ ?t, ?f i
+with the goal
+  partialSum N α h0 hπ ≤ partialSum M α h0 hπ
+
+Note: The full type of `@Finset.sum_le_sum_of_subset_of_nonneg` is
+  ∀ {ι : Type ?u.15} {N : Type ?u.14} [inst : AddCommMonoid N] [inst_1 : Preorder N] {f : ι → N} {s t : Finset ι}
+    [AddLeftMono N], s ⊆ t → (∀ i ∈ t, i ∉ s → 0 ≤ f i) → ∑ i ∈ s, f i ≤ ∑ i ∈ t, f i
+
+N M : ℕ
+hNM : N ≤ M
+α : ℝ
+h0 : 0 < α
+hπ : α < Real.pi
+⊢ partialSum N α h0 hπ ≤ partialSum M α h0 hπ
 error: SteklovAudit/MultiEntryDihedralModel.lean:75:10: typeclass instance problem is stuck
   LinearOrder ?m.135
 
