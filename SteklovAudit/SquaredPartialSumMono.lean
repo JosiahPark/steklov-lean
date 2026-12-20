@@ -47,4 +47,26 @@ theorem frobenius_sq_mono
       · intro j _ _
         exact sq_nonneg _
 
+/-- A single constant works for all truncations up to a fixed N_max. -/
+theorem uniform_cutoff_constant
+    (Nmax : ℕ) (α : ℝ) (h0 : 0 < α) (hπ : α < Real.pi) :
+    ∃ C : ℝ, 0 ≤ C ∧
+      ∀ N : ℕ, N ≤ Nmax →
+        ∀ L ≥ 0,
+          ∑ k : Fin N, (sampledIntegrand N α h0 hπ k) ^ 2 ≤ C * (1 + L) ^ 2 := by
+  -- S(N) is nondecreasing, so S(N) ≤ S(Nmax) for N ≤ Nmax; take C = max(S(Nmax), 1)
+  let Smax := ∑ k : Fin Nmax, (sampledIntegrand Nmax α h0 hπ k) ^ 2
+  use max Smax 1
+  constructor
+  · exact le_trans (by norm_num : (0 : ℝ) ≤ 1) (le_max_right _ _)
+  · intro N hN L hL
+    have hS : ∑ k : Fin N, (sampledIntegrand N α h0 hπ k) ^ 2 ≤ Smax :=
+      frobenius_sq_mono N Nmax hN α h0 hπ
+    have h1 : 1 ≤ (1 + L) ^ 2 := by nlinarith [sq_nonneg L]
+    calc
+      ∑ k : Fin N, (sampledIntegrand N α h0 hπ k) ^ 2 ≤ Smax := hS
+      _ ≤ max Smax 1 := le_max_left _ _
+      _ ≤ max Smax 1 * (1 + L) ^ 2 := by
+        nlinarith [h1, le_max_right Smax 1]
+
 end SteklovAudit.SquaredPartialSumMono
