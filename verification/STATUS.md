@@ -1,8 +1,8 @@
 # Lean verification status: FAIL
 
-Checked 2026-12-20 20:49 UTC at commit `706260333cdb`. Last passing commit: `19c9e2cfe00b`.
+Checked 2026-12-20 21:12 UTC at commit `81e08cd02fe6`. Last passing commit: `19c9e2cfe00b`.
 
-Library declarations checked: 0 of 1629 theorems compile with only Lean's standard axioms.
+Library declarations checked: 0 of 1632 theorems compile with only Lean's standard axioms.
 
 Ledger inputs proved for the actual operator: 0 of 6. The other inputs are named hypotheses; the two counts are separate.
 
@@ -19,7 +19,7 @@ Named hypotheses behind the conditional main theorem (`MainConditional.lean`): 6
 - H5 edge: (11.3), fed by (7.29), (7.38)/(7.45), (9.1).
 - H6 face: Lemma 7.4 with Section 10.2.
 
-Modules audited: 283 files; files declaring theorems but with 0 audited declarations: 282 FOUND
+Modules audited: 284 files; files declaring theorems but with 0 audited declarations: 283 FOUND
   - SteklovAudit.lean
   - AbstractHSDefect.lean
   - AbstractHSDefectClosed.lean
@@ -203,6 +203,7 @@ Modules audited: 283 files; files declaring theorems but with 0 audited declarat
   - IdentificationBudget.lean
   - IdentificationBudgetData.lean
   - IntegralPartialSumComparison.lean
+  - IntegralRemainderTwoSided.lean
   - IntegratedHSTransfer.lean
   - LeakageLayerCake.lean
   - LedgerNonvacuousC6.lean
@@ -303,7 +304,10 @@ Modules audited: 283 files; files declaring theorems but with 0 audited declarat
   - WindowLocalMassBounded.lean
   - WindowMassSharp.lean
 
-Escape hatches (sorry, admit, axiom, maxHeartbeats, native_decide, unsafe, opaque): none
+Escape hatches (sorry, admit, axiom, maxHeartbeats, native_decide, unsafe, opaque): 3 FOUND
+  - IntegralRemainderTwoSided.lean: `sorry`
+  - IntegralRemainderTwoSided.lean: `sorry`
+  - IntegralRemainderTwoSided.lean: `sorry`
 
 Tautologies (proof is one of the theorem's own hypotheses): none
 
@@ -1412,6 +1416,9 @@ Tautologies (proof is one of the theorem's own hypotheses): none
 | IntegralPartialSumComparison.lean | `SteklovAudit.IntegralPartialSumComparison.sample_eq_continuous` | NOT CHECKED (name not found by Lean) |
 | IntegralPartialSumComparison.lean | `SteklovAudit.IntegralPartialSumComparison.partial_sum_le_geometric` | NOT CHECKED (name not found by Lean) |
 | IntegralPartialSumComparison.lean | `SteklovAudit.IntegralPartialSumComparison.squared_partial_sum_bounded` | NOT CHECKED (name not found by Lean) |
+| IntegralRemainderTwoSided.lean | `SteklovAudit.IntegralRemainderTwoSided.majorant_integral` | NOT CHECKED (name not found by Lean) |
+| IntegralRemainderTwoSided.lean | `SteklovAudit.IntegralRemainderTwoSided.discrete_majorant_two_sided` | NOT CHECKED (name not found by Lean) |
+| IntegralRemainderTwoSided.lean | `SteklovAudit.IntegralRemainderTwoSided.eventual_decreasing_integrand` | NOT CHECKED (name not found by Lean) |
 | IntegratedHSTransfer.lean | `SteklovAudit.IntegratedHSTransfer.localized_from_growth` | NOT CHECKED (name not found by Lean) |
 | IntegratedHSTransfer.lean | `SteklovAudit.IntegratedHSTransfer.cumulative_oL_from_localized_and_tail` | NOT CHECKED (name not found by Lean) |
 | IntegratedHSTransfer.lean | `SteklovAudit.IntegratedHSTransfer.abstract_72_to_729` | NOT CHECKED (name not found by Lean) |

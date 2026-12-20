@@ -1,10 +1,10 @@
 {
-  "checked_at": "2026-12-20 20:49 UTC",
+  "checked_at": "2026-12-20 21:12 UTC",
   "lean_exit_code": 1,
-  "commit": "706260333cdb64ca4fd35dc214d2f0cf08842a8b",
+  "commit": "81e08cd02fe6a3ec8dc0311bad94e5e5005663e7",
   "last_passing_commit": "19c9e2cfe00b84fa35b3137f65a8811382df16b2",
   "library_declarations_checked": 0,
-  "library_declarations": 1629,
+  "library_declarations": 1632,
   "ledger_inputs_proved_for_operator": 0,
   "ledger_inputs": 6,
   "build_errors": [
@@ -18,7 +18,7 @@
     "error: SteklovAudit/SquaredPartialSumMono.lean:43:25: Application type mismatch: The argument",
     "error: build failed"
   ],
-  "theorems": 1629,
+  "theorems": 1632,
   "verified": 0,
   "problems": [
     "SteklovAudit.tetra_face_count",
@@ -1124,6 +1124,9 @@
     "SteklovAudit.IntegralPartialSumComparison.sample_eq_continuous",
     "SteklovAudit.IntegralPartialSumComparison.partial_sum_le_geometric",
     "SteklovAudit.IntegralPartialSumComparison.squared_partial_sum_bounded",
+    "SteklovAudit.IntegralRemainderTwoSided.majorant_integral",
+    "SteklovAudit.IntegralRemainderTwoSided.discrete_majorant_two_sided",
+    "SteklovAudit.IntegralRemainderTwoSided.eventual_decreasing_integrand",
     "SteklovAudit.IntegratedHSTransfer.localized_from_growth",
     "SteklovAudit.IntegratedHSTransfer.cumulative_oL_from_localized_and_tail",
     "SteklovAudit.IntegratedHSTransfer.abstract_72_to_729",
@@ -1833,6 +1836,7 @@
     "module with theorems but 0 audited declarations: IdentificationBudget.lean",
     "module with theorems but 0 audited declarations: IdentificationBudgetData.lean",
     "module with theorems but 0 audited declarations: IntegralPartialSumComparison.lean",
+    "module with theorems but 0 audited declarations: IntegralRemainderTwoSided.lean",
     "module with theorems but 0 audited declarations: IntegratedHSTransfer.lean",
     "module with theorems but 0 audited declarations: LeakageLayerCake.lean",
     "module with theorems but 0 audited declarations: LedgerNonvacuousC6.lean",
@@ -2850,6 +2854,11 @@
       "audited": 0
     },
     {
+      "file": "IntegralRemainderTwoSided.lean",
+      "declared": 3,
+      "audited": 0
+    },
+    {
       "file": "IntegratedHSTransfer.lean",
       "declared": 3,
       "audited": 0
@@ -3534,6 +3543,7 @@
     "IdentificationBudget.lean",
     "IdentificationBudgetData.lean",
     "IntegralPartialSumComparison.lean",
+    "IntegralRemainderTwoSided.lean",
     "IntegratedHSTransfer.lean",
     "LeakageLayerCake.lean",
     "LedgerNonvacuousC6.lean",
@@ -3635,7 +3645,11 @@
     "WindowMassSharp.lean"
   ],
   "all_verified": false,
-  "escape_hatches": [],
+  "escape_hatches": [
+    "IntegralRemainderTwoSided.lean: `sorry`",
+    "IntegralRemainderTwoSided.lean: `sorry`",
+    "IntegralRemainderTwoSided.lean: `sorry`"
+  ],
   "tautologies": [],
   "named_hypotheses": 6,
   "hypothesis_ledger": [
@@ -10262,6 +10276,24 @@
     {
       "file": "IntegralPartialSumComparison.lean",
       "theorem": "SteklovAudit.IntegralPartialSumComparison.squared_partial_sum_bounded",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "IntegralRemainderTwoSided.lean",
+      "theorem": "SteklovAudit.IntegralRemainderTwoSided.majorant_integral",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "IntegralRemainderTwoSided.lean",
+      "theorem": "SteklovAudit.IntegralRemainderTwoSided.discrete_majorant_two_sided",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "IntegralRemainderTwoSided.lean",
+      "theorem": "SteklovAudit.IntegralRemainderTwoSided.eventual_decreasing_integrand",
       "axioms": null,
       "status": "NOT CHECKED (name not found by Lean)"
     },
