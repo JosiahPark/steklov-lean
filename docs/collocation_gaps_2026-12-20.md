@@ -18,9 +18,10 @@
 
 - Lemma `sampledIntegrand_castLE`: the multi-entry sampled integrand value is independent of the ambient finite dimension and depends only on the integer index (via `Fin.val`).  
 - Theorem `frobenius_sq_mono`: for N ≤ M the sum of squares of the first N dihedral integrand samples is ≤ the sum of squares of the first M samples. This is proved by reindexing via the order embedding `Fin.castLE` and the nonnegativity of the summands.  
-- Consequently, for any fixed N_max the constant C arising from the fixed-cutoff uniform growth bound in `PartialSumMonotone.lean` may be taken to work simultaneously for all truncations N ≤ N_max (by taking the maximum of the finitely many S(N)).
+- Theorem `uniform_cutoff_constant`: for any fixed N_max there exists a single C ≥ 0 such that for every N ≤ N_max and every L ≥ 0 the squared partial sum S(N) ≤ C (1 + L)^{2}. The constant is taken from S(N_max) via the new monotonicity.  
+- Consequently, the localized HS-style growth bound is now uniform in the cutoff level (within any fixed finite range) in the discrete multi-entry model.
 
-This supplies the fully rigorous monotonicity of the multi-entry Frobenius norm under truncation that was identified as the next tractable step in the previous collocation, enabling a uniform (in cutoff) localized HS constant in the discrete model.
+This supplies the fully rigorous monotonicity of the multi-entry Frobenius norm under truncation that was identified as the next tractable step in the previous collocation, and the immediate corollary of a uniform-in-cutoff constant.
 
 ### Supporting modules already present (unchanged)
 
@@ -31,7 +32,7 @@ This supplies the fully rigorous monotonicity of the multi-entry Frobenius norm 
 
 ## Logical dependence (unchanged in substance)
 
-(7.2) ⇒ (7.29) is fully explicit in multiple finite-dimensional and discrete models, now with cutoff-monotone squared partial sums permitting a single C for all N ≤ N_max. Continuum estimates for (7.2), (7.29), (7.38)/(7.45), and (9.1) remain open.
+(7.2) ⇒ (7.29) is fully explicit in multiple finite-dimensional and discrete models, now with cutoff-monotone squared partial sums and a single C for all N ≤ N_max. Continuum estimates for (7.2), (7.29), (7.38)/(7.45), and (9.1) remain open.
 
 ## Summary of blockers
 
@@ -43,11 +44,11 @@ This supplies the fully rigorous monotonicity of the multi-entry Frobenius norm 
 
 ## Next tractable steps
 
-- Explicit construction of a single C_max working for all N ≤ N_max in the uniform growth bound, using the new monotonicity.  
 - Discrete models that incorporate a non-trivial intertwiner J whose spectral defect K matches a truncated partial sum more quantitatively.  
 - Strengthening of the propagation skeleton (9.1) with explicit light-cone radii linked to Mourre rates, or a finite model of immediate reflection/transmission support.  
-- Begin comparison of the discrete partial sums against integral remainders of the dihedral integrand (still pure analysis, no operators).
+- Begin comparison of the discrete partial sums against integral remainders of the dihedral integrand (still pure analysis, no operators).  
+- Quantitative uniform localized HS estimates that make the constant dependence on the high-energy tail more precise (continued).
 
 ---
 
-*This collocation records the state after the addition of the squared-partial-sum monotonicity on 2026-12-20. The continuum gaps remain the primary obstruction to discharging H5/H6 for the actual tetrahedron.*
+*This collocation records the state after the addition of the squared-partial-sum monotonicity and the uniform-cutoff constant on 2026-12-20. The continuum gaps remain the primary obstruction to discharging H5/H6 for the actual tetrahedron.*
