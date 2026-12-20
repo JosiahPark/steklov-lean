@@ -1,22 +1,24 @@
 {
-  "checked_at": "2026-12-20 19:12 UTC",
+  "checked_at": "2026-12-20 19:21 UTC",
   "lean_exit_code": 1,
-  "commit": "15f2c41ec200fd862ac5ac76c710bc0a088903b6",
+  "commit": "26696a02abd09686318e5844f01179a6f55edbae",
   "last_passing_commit": "19c9e2cfe00b84fa35b3137f65a8811382df16b2",
   "library_declarations_checked": 0,
-  "library_declarations": 1624,
+  "library_declarations": 1629,
   "ledger_inputs_proved_for_operator": 0,
   "ledger_inputs": 6,
   "build_errors": [
-    "error: SteklovAudit/SquaredPartialSumMono.lean:1:0: elaboration function for `command.pseudo.antiquot` has not been implemented",
-    "error: SteklovAudit/IntegralPartialSumComparison.lean:67:11: unexpected token 'in'; expected ','",
-    "error: SteklovAudit/IntegralPartialSumComparison.lean:57:6: No goals to be solved",
-    "error: SteklovAudit/IntegralPartialSumComparison.lean:66:6: Type mismatch",
-    "error: SteklovAudit/IntegralPartialSumComparison.lean:40:71: unsolved goals",
-    "error: SteklovAudit/IntegralPartialSumComparison.lean:105:22: linarith failed to find a contradiction",
+    "error: SteklovAudit/IntegralPartialSumComparison.lean:57:4: Type mismatch",
+    "error: SteklovAudit/IntegralPartialSumComparison.lean:64:6: Tactic `rfl` failed: The left-hand side",
+    "error: SteklovAudit/IntegralPartialSumComparison.lean:72:12: No goals to be solved",
+    "error: SteklovAudit/IntegralPartialSumComparison.lean:78:12: Unknown identifier `tsum_geometric_succ_of_lt_one`",
+    "error: SteklovAudit/IntegralPartialSumComparison.lean:82:16: Unknown constant `Finset.sum_le_tsum`",
+    "error: SteklovAudit/IntegralPartialSumComparison.lean:95:22: linarith failed to find a contradiction",
+    "error: SteklovAudit/SquaredPartialSumMono.lean:38:4: No goals to be solved",
+    "error: SteklovAudit/SquaredPartialSumMono.lean:43:25: Application type mismatch: The argument",
     "error: build failed"
   ],
-  "theorems": 1624,
+  "theorems": 1629,
   "verified": 0,
   "problems": [
     "SteklovAudit.tetra_face_count",
@@ -464,6 +466,8 @@
     "SteklovAudit.FullTraceSmallSeparate.not_littleO_idD",
     "SteklovAudit.FullTraceSmallSeparate.traceMatches_fails",
     "SteklovAudit.FullTraceSmallSeparate.fullTraceSmall_not_target",
+    "SteklovAudit.GeometricFiniteRemainder.finite_geometric_succ",
+    "SteklovAudit.GeometricFiniteRemainder.geometric_majorant_remainder",
     "SteklovAudit.GeometricMourreNested.geometric_speeds_nonneg",
     "SteklovAudit.GeometricMourreNested.geometric_radius_in_unit_cone",
     "SteklovAudit.GeometricMourreNested.geometric_multi_scale_budget",
@@ -1699,6 +1703,7 @@
     "module with theorems but 0 audited declarations: Foundations/TraceHalfLine.lean",
     "module with theorems but 0 audited declarations: FourierOneOverT.lean",
     "module with theorems but 0 audited declarations: FullTraceSmallSeparate.lean",
+    "module with theorems but 0 audited declarations: GeometricFiniteRemainder.lean",
     "module with theorems but 0 audited declarations: GeometricMourreNested.lean",
     "module with theorems but 0 audited declarations: GeometricRateNested.lean",
     "module with theorems but 0 audited declarations: GeometricSpeedNested.lean",
@@ -2203,6 +2208,11 @@
     {
       "file": "FullTraceSmallSeparate.lean",
       "declared": 6,
+      "audited": 0
+    },
+    {
+      "file": "GeometricFiniteRemainder.lean",
+      "declared": 2,
       "audited": 0
     },
     {
@@ -3393,6 +3403,7 @@
     "Foundations/TraceHalfLine.lean",
     "FourierOneOverT.lean",
     "FullTraceSmallSeparate.lean",
+    "GeometricFiniteRemainder.lean",
     "GeometricMourreNested.lean",
     "GeometricRateNested.lean",
     "GeometricSpeedNested.lean",
@@ -6298,6 +6309,18 @@
     {
       "file": "FullTraceSmallSeparate.lean",
       "theorem": "SteklovAudit.FullTraceSmallSeparate.fullTraceSmall_not_target",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "GeometricFiniteRemainder.lean",
+      "theorem": "SteklovAudit.GeometricFiniteRemainder.finite_geometric_succ",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "GeometricFiniteRemainder.lean",
+      "theorem": "SteklovAudit.GeometricFiniteRemainder.geometric_majorant_remainder",
       "axioms": null,
       "status": "NOT CHECKED (name not found by Lean)"
     },

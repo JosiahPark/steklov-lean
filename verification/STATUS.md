@@ -1,8 +1,8 @@
 # Lean verification status: FAIL
 
-Checked 2026-12-20 19:12 UTC at commit `15f2c41ec200`. Last passing commit: `19c9e2cfe00b`.
+Checked 2026-12-20 19:21 UTC at commit `26696a02abd0`. Last passing commit: `19c9e2cfe00b`.
 
-Library declarations checked: 0 of 1624 theorems compile with only Lean's standard axioms.
+Library declarations checked: 0 of 1629 theorems compile with only Lean's standard axioms.
 
 Ledger inputs proved for the actual operator: 0 of 6. The other inputs are named hypotheses; the two counts are separate.
 
@@ -19,7 +19,7 @@ Named hypotheses behind the conditional main theorem (`MainConditional.lean`): 6
 - H5 edge: (11.3), fed by (7.29), (7.38)/(7.45), (9.1).
 - H6 face: Lemma 7.4 with Section 10.2.
 
-Modules audited: 282 files; files declaring theorems but with 0 audited declarations: 280 FOUND
+Modules audited: 283 files; files declaring theorems but with 0 audited declarations: 282 FOUND
   - SteklovAudit.lean
   - AbstractHSDefect.lean
   - AbstractHSDefectClosed.lean
@@ -76,6 +76,7 @@ Modules audited: 282 files; files declaring theorems but with 0 audited declarat
   - Foundations/TraceHalfLine.lean
   - FourierOneOverT.lean
   - FullTraceSmallSeparate.lean
+  - GeometricFiniteRemainder.lean
   - GeometricMourreNested.lean
   - GeometricRateNested.lean
   - GeometricSpeedNested.lean
@@ -752,6 +753,8 @@ Tautologies (proof is one of the theorem's own hypotheses): none
 | FullTraceSmallSeparate.lean | `SteklovAudit.FullTraceSmallSeparate.not_littleO_idD` | NOT CHECKED (name not found by Lean) |
 | FullTraceSmallSeparate.lean | `SteklovAudit.FullTraceSmallSeparate.traceMatches_fails` | NOT CHECKED (name not found by Lean) |
 | FullTraceSmallSeparate.lean | `SteklovAudit.FullTraceSmallSeparate.fullTraceSmall_not_target` | NOT CHECKED (name not found by Lean) |
+| GeometricFiniteRemainder.lean | `SteklovAudit.GeometricFiniteRemainder.finite_geometric_succ` | NOT CHECKED (name not found by Lean) |
+| GeometricFiniteRemainder.lean | `SteklovAudit.GeometricFiniteRemainder.geometric_majorant_remainder` | NOT CHECKED (name not found by Lean) |
 | GeometricMourreNested.lean | `SteklovAudit.GeometricMourreNested.geometric_speeds_nonneg` | NOT CHECKED (name not found by Lean) |
 | GeometricMourreNested.lean | `SteklovAudit.GeometricMourreNested.geometric_radius_in_unit_cone` | NOT CHECKED (name not found by Lean) |
 | GeometricMourreNested.lean | `SteklovAudit.GeometricMourreNested.geometric_multi_scale_budget` | NOT CHECKED (name not found by Lean) |
@@ -1935,17 +1938,18 @@ Tautologies (proof is one of the theorem's own hypotheses): none
 ## Build errors
 
 ```
-error: SteklovAudit/SquaredPartialSumMono.lean:1:0: elaboration function for `command.pseudo.antiquot` has not been implemented
-error: SteklovAudit/IntegralPartialSumComparison.lean:67:11: unexpected token 'in'; expected ','
-error: SteklovAudit/IntegralPartialSumComparison.lean:57:6: No goals to be solved
-error: SteklovAudit/IntegralPartialSumComparison.lean:66:6: Type mismatch
+error: SteklovAudit/IntegralPartialSumComparison.lean:57:4: Type mismatch
   hle
 has type
   Real.sinh (b * ↑(↑k + 1)) / (Real.cosh ((a + b) * ↑(↑k + 1)) * Real.sinh (a * ↑(↑k + 1))) ≤
     4 * b / a * Real.exp (-a * ↑(↑k + 1))
 but is expected to have type
-  continuousIntegrand α h0 hπ ↑(↑k + 1) ≤ C * Real.exp (-a * ↑(↑k + 1))
-error: SteklovAudit/IntegralPartialSumComparison.lean:40:71: unsolved goals
+  sampledIntegrand N α h0 hπ k ≤ C * Real.exp (-a * ↑(↑k + 1))
+error: SteklovAudit/IntegralPartialSumComparison.lean:64:6: Tactic `rfl` failed: The left-hand side
+  ∑ i ∈ Finset.range N, if h : i < N then C * Real.exp (-a * ↑(↑⟨i, h⟩ + 1)) else 0
+is not definitionally equal to the right-hand side
+  ∑ m ∈ Finset.range N, C * Real.exp (-a * ↑(m + 1))
+
 N : ℕ
 α : ℝ
 h0 : 0 < α
@@ -1957,22 +1961,37 @@ b : ℝ := Real.pi - α
 C : ℝ := 4 * b / a
 hC : 0 < C
 hr : 0 < Real.exp (-a) ∧ Real.exp (-a) < 1
-⊢ ∑ k, sampledIntegrand N α h0 hπ k ≤ 4 * (Real.pi - α) / α * Real.exp (-α) / (1 - Real.exp (-α))
-error: SteklovAudit/IntegralPartialSumComparison.lean:105:22: linarith failed to find a contradiction
+hbound : ∀ (k : Fin N), sampledIntegrand N α h0 hπ k ≤ C * Real.exp (-a * ↑(↑k + 1))
+⊢ (∑ i ∈ Finset.range N, if h : i < N then C * Real.exp (-a * ↑(↑⟨i, h⟩ + 1)) else 0) =
+    ∑ m ∈ Finset.range N, C * Real.exp (-a * ↑(m + 1))
+error: SteklovAudit/IntegralPartialSumComparison.lean:72:12: No goals to be solved
+error: SteklovAudit/IntegralPartialSumComparison.lean:78:12: Unknown identifier `tsum_geometric_succ_of_lt_one`
+error: SteklovAudit/IntegralPartialSumComparison.lean:82:16: Unknown constant `Finset.sum_le_tsum`
+error: SteklovAudit/IntegralPartialSumComparison.lean:95:22: linarith failed to find a contradiction
 N : ℕ
 α : ℝ
 h0 : 0 < α
 hπ : α < Real.pi
 hsum : ∑ k, sampledIntegrand N α h0 hπ k ≤ 4 * (Real.pi - α) / α * Real.exp (-α) / (1 - Real.exp (-α))
+hnonneg : ∀ (k : Fin N), 0 ≤ sampledIntegrand N α h0 hπ k
 a✝ : ∑ k, sampledIntegrand N α h0 hπ k < -(4 * (Real.pi - α) / α * Real.exp (-α) / (1 - Real.exp (-α)))
 ⊢ False
 failed
+error: SteklovAudit/SquaredPartialSumMono.lean:38:4: No goals to be solved
+error: SteklovAudit/SquaredPartialSumMono.lean:43:25: Application type mismatch: The argument
+  h_inj
+has type
+  Function.Injective (Fin.castLE hNM)
+but is expected to have type
+  Set.InjOn ?m.210 ↑?m.209
+in the application
+  Finset.sum_image h_inj
 error: build failed
 ```
 
 ## Lean output
 
 ```
-/home/runner/work/steklov-lean/steklov-lean/AxiomAudit.lean:1:0: error: object file '/home/runner/work/steklov-lean/steklov-lean/.lake/build/lib/lean/SteklovAudit/IntegralPartialSumComparison.olean' of module SteklovAudit.IntegralPartialSumComparison does not exist
+/home/runner/work/steklov-lean/steklov-lean/AxiomAudit.lean:1:0: error: object file '/home/runner/work/steklov-lean/steklov-lean/.lake/build/lib/lean/SteklovAudit/GeometricFiniteRemainder.olean' of module SteklovAudit.GeometricFiniteRemainder does not exist
 
 ```
