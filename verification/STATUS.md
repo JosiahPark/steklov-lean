@@ -1,6 +1,6 @@
 # Lean verification status: FAIL
 
-Checked 2026-12-20 19:21 UTC at commit `26696a02abd0`. Last passing commit: `19c9e2cfe00b`.
+Checked 2026-12-20 20:49 UTC at commit `706260333cdb`. Last passing commit: `19c9e2cfe00b`.
 
 Library declarations checked: 0 of 1629 theorems compile with only Lean's standard axioms.
 
@@ -272,6 +272,7 @@ Modules audited: 283 files; files declaring theorems but with 0 audited declarat
   - SharpLawTransfer.lean
   - SharpLawUnique.lean
   - SpectralCounting.lean
+  - SquaredPartialSumMono.lean
   - TaylorRemainder.lean
   - TetraAffineFlux.lean
   - TetraAssemblyFace.lean
@@ -1777,6 +1778,9 @@ Tautologies (proof is one of the theorem's own hypotheses): none
 | SpectralCounting.lean | `SteklovAudit.AbstractTransfer.counting_two_sided` | NOT CHECKED (name not found by Lean) |
 | SpectralCounting.lean | `SteklovAudit.AbstractTransfer.threshold_instability` | NOT CHECKED (name not found by Lean) |
 | SpectralCounting.lean | `SteklovAudit.AbstractTransfer.trace_rank_amplification` | NOT CHECKED (name not found by Lean) |
+| SquaredPartialSumMono.lean | `SteklovAudit.SquaredPartialSumMono.sampledIntegrand_castLE` | NOT CHECKED (name not found by Lean) |
+| SquaredPartialSumMono.lean | `SteklovAudit.SquaredPartialSumMono.frobenius_sq_mono` | NOT CHECKED (name not found by Lean) |
+| SquaredPartialSumMono.lean | `SteklovAudit.SquaredPartialSumMono.uniform_cutoff_constant` | NOT CHECKED (name not found by Lean) |
 | TaylorRemainder.lean | `SteklovAudit.TaylorRemainder.le_of_deriv_nonpos` | NOT CHECKED (name not found by Lean) |
 | TaylorRemainder.lean | `SteklovAudit.TaylorRemainder.le_of_deriv_nonneg` | NOT CHECKED (name not found by Lean) |
 | TaylorRemainder.lean | `SteklovAudit.TaylorRemainder.hasDerivAt_aux` | NOT CHECKED (name not found by Lean) |
