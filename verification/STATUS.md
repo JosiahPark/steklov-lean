@@ -1,8 +1,8 @@
 # Lean verification status: FAIL
 
-Checked 2026-12-20 17:19 UTC at commit `731f0890689c`. Last passing commit: `19c9e2cfe00b`.
+Checked 2026-12-20 19:12 UTC at commit `15f2c41ec200`. Last passing commit: `19c9e2cfe00b`.
 
-Library declarations checked: 0 of 1627 theorems compile with only Lean's standard axioms.
+Library declarations checked: 0 of 1624 theorems compile with only Lean's standard axioms.
 
 Ledger inputs proved for the actual operator: 0 of 6. The other inputs are named hypotheses; the two counts are separate.
 
@@ -19,7 +19,7 @@ Named hypotheses behind the conditional main theorem (`MainConditional.lean`): 6
 - H5 edge: (11.3), fed by (7.29), (7.38)/(7.45), (9.1).
 - H6 face: Lemma 7.4 with Section 10.2.
 
-Modules audited: 282 files; files declaring theorems but with 0 audited declarations: 281 FOUND
+Modules audited: 282 files; files declaring theorems but with 0 audited declarations: 280 FOUND
   - SteklovAudit.lean
   - AbstractHSDefect.lean
   - AbstractHSDefectClosed.lean
@@ -271,7 +271,6 @@ Modules audited: 282 files; files declaring theorems but with 0 audited declarat
   - SharpLawTransfer.lean
   - SharpLawUnique.lean
   - SpectralCounting.lean
-  - SquaredPartialSumMono.lean
   - TaylorRemainder.lean
   - TetraAffineFlux.lean
   - TetraAssemblyFace.lean
@@ -1775,9 +1774,6 @@ Tautologies (proof is one of the theorem's own hypotheses): none
 | SpectralCounting.lean | `SteklovAudit.AbstractTransfer.counting_two_sided` | NOT CHECKED (name not found by Lean) |
 | SpectralCounting.lean | `SteklovAudit.AbstractTransfer.threshold_instability` | NOT CHECKED (name not found by Lean) |
 | SpectralCounting.lean | `SteklovAudit.AbstractTransfer.trace_rank_amplification` | NOT CHECKED (name not found by Lean) |
-| SquaredPartialSumMono.lean | `SteklovAudit.SquaredPartialSumMono.sampledIntegrand_castLE` | NOT CHECKED (name not found by Lean) |
-| SquaredPartialSumMono.lean | `SteklovAudit.SquaredPartialSumMono.frobenius_sq_mono` | NOT CHECKED (name not found by Lean) |
-| SquaredPartialSumMono.lean | `SteklovAudit.SquaredPartialSumMono.uniform_cutoff_constant` | NOT CHECKED (name not found by Lean) |
 | TaylorRemainder.lean | `SteklovAudit.TaylorRemainder.le_of_deriv_nonpos` | NOT CHECKED (name not found by Lean) |
 | TaylorRemainder.lean | `SteklovAudit.TaylorRemainder.le_of_deriv_nonneg` | NOT CHECKED (name not found by Lean) |
 | TaylorRemainder.lean | `SteklovAudit.TaylorRemainder.hasDerivAt_aux` | NOT CHECKED (name not found by Lean) |
@@ -1939,6 +1935,7 @@ Tautologies (proof is one of the theorem's own hypotheses): none
 ## Build errors
 
 ```
+error: SteklovAudit/SquaredPartialSumMono.lean:1:0: elaboration function for `command.pseudo.antiquot` has not been implemented
 error: SteklovAudit/IntegralPartialSumComparison.lean:67:11: unexpected token 'in'; expected ','
 error: SteklovAudit/IntegralPartialSumComparison.lean:57:6: No goals to be solved
 error: SteklovAudit/IntegralPartialSumComparison.lean:66:6: Type mismatch
@@ -1970,16 +1967,6 @@ hsum : ∑ k, sampledIntegrand N α h0 hπ k ≤ 4 * (Real.pi - α) / α * Real.
 a✝ : ∑ k, sampledIntegrand N α h0 hπ k < -(4 * (Real.pi - α) / α * Real.exp (-α) / (1 - Real.exp (-α)))
 ⊢ False
 failed
-error: SteklovAudit/SquaredPartialSumMono.lean:41:11: unexpected token 'in'; expected ','
-error: SteklovAudit/SquaredPartialSumMono.lean:39:6: No goals to be solved
-error: SteklovAudit/SquaredPartialSumMono.lean:33:57: unsolved goals
-N M : ℕ
-hNM : N ≤ M
-α : ℝ
-h0 : 0 < α
-hπ : α < Real.pi
-h_inj : Function.Injective (Fin.castLE hNM)
-⊢ ∑ k, sampledIntegrand N α h0 hπ k ^ 2 ≤ ∑ j, sampledIntegrand M α h0 hπ j ^ 2
 error: build failed
 ```
 
