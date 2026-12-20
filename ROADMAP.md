@@ -13,6 +13,19 @@ what it does NOT prove, and uses no `sorry`, `axiom` or other escape hatch.
 
 ## Toolchain and verification status
 
+### Fixed-cutoff bounds in §7
+
+On December 19, [main CI](https://github.com/JosiahPark/steklov-lean/actions/runs/50551318535/job/155983860811) completed `lake build` and verified all **1,621 declarations** at [`4779515`](https://github.com/JosiahPark/steklov-lean/commit/4779515c6e208eb82eeb34e2dad18da2946e40f3) on Lean and Mathlib 4.35.0. The [saved audit](https://github.com/JosiahPark/steklov-lean/blob/8d9a9a79018686c3c890e790ee515e22f4f18a4b/verification/.status_key) records only standard axioms and no skipped modules or escape hatches.
+
+[PartialSumMonotone.lean](SteklovAudit/PartialSumMonotone.lean) adds two results for a fixed cutoff `N` and angle `0 < α < π`. Write `S` for the sum of squares of the first `N` samples. Both proofs take `C = max S 1`.
+
+- `cutoff_uniform_growth` bounds the squared Frobenius norm of the sampled defect by `C(1 + L)²` for every `L ≥ 0`. The constant may depend on `N` and `α`.
+- `cutoff_cumulative_oL` shows that for every `η > 0`, the scalar expression `C(1 + log L) + CL exp(−log L)` is at most `ηL` for all sufficiently large `L`.
+
+A bound uniform in the cutoff, the continuum estimates (7.2), (7.29), (7.38)/(7.45), and propagation (9.1) remain open. H1–H6 still require proofs for the tetrahedron operator. Theorem 11.1 remains conditional.
+
+The [report published at `8d9a9a7`](https://github.com/JosiahPark/steklov-lean/blob/8d9a9a79018686c3c890e790ee515e22f4f18a4b/verification/STATUS.json) retained 1,623 unchecked entries from the [earlier failed audit](https://github.com/JosiahPark/steklov-lean/blob/cdfc6e228516ad808e05a8998e17153b18df00a8/verification/STATUS.json) alongside the two new verified results. This left 1,619 declarations marked pending on that map despite the passing CI log above. [Latest verification report](verification/STATUS.md)
+
 ### Collar widths and sampled dihedral coefficients in §7
 
 The [December 16 failure](https://github.com/JosiahPark/steklov-lean/actions/runs/49803397415) in `FixedTimeCollarIndependent.lean` is resolved. On December 19, `main` passed `lake build` and the axiom audit at [`0c2430c`](https://github.com/JosiahPark/steklov-lean/commit/0c2430cac4ba9d1c33a9e28ca58d2309e9389a55) on Lean and Mathlib 4.35.0. All 1,619 declarations verified, including nine new supporting results across three modules. [Passing main CI](https://github.com/JosiahPark/steklov-lean/actions/runs/50488712929) · [Audit record](https://github.com/JosiahPark/steklov-lean/blob/8ebf857e1dc96129429cb32cc67021d314a22cc8/verification/STATUS.json)
@@ -109,7 +122,7 @@ The critical missing step is a construction of $P$, $z$ and $r$ for the actual e
 
 In the [propagation module](SteklovAudit/FiniteDomainPropagationAbstract.lean), `multi_scale_error_remainder` gives the exact unused budget after the first `n` scales as `C * r ^ n / (1 - r)` for real `r < 1`. The weighted finite-sum bound and the [finite-dimensional saturation equalities](SteklovAudit/SaturationExample.lean) also verified. The continuum estimate (9.1) and all six hypotheses H1–H6 for the tetrahedron operator remain open. Theorem 11.1 remains conditional on those hypotheses.
 
-Main pins [Lean](lean-toolchain) and [Mathlib](lake-manifest.json) to 4.35.0. The original [4.36 PR build](https://github.com/JosiahPark/steklov-lean/actions/runs/48664429797) failed. A later build on `codex/verify-lean-4.36` passed on matching 4.36.0 pins at [`8130304`](https://github.com/JosiahPark/steklov-lean/commit/8130304b1f1923e9f68dfc33def527048b269131) and audited all 1,498 declarations in that snapshot. The 1,619-declaration main snapshot still needs a 4.36.0 audit. [Passing 4.36 CI](https://github.com/JosiahPark/steklov-lean/actions/runs/49006505846) · [Branch audit record](https://github.com/JosiahPark/steklov-lean/blob/d5bf9c167bc85a7e1e5798fab47ce88db9329c0c/verification/STATUS.json)
+Main pins [Lean](lean-toolchain) and [Mathlib](lake-manifest.json) to 4.35.0. The original [4.36 PR build](https://github.com/JosiahPark/steklov-lean/actions/runs/48664429797) failed. A later build on `codex/verify-lean-4.36` passed on matching 4.36.0 pins at [`8130304`](https://github.com/JosiahPark/steklov-lean/commit/8130304b1f1923e9f68dfc33def527048b269131) and audited all 1,498 declarations in that snapshot. The 1,621 declarations audited on `main` at `4779515` still need a 4.36.0 audit. [Passing 4.36 CI](https://github.com/JosiahPark/steklov-lean/actions/runs/49006505846) · [Branch audit record](https://github.com/JosiahPark/steklov-lean/blob/d5bf9c167bc85a7e1e5798fab47ce88db9329c0c/verification/STATUS.json)
 
 For 4.37.0-rc2, the [PR build](https://github.com/JosiahPark/steklov-lean/actions/runs/48693575721) and the [verification-branch build](https://github.com/JosiahPark/steklov-lean/actions/runs/49006512313) were cancelled. Compatibility at those pins remains unverified.
 
