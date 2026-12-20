@@ -13,6 +13,14 @@ what it does NOT prove, and uses no `sorry`, `axiom` or other escape hatch.
 
 ## Toolchain and verification status
 
+### Squared partial sums in §7
+
+The December 20 [push build at `19de8da`](https://github.com/JosiahPark/steklov-lean/actions/runs/50605293670) and [scheduled rebuild at `84f54ac`](https://github.com/JosiahPark/steklov-lean/actions/runs/50627089972/job/156217344284) both stopped in [`frobenius_sq_mono`](https://github.com/JosiahPark/steklov-lean/blob/84f54ac5a363a1a4be71433752fb5c7af89b489f/SteklovAudit/SquaredPartialSumMono.lean#L30-L48). The [failed audit](https://github.com/JosiahPark/steklov-lean/blob/58c87f4cf5c4f6179d6aa6792411feaeffc70d6a/verification/STATUS.json) left all **1,624 declarations unchecked**. The last [passing build](https://github.com/JosiahPark/steklov-lean/actions/runs/50586550811) verified all **1,621 declarations** at [`19c9e2c`](https://github.com/JosiahPark/steklov-lean/commit/19c9e2cfe00b84fa35b3137f65a8811382df16b2) with standard axioms on Lean and Mathlib 4.35.0. [Passing audit](https://github.com/JosiahPark/steklov-lean/blob/66e1cd00ac87982b92c179237fe50942af859dd9/verification/STATUS.json)
+
+The first equality in the reindexing proof already closes before `ext k`. Lean also rejects the summation binder `∑ j in …`. The proposed repair uses `rfl` for the first equality, changes the binder to `∑ j ∈ …`, and passes `h_inj.injOn` to `Finset.sum_image`.
+
+The three new declarations awaiting CI verification are `sampledIntegrand_castLE`, `frobenius_sq_mono`, and `uniform_cutoff_constant`. The proposed bound fixes `0 < α < π` and a finite `Nmax`. Writing `S(N)` for the sum of squares of the first `N` samples, the target is `S(N) ≤ C(1 + L)²` for every `N ≤ Nmax` and `L ≥ 0` with `C = max (S(Nmax)) 1`. Dependence on `Nmax` leaves the unrestricted cutoff problem open.
+
 ### Fixed-cutoff bounds in §7
 
 On December 19, [main CI](https://github.com/JosiahPark/steklov-lean/actions/runs/50551318535/job/155983860811) completed `lake build` and verified all **1,621 declarations** at [`4779515`](https://github.com/JosiahPark/steklov-lean/commit/4779515c6e208eb82eeb34e2dad18da2946e40f3) on Lean and Mathlib 4.35.0. The [saved audit](https://github.com/JosiahPark/steklov-lean/blob/8d9a9a79018686c3c890e790ee515e22f4f18a4b/verification/.status_key) records only standard axioms and no skipped modules or escape hatches.
@@ -22,7 +30,7 @@ On December 19, [main CI](https://github.com/JosiahPark/steklov-lean/actions/run
 - `cutoff_uniform_growth` bounds the squared Frobenius norm of the sampled defect by `C(1 + L)²` for every `L ≥ 0`. The constant may depend on `N` and `α`.
 - `cutoff_cumulative_oL` shows that for every `η > 0`, the scalar expression `C(1 + log L) + CL exp(−log L)` is at most `ηL` for all sufficiently large `L`.
 
-A bound uniform in the cutoff, the continuum estimates (7.2), (7.29), (7.38)/(7.45), and propagation (9.1) remain open. H1–H6 still require proofs for the tetrahedron operator. Theorem 11.1 remains conditional.
+A bound uniform over all cutoffs, the continuum estimates (7.2), (7.29), (7.38)/(7.45), and propagation (9.1) remain open. H1–H6 still require proofs for the tetrahedron operator. Theorem 11.1 remains conditional.
 
 The [report published at `8d9a9a7`](https://github.com/JosiahPark/steklov-lean/blob/8d9a9a79018686c3c890e790ee515e22f4f18a4b/verification/STATUS.json) retained 1,623 unchecked entries from the [earlier failed audit](https://github.com/JosiahPark/steklov-lean/blob/cdfc6e228516ad808e05a8998e17153b18df00a8/verification/STATUS.json) alongside the two new verified results. This left 1,619 declarations marked pending on that map despite the passing CI log above. [Latest verification report](verification/STATUS.md)
 
@@ -122,7 +130,7 @@ The critical missing step is a construction of $P$, $z$ and $r$ for the actual e
 
 In the [propagation module](SteklovAudit/FiniteDomainPropagationAbstract.lean), `multi_scale_error_remainder` gives the exact unused budget after the first `n` scales as `C * r ^ n / (1 - r)` for real `r < 1`. The weighted finite-sum bound and the [finite-dimensional saturation equalities](SteklovAudit/SaturationExample.lean) also verified. The continuum estimate (9.1) and all six hypotheses H1–H6 for the tetrahedron operator remain open. Theorem 11.1 remains conditional on those hypotheses.
 
-Main pins [Lean](lean-toolchain) and [Mathlib](lake-manifest.json) to 4.35.0. The original [4.36 PR build](https://github.com/JosiahPark/steklov-lean/actions/runs/48664429797) failed. A later build on `codex/verify-lean-4.36` passed on matching 4.36.0 pins at [`8130304`](https://github.com/JosiahPark/steklov-lean/commit/8130304b1f1923e9f68dfc33def527048b269131) and audited all 1,498 declarations in that snapshot. The 1,621 declarations audited on `main` at `4779515` still need a 4.36.0 audit. [Passing 4.36 CI](https://github.com/JosiahPark/steklov-lean/actions/runs/49006505846) · [Branch audit record](https://github.com/JosiahPark/steklov-lean/blob/d5bf9c167bc85a7e1e5798fab47ce88db9329c0c/verification/STATUS.json)
+Main pins [Lean](lean-toolchain) and [Mathlib](lake-manifest.json) to 4.35.0. The original [4.36 PR build](https://github.com/JosiahPark/steklov-lean/actions/runs/48664429797) failed. A later build on `codex/verify-lean-4.36` passed on matching 4.36.0 pins at [`8130304`](https://github.com/JosiahPark/steklov-lean/commit/8130304b1f1923e9f68dfc33def527048b269131) and audited all 1,498 declarations in that snapshot. The 1,624 declarations on `main` at `84f54ac` have yet to pass a 4.36.0 audit. [Passing 4.36 CI](https://github.com/JosiahPark/steklov-lean/actions/runs/49006505846) · [Branch audit record](https://github.com/JosiahPark/steklov-lean/blob/d5bf9c167bc85a7e1e5798fab47ce88db9329c0c/verification/STATUS.json)
 
 For 4.37.0-rc2, the [PR build](https://github.com/JosiahPark/steklov-lean/actions/runs/48693575721) and the [verification-branch build](https://github.com/JosiahPark/steklov-lean/actions/runs/49006512313) were cancelled. Compatibility at those pins remains unverified.
 
