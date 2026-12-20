@@ -1,8 +1,8 @@
 # Lean verification status: FAIL
 
-Checked 2026-12-20 09:11 UTC at commit `1d79066045c7`. Last passing commit: `19c9e2cfe00b`.
+Checked 2026-12-20 09:20 UTC at commit `19de8da6829a`. Last passing commit: `19c9e2cfe00b`.
 
-Library declarations checked: 0 of 1623 theorems compile with only Lean's standard axioms.
+Library declarations checked: 0 of 1624 theorems compile with only Lean's standard axioms.
 
 Ledger inputs proved for the actual operator: 0 of 6. The other inputs are named hypotheses; the two counts are separate.
 
@@ -1773,6 +1773,7 @@ Tautologies (proof is one of the theorem's own hypotheses): none
 | SpectralCounting.lean | `SteklovAudit.AbstractTransfer.trace_rank_amplification` | NOT CHECKED (name not found by Lean) |
 | SquaredPartialSumMono.lean | `SteklovAudit.SquaredPartialSumMono.sampledIntegrand_castLE` | NOT CHECKED (name not found by Lean) |
 | SquaredPartialSumMono.lean | `SteklovAudit.SquaredPartialSumMono.frobenius_sq_mono` | NOT CHECKED (name not found by Lean) |
+| SquaredPartialSumMono.lean | `SteklovAudit.SquaredPartialSumMono.uniform_cutoff_constant` | NOT CHECKED (name not found by Lean) |
 | TaylorRemainder.lean | `SteklovAudit.TaylorRemainder.le_of_deriv_nonpos` | NOT CHECKED (name not found by Lean) |
 | TaylorRemainder.lean | `SteklovAudit.TaylorRemainder.le_of_deriv_nonneg` | NOT CHECKED (name not found by Lean) |
 | TaylorRemainder.lean | `SteklovAudit.TaylorRemainder.hasDerivAt_aux` | NOT CHECKED (name not found by Lean) |
@@ -1934,14 +1935,8 @@ Tautologies (proof is one of the theorem's own hypotheses): none
 ## Build errors
 
 ```
-error: SteklovAudit/SquaredPartialSumMono.lean:36:25: Application type mismatch: The argument
-  h_inj
-has type
-  Function.Injective (Fin.castLE hNM)
-but is expected to have type
-  Set.InjOn ?m.77 ↑?m.76
-in the application
-  Finset.sum_image h_inj
+error: SteklovAudit/SquaredPartialSumMono.lean:41:11: unexpected token 'in'; expected ','
+error: SteklovAudit/SquaredPartialSumMono.lean:39:6: No goals to be solved
 error: SteklovAudit/SquaredPartialSumMono.lean:33:57: unsolved goals
 N M : ℕ
 hNM : N ≤ M
