@@ -1,8 +1,8 @@
 # Lean verification status: FAIL
 
-Checked 2026-12-20 14:26 UTC at commit `89aa1944ebb6`. Last passing commit: `19c9e2cfe00b`.
+Checked 2026-12-20 15:13 UTC at commit `9b7344a72e12`. Last passing commit: `19c9e2cfe00b`.
 
-Library declarations checked: 0 of 1624 theorems compile with only Lean's standard axioms.
+Library declarations checked: 0 of 1627 theorems compile with only Lean's standard axioms.
 
 Ledger inputs proved for the actual operator: 0 of 6. The other inputs are named hypotheses; the two counts are separate.
 
@@ -19,7 +19,7 @@ Named hypotheses behind the conditional main theorem (`MainConditional.lean`): 6
 - H5 edge: (11.3), fed by (7.29), (7.38)/(7.45), (9.1).
 - H6 face: Lemma 7.4 with Section 10.2.
 
-Modules audited: 281 files; files declaring theorems but with 0 audited declarations: 280 FOUND
+Modules audited: 282 files; files declaring theorems but with 0 audited declarations: 281 FOUND
   - SteklovAudit.lean
   - AbstractHSDefect.lean
   - AbstractHSDefectClosed.lean
@@ -201,6 +201,7 @@ Modules audited: 281 files; files declaring theorems but with 0 audited declarat
   - HeatFiber.lean
   - IdentificationBudget.lean
   - IdentificationBudgetData.lean
+  - IntegralPartialSumComparison.lean
   - IntegratedHSTransfer.lean
   - LeakageLayerCake.lean
   - LedgerNonvacuousC6.lean
@@ -1405,6 +1406,9 @@ Tautologies (proof is one of the theorem's own hypotheses): none
 | IdentificationBudgetData.lean | `SteklovAudit.AbstractTransfer.budget_bound` | NOT CHECKED (name not found by Lean) |
 | IdentificationBudgetData.lean | `SteklovAudit.AbstractTransfer.defect_terms_nonneg` | NOT CHECKED (name not found by Lean) |
 | IdentificationBudgetData.lean | `SteklovAudit.AbstractTransfer.signed_trace_cancels` | NOT CHECKED (name not found by Lean) |
+| IntegralPartialSumComparison.lean | `SteklovAudit.IntegralPartialSumComparison.sample_eq_continuous` | NOT CHECKED (name not found by Lean) |
+| IntegralPartialSumComparison.lean | `SteklovAudit.IntegralPartialSumComparison.partial_sum_le_geometric` | NOT CHECKED (name not found by Lean) |
+| IntegralPartialSumComparison.lean | `SteklovAudit.IntegralPartialSumComparison.squared_partial_sum_bounded` | NOT CHECKED (name not found by Lean) |
 | IntegratedHSTransfer.lean | `SteklovAudit.IntegratedHSTransfer.localized_from_growth` | NOT CHECKED (name not found by Lean) |
 | IntegratedHSTransfer.lean | `SteklovAudit.IntegratedHSTransfer.cumulative_oL_from_localized_and_tail` | NOT CHECKED (name not found by Lean) |
 | IntegratedHSTransfer.lean | `SteklovAudit.IntegratedHSTransfer.abstract_72_to_729` | NOT CHECKED (name not found by Lean) |
@@ -1935,6 +1939,37 @@ Tautologies (proof is one of the theorem's own hypotheses): none
 ## Build errors
 
 ```
+error: SteklovAudit/IntegralPartialSumComparison.lean:67:11: unexpected token 'in'; expected ','
+error: SteklovAudit/IntegralPartialSumComparison.lean:57:6: No goals to be solved
+error: SteklovAudit/IntegralPartialSumComparison.lean:66:6: Type mismatch
+  hle
+has type
+  Real.sinh (b * ↑(↑k + 1)) / (Real.cosh ((a + b) * ↑(↑k + 1)) * Real.sinh (a * ↑(↑k + 1))) ≤
+    4 * b / a * Real.exp (-a * ↑(↑k + 1))
+but is expected to have type
+  continuousIntegrand α h0 hπ ↑(↑k + 1) ≤ C * Real.exp (-a * ↑(↑k + 1))
+error: SteklovAudit/IntegralPartialSumComparison.lean:40:71: unsolved goals
+N : ℕ
+α : ℝ
+h0 : 0 < α
+hπ : α < Real.pi
+ha : 0 < α
+hb : 0 < Real.pi - α
+a : ℝ := α
+b : ℝ := Real.pi - α
+C : ℝ := 4 * b / a
+hC : 0 < C
+hr : 0 < Real.exp (-a) ∧ Real.exp (-a) < 1
+⊢ ∑ k, sampledIntegrand N α h0 hπ k ≤ 4 * (Real.pi - α) / α * Real.exp (-α) / (1 - Real.exp (-α))
+error: SteklovAudit/IntegralPartialSumComparison.lean:105:22: linarith failed to find a contradiction
+N : ℕ
+α : ℝ
+h0 : 0 < α
+hπ : α < Real.pi
+hsum : ∑ k, sampledIntegrand N α h0 hπ k ≤ 4 * (Real.pi - α) / α * Real.exp (-α) / (1 - Real.exp (-α))
+a✝ : ∑ k, sampledIntegrand N α h0 hπ k < -(4 * (Real.pi - α) / α * Real.exp (-α) / (1 - Real.exp (-α)))
+⊢ False
+failed
 error: SteklovAudit/SquaredPartialSumMono.lean:41:11: unexpected token 'in'; expected ','
 error: SteklovAudit/SquaredPartialSumMono.lean:39:6: No goals to be solved
 error: SteklovAudit/SquaredPartialSumMono.lean:33:57: unsolved goals
@@ -1951,6 +1986,6 @@ error: build failed
 ## Lean output
 
 ```
-/home/runner/work/steklov-lean/steklov-lean/AxiomAudit.lean:1:0: error: object file '/home/runner/work/steklov-lean/steklov-lean/.lake/build/lib/lean/SteklovAudit/SquaredPartialSumMono.olean' of module SteklovAudit.SquaredPartialSumMono does not exist
+/home/runner/work/steklov-lean/steklov-lean/AxiomAudit.lean:1:0: error: object file '/home/runner/work/steklov-lean/steklov-lean/.lake/build/lib/lean/SteklovAudit/IntegralPartialSumComparison.olean' of module SteklovAudit.IntegralPartialSumComparison does not exist
 
 ```
