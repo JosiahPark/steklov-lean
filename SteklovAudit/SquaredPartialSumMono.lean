@@ -31,15 +31,20 @@ theorem frobenius_sq_mono
     (N M : ℕ) (hNM : N ≤ M) (α : ℝ) (h0 : 0 < α) (hπ : α < Real.pi) :
     ∑ k : Fin N, (sampledIntegrand N α h0 hπ k) ^ 2 ≤
       ∑ j : Fin M, (sampledIntegrand M α h0 hπ j) ^ 2 := by
-  -- Reindex the left-hand sum via the order embedding Fin.castLE
   have h_inj : Function.Injective (Fin.castLE hNM) := Fin.castLE_injective hNM
-  rw [← Finset.sum_image h_inj]
-  apply Finset.sum_le_sum_of_subset_of_nonneg
-  · exact Finset.subset_univ _
-  · intro j _ _
-    exact sq_nonneg _
-  · intro j hj
-    obtain ⟨k, hk, hjk⟩ := Finset.mem_image.mp hj
-    rw [← hjk, sampledIntegrand_castLE N M hNM α h0 hπ k]
+  calc
+    ∑ k : Fin N, (sampledIntegrand N α h0 hπ k) ^ 2
+        = ∑ k : Fin N, (sampledIntegrand M α h0 hπ (Fin.castLE hNM k)) ^ 2 := by
+      congr 1
+      ext k
+      rw [sampledIntegrand_castLE]
+    _ = ∑ j in Finset.image (Fin.castLE hNM) Finset.univ,
+          (sampledIntegrand M α h0 hπ j) ^ 2 := by
+      rw [Finset.sum_image h_inj]
+    _ ≤ ∑ j : Fin M, (sampledIntegrand M α h0 hπ j) ^ 2 := by
+      apply Finset.sum_le_sum_of_subset_of_nonneg
+      · exact Finset.subset_univ _
+      · intro j _ _
+        exact sq_nonneg _
 
 end SteklovAudit.SquaredPartialSumMono
