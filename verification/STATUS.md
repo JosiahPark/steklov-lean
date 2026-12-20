@@ -1,6 +1,6 @@
-# Lean verification status: FAIL
+# Lean verification status: PASS
 
-Checked 2026-12-19 23:22 UTC at commit `4779515c6e20`. Last passing commit: `4779515c6e20`.
+Checked 2026-12-20 05:21 UTC at commit `9817719ad35c`. Last passing commit: `9817719ad35c`.
 
 Library declarations checked: 1621 of 1621 theorems compile with only Lean's standard axioms.
 
@@ -21,8 +21,7 @@ Named hypotheses behind the conditional main theorem (`MainConditional.lean`): 6
 
 Modules audited: 280 files; files declaring theorems but with 0 audited declarations: none
 
-Escape hatches (sorry, admit, axiom, maxHeartbeats, native_decide, unsafe, opaque): 1 FOUND
-  - PartialSumMonotone.lean: `sorry`
+Escape hatches (sorry, admit, axiom, maxHeartbeats, native_decide, unsafe, opaque): none
 
 Tautologies (proof is one of the theorem's own hypotheses): none
 
