@@ -29,6 +29,18 @@ For `0 < α < π`, set `C = 4(π − α)/α` and `r = exp(−α)`. The geometric
 
 The second term stays positive as `N` grows. The statement needs a mathematical correction before it can be proved. This calculation concerns only the exponential majorant.
 
+#### December 21 proof plan for the dihedral integrand
+
+The [December 21 note](https://github.com/JosiahPark/steklov-lean/blob/3d7ac373a4e5079bf19024ac5747734c65d5fa25/docs/collocation_gaps_2026-12-21.md#L19-L28) describes a ratio argument and a draft light-cone model. [`3d7ac37`](https://github.com/JosiahPark/steklov-lean/commit/3d7ac373a4e5079bf19024ac5747734c65d5fa25) added documentation only. Its [main CI run](https://github.com/JosiahPark/steklov-lean/actions/runs/50796490858/job/156759585352) reproduced both compiler failures. The [audit](https://github.com/JosiahPark/steklov-lean/blob/e50fdd2a2a0ae8047e4acdabcb4216081e4d4db2/verification/STATUS.json) still reports three unfinished proofs and 1,632 unchecked declarations. It contains no `DiscreteLightCone` results. The existing [finite light-cone model](https://github.com/JosiahPark/steklov-lean/blob/3d7ac373a4e5079bf19024ac5747734c65d5fa25/SteklovAudit/MourreLightConeFinite.lean) leaves (9.1) open.
+
+For the [integrand `f`](https://github.com/JosiahPark/steklov-lean/blob/3d7ac373a4e5079bf19024ac5747734c65d5fa25/SteklovAudit/IntegralPartialSumComparison.lean#L26-L28) with `0 < α < π`, expanding the hyperbolic functions gives `f(v) ∼ 2 exp(−2αv)` as `v → ∞`. Thus `f(v+1)/f(v) → exp(−2α)`. The rate `exp(−α)` in the note applies to the exponential majorant. A unit-step comparison alone leaves the behavior between samples undetermined.
+
+A direct argument for [`eventual_decreasing_integrand`](https://github.com/JosiahPark/steklov-lean/blob/3d7ac373a4e5079bf19024ac5747734c65d5fa25/SteklovAudit/IntegralRemainderTwoSided.lean#L54-L61) works for all real `v > 0`. The subtraction formula gives `1 + f(v) = tanh(πv)/tanh(αv)`. Its logarithmic derivative is
+
+`2π/sinh(2πv) − 2α/sinh(2αv) < 0`.
+
+Indeed, `t/sinh(t)` decreases for `t > 0` because `t cosh(t) − sinh(t)` starts at zero and has positive derivative `t sinh(t)`. This gives the threshold `V = 1` on paper. The Lean proof remains open.
+
 #### Current build blockers
 
 The edits after the [1,624-declaration build](https://github.com/JosiahPark/steklov-lean/actions/runs/50627089972) and the [1,627-declaration build](https://github.com/JosiahPark/steklov-lean/actions/runs/50654826735) fixed the sum notation. The [previous audit](https://github.com/JosiahPark/steklov-lean/blob/1b51fff98458ea5eb1f15311c872fcfb96b9a993/verification/STATUS.json) recorded 1,629 unchecked declarations. Both compiler failures persist independently of the three new proof gaps.
