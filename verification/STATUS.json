@@ -1,10 +1,10 @@
 {
-  "checked_at": "2026-12-21 15:28 UTC",
+  "checked_at": "2026-12-21 15:36 UTC",
   "lean_exit_code": 1,
-  "commit": "3694a929b86c28598a16afd51c69a2d07cbcf8aa",
+  "commit": "03a47ffd437d4a499bf06a6606fecbfea1e7fefc",
   "last_passing_commit": "19c9e2cfe00b84fa35b3137f65a8811382df16b2",
   "library_declarations_checked": 0,
-  "library_declarations": 1632,
+  "library_declarations": 1633,
   "ledger_inputs_proved_for_operator": 0,
   "ledger_inputs": 6,
   "build_errors": [
@@ -18,7 +18,7 @@
     "error: SteklovAudit/SquaredPartialSumMono.lean:43:25: Application type mismatch: The argument",
     "error: build failed"
   ],
-  "theorems": 1632,
+  "theorems": 1633,
   "verified": 0,
   "problems": [
     "SteklovAudit.tetra_face_count",
@@ -1125,8 +1125,9 @@
     "SteklovAudit.IntegralPartialSumComparison.partial_sum_le_geometric",
     "SteklovAudit.IntegralPartialSumComparison.squared_partial_sum_bounded",
     "SteklovAudit.IntegralRemainderTwoSided.majorant_integral",
-    "SteklovAudit.IntegralRemainderTwoSided.discrete_majorant_two_sided",
-    "SteklovAudit.IntegralRemainderTwoSided.eventual_decreasing_integrand",
+    "SteklovAudit.IntegralRemainderTwoSided.discrete_majorant_partial_to_infinite",
+    "SteklovAudit.IntegralRemainderTwoSided.majorant_strictly_below_integral",
+    "SteklovAudit.IntegralRemainderTwoSided.majorant_is_decreasing",
     "SteklovAudit.IntegratedHSTransfer.localized_from_growth",
     "SteklovAudit.IntegratedHSTransfer.cumulative_oL_from_localized_and_tail",
     "SteklovAudit.IntegratedHSTransfer.abstract_72_to_729",
@@ -2855,7 +2856,7 @@
     },
     {
       "file": "IntegralRemainderTwoSided.lean",
-      "declared": 3,
+      "declared": 4,
       "audited": 0
     },
     {
@@ -3645,11 +3646,7 @@
     "WindowMassSharp.lean"
   ],
   "all_verified": false,
-  "escape_hatches": [
-    "IntegralRemainderTwoSided.lean: `sorry`",
-    "IntegralRemainderTwoSided.lean: `sorry`",
-    "IntegralRemainderTwoSided.lean: `sorry`"
-  ],
+  "escape_hatches": [],
   "tautologies": [],
   "named_hypotheses": 6,
   "hypothesis_ledger": [
@@ -10287,13 +10284,19 @@
     },
     {
       "file": "IntegralRemainderTwoSided.lean",
-      "theorem": "SteklovAudit.IntegralRemainderTwoSided.discrete_majorant_two_sided",
+      "theorem": "SteklovAudit.IntegralRemainderTwoSided.discrete_majorant_partial_to_infinite",
       "axioms": null,
       "status": "NOT CHECKED (name not found by Lean)"
     },
     {
       "file": "IntegralRemainderTwoSided.lean",
-      "theorem": "SteklovAudit.IntegralRemainderTwoSided.eventual_decreasing_integrand",
+      "theorem": "SteklovAudit.IntegralRemainderTwoSided.majorant_strictly_below_integral",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "IntegralRemainderTwoSided.lean",
+      "theorem": "SteklovAudit.IntegralRemainderTwoSided.majorant_is_decreasing",
       "axioms": null,
       "status": "NOT CHECKED (name not found by Lean)"
     },
