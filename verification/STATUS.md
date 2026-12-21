@@ -1,8 +1,8 @@
 # Lean verification status: FAIL
 
-Checked 2026-12-21 16:13 UTC at commit `766ba43b300c`. Last passing commit: `19c9e2cfe00b`.
+Checked 2026-12-21 20:13 UTC at commit `fa5c19849498`. Last passing commit: `19c9e2cfe00b`.
 
-Library declarations checked: 0 of 1633 theorems compile with only Lean's standard axioms.
+Library declarations checked: 0 of 1636 theorems compile with only Lean's standard axioms.
 
 Ledger inputs proved for the actual operator: 0 of 6. The other inputs are named hypotheses; the two counts are separate.
 
@@ -19,7 +19,7 @@ Named hypotheses behind the conditional main theorem (`MainConditional.lean`): 6
 - H5 edge: (11.3), fed by (7.29), (7.38)/(7.45), (9.1).
 - H6 face: Lemma 7.4 with Section 10.2.
 
-Modules audited: 284 files; files declaring theorems but with 0 audited declarations: 283 FOUND
+Modules audited: 285 files; files declaring theorems but with 0 audited declarations: 284 FOUND
   - SteklovAudit.lean
   - AbstractHSDefect.lean
   - AbstractHSDefectClosed.lean
@@ -47,6 +47,7 @@ Modules audited: 284 files; files declaring theorems but with 0 audited declarat
   - DihedralBounds.lean
   - DihedralBracket.lean
   - DihedralIntegrable.lean
+  - DihedralPartialSumRate.lean
   - DihedralSanity.lean
   - DihedralThird.lean
   - DiscreteHSCumulative.lean
@@ -591,6 +592,9 @@ Tautologies (proof is one of the theorem's own hypotheses): none
 | DihedralIntegrable.lean | `SteklovAudit.DihedralIntegrable.integrableOn_integrand` | NOT CHECKED (name not found by Lean) |
 | DihedralIntegrable.lean | `SteklovAudit.DihedralIntegrable.integrableOn_dihedral` | NOT CHECKED (name not found by Lean) |
 | DihedralIntegrable.lean | `SteklovAudit.DihedralIntegrable.integrableOn_dihedral_tetra` | NOT CHECKED (name not found by Lean) |
+| DihedralPartialSumRate.lean | `SteklovAudit.DihedralPartialSumRate.sampled_le_majorant_partial` | NOT CHECKED (name not found by Lean) |
+| DihedralPartialSumRate.lean | `SteklovAudit.DihedralPartialSumRate.sampled_partial_to_infinite_geom_rate` | NOT CHECKED (name not found by Lean) |
+| DihedralPartialSumRate.lean | `SteklovAudit.DihedralPartialSumRate.sampled_partial_converges_geometrically` | NOT CHECKED (name not found by Lean) |
 | DihedralSanity.lean | `SteklovAudit.DihedralSanity.dihedralCoeff_pi` | NOT CHECKED (name not found by Lean) |
 | DihedralSanity.lean | `SteklovAudit.DihedralSanity.integrand_pos` | NOT CHECKED (name not found by Lean) |
 | DihedralSanity.lean | `SteklovAudit.DihedralSanity.dihedralCoeff_pos` | NOT CHECKED (name not found by Lean) |
@@ -2001,6 +2005,6 @@ error: build failed
 ## Lean output
 
 ```
-/home/runner/work/steklov-lean/steklov-lean/AxiomAudit.lean:1:0: error: object file '/home/runner/work/steklov-lean/steklov-lean/.lake/build/lib/lean/SteklovAudit/GeometricFiniteRemainder.olean' of module SteklovAudit.GeometricFiniteRemainder does not exist
+/home/runner/work/steklov-lean/steklov-lean/AxiomAudit.lean:1:0: error: object file '/home/runner/work/steklov-lean/steklov-lean/.lake/build/lib/lean/SteklovAudit/DihedralPartialSumRate.olean' of module SteklovAudit.DihedralPartialSumRate does not exist
 
 ```
