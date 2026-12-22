@@ -13,9 +13,17 @@ what it does NOT prove, and uses no `sorry`, `axiom` or other escape hatch.
 
 ## Toolchain and verification status
 
+### Reading the dependency map during a failed build
+
+The December 22 [scheduled build on main](https://github.com/JosiahPark/steklov-lean/actions/runs/50940074314/job/157254719263) at [`ff6e111`](https://github.com/JosiahPark/steklov-lean/commit/ff6e111d838b8a473e425efda96729c3fe04672e) failed on Lean and Mathlib 4.35.0. The compiler reported errors in `IntegralPartialSumComparison` and `SquaredPartialSumMono`. The [audit](https://github.com/JosiahPark/steklov-lean/blob/29531d65920bc110a1d4cc2567d936f2872113ec/verification/STATUS.json) found no escape hatches and left **all 1,636 declarations unchecked**.
+
+The [last passing build](https://github.com/JosiahPark/steklov-lean/actions/runs/50586550811) verified all **1,621 declarations** at [`19c9e2c`](https://github.com/JosiahPark/steklov-lean/commit/19c9e2cfe00b84fa35b3137f65a8811382df16b2) with standard axioms. [Passing audit](https://github.com/JosiahPark/steklov-lean/blob/66e1cd00ac87982b92c179237fe50942af859dd9/verification/STATUS.json)
+
+The [dependency map](https://github.com/JosiahPark/steklov-lean/tree/ff6e111d838b8a473e425efda96729c3fe04672e/docs/map) now [uses the last passing build for colors](https://github.com/JosiahPark/steklov-lean/blob/ff6e111d838b8a473e425efda96729c3fe04672e/tools/build_map.py#L260-L301) when compilation fails. All 1,621 names in the [saved list](https://github.com/JosiahPark/steklov-lean/blob/ff6e111d838b8a473e425efda96729c3fe04672e/docs/map/last_passing.json) match the passing audit. The map classifies 286 as outright paper steps, 69 as conditional steps and 1,266 as supporting lemmas. The **15 pending** entries are the declarations added since that pass. H1–H6 remain open for the tetrahedron operator, so Theorem 11.1 remains conditional.
+
 ### Geometric comparison and finite sums in §7
 
-On December 21, [main CI](https://github.com/JosiahPark/steklov-lean/actions/runs/50887245001/job/157080300421) at [`34012b6`](https://github.com/JosiahPark/steklov-lean/commit/34012b60830a3aeb01583b780937123525616cf6) failed on Lean and Mathlib 4.35.0. The [audit](https://github.com/JosiahPark/steklov-lean/blob/ccdf9b92b318aefd9a1337dd019a9269968e76bd/verification/STATUS.json) found no escape hatches and left **1,636 declarations unchecked**. The compiler stopped in `IntegralPartialSumComparison` and `SquaredPartialSumMono`. All three declarations in [`DihedralPartialSumRate.lean`](https://github.com/JosiahPark/steklov-lean/blob/34012b60830a3aeb01583b780937123525616cf6/SteklovAudit/DihedralPartialSumRate.lean) remain unchecked. The [last passing build](https://github.com/JosiahPark/steklov-lean/actions/runs/50586550811) verified all **1,621 declarations** at [`19c9e2c`](https://github.com/JosiahPark/steklov-lean/commit/19c9e2cfe00b84fa35b3137f65a8811382df16b2) with standard axioms. [Passing audit](https://github.com/JosiahPark/steklov-lean/blob/66e1cd00ac87982b92c179237fe50942af859dd9/verification/STATUS.json)
+The 15 pending entries are in `DihedralPartialSumRate` (3), `GeometricFiniteRemainder` (2), `IntegralPartialSumComparison` (3), `IntegralRemainderTwoSided` (4) and `SquaredPartialSumMono` (3). The [December 21 build](https://github.com/JosiahPark/steklov-lean/actions/runs/50887245001/job/157080300421) already showed the same two compiler failures.
 
 #### Which limit do the dihedral samples approach?
 
