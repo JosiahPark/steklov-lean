@@ -1,13 +1,14 @@
 {
-  "checked_at": "2026-12-22 17:14 UTC",
+  "checked_at": "2026-12-22 18:26 UTC",
   "lean_exit_code": 1,
-  "commit": "9cc23dd92cb2e36cf0d3b398fec40be56d986331",
+  "commit": "6ca5fc010734f1545f3632bd347fc05de64cf213",
   "last_passing_commit": "19c9e2cfe00b84fa35b3137f65a8811382df16b2",
   "library_declarations_checked": 0,
-  "library_declarations": 1643,
+  "library_declarations": 1646,
   "ledger_inputs_proved_for_operator": 0,
   "ledger_inputs": 6,
   "build_errors": [
+    "error: SteklovAudit/DiscreteMultiScalePropagation.lean:32:2: No goals to be solved",
     "error: SteklovAudit/IntegralPartialSumComparison.lean:65:6: Tactic `rfl` failed: The left-hand side",
     "error: SteklovAudit/IntegralPartialSumComparison.lean:73:12: No goals to be solved",
     "error: SteklovAudit/IntegralPartialSumComparison.lean:79:12: Unknown identifier `tsum_geometric_succ_of_lt_one`",
@@ -17,7 +18,7 @@
     "error: SteklovAudit/SquaredPartialSumMono.lean:43:25: Application type mismatch: The argument",
     "error: build failed"
   ],
-  "theorems": 1643,
+  "theorems": 1646,
   "verified": 0,
   "problems": [
     "SteklovAudit.tetra_face_count",
@@ -330,6 +331,9 @@
     "SteklovAudit.DiscreteHSCumulative.rankOne_linear_growth",
     "SteklovAudit.DiscreteHSCumulative.expTail_vanishes",
     "SteklovAudit.DiscreteHSCumulative.discrete_cumulative_oL",
+    "SteklovAudit.DiscreteMultiScalePropagation.discrete_light_cone",
+    "SteklovAudit.DiscreteMultiScalePropagation.finite_steps_error_bounded",
+    "SteklovAudit.DiscreteMultiScalePropagation.discrete_endpoint_separation",
     "SteklovAudit.DiscretePropagationModel.discrete_finite_speed_int",
     "SteklovAudit.DiscretePropagationModel.discrete_feeds_propagation",
     "SteklovAudit.DiscretePropagationModel.discrete_remainder",
@@ -1695,6 +1699,7 @@
     "module with theorems but 0 audited declarations: DihedralSanity.lean",
     "module with theorems but 0 audited declarations: DihedralThird.lean",
     "module with theorems but 0 audited declarations: DiscreteHSCumulative.lean",
+    "module with theorems but 0 audited declarations: DiscreteMultiScalePropagation.lean",
     "module with theorems but 0 audited declarations: DiscretePropagationModel.lean",
     "module with theorems but 0 audited declarations: DuhamelLocalized.lean",
     "module with theorems but 0 audited declarations: DuhamelOperatorFin.lean",
@@ -2108,6 +2113,11 @@
     {
       "file": "DiscreteHSCumulative.lean",
       "declared": 4,
+      "audited": 0
+    },
+    {
+      "file": "DiscreteMultiScalePropagation.lean",
+      "declared": 3,
       "audited": 0
     },
     {
@@ -3414,6 +3424,7 @@
     "DihedralSanity.lean",
     "DihedralThird.lean",
     "DiscreteHSCumulative.lean",
+    "DiscreteMultiScalePropagation.lean",
     "DiscretePropagationModel.lean",
     "DuhamelLocalized.lean",
     "DuhamelOperatorFin.lean",
@@ -5541,6 +5552,24 @@
     {
       "file": "DiscreteHSCumulative.lean",
       "theorem": "SteklovAudit.DiscreteHSCumulative.discrete_cumulative_oL",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "DiscreteMultiScalePropagation.lean",
+      "theorem": "SteklovAudit.DiscreteMultiScalePropagation.discrete_light_cone",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "DiscreteMultiScalePropagation.lean",
+      "theorem": "SteklovAudit.DiscreteMultiScalePropagation.finite_steps_error_bounded",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "DiscreteMultiScalePropagation.lean",
+      "theorem": "SteklovAudit.DiscreteMultiScalePropagation.discrete_endpoint_separation",
       "axioms": null,
       "status": "NOT CHECKED (name not found by Lean)"
     },

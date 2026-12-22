@@ -1,8 +1,8 @@
 # Lean verification status: FAIL
 
-Checked 2026-12-22 17:14 UTC at commit `9cc23dd92cb2`. Last passing commit: `19c9e2cfe00b`.
+Checked 2026-12-22 18:26 UTC at commit `6ca5fc010734`. Last passing commit: `19c9e2cfe00b`.
 
-Library declarations checked: 0 of 1643 theorems compile with only Lean's standard axioms.
+Library declarations checked: 0 of 1646 theorems compile with only Lean's standard axioms.
 
 Ledger inputs proved for the actual operator: 0 of 6. The other inputs are named hypotheses; the two counts are separate.
 
@@ -19,7 +19,7 @@ Named hypotheses behind the conditional main theorem (`MainConditional.lean`): 6
 - H5 edge: (11.3), fed by (7.29), (7.38)/(7.45), (9.1).
 - H6 face: Lemma 7.4 with Section 10.2.
 
-Modules audited: 286 files; files declaring theorems but with 0 audited declarations: 285 FOUND
+Modules audited: 287 files; files declaring theorems but with 0 audited declarations: 286 FOUND
   - SteklovAudit.lean
   - AbstractHSDefect.lean
   - AbstractHSDefectClosed.lean
@@ -52,6 +52,7 @@ Modules audited: 286 files; files declaring theorems but with 0 audited declarat
   - DihedralSanity.lean
   - DihedralThird.lean
   - DiscreteHSCumulative.lean
+  - DiscreteMultiScalePropagation.lean
   - DiscretePropagationModel.lean
   - DuhamelLocalized.lean
   - DuhamelOperatorFin.lean
@@ -624,6 +625,9 @@ Tautologies (proof is one of the theorem's own hypotheses): none
 | DiscreteHSCumulative.lean | `SteklovAudit.DiscreteHSCumulative.rankOne_linear_growth` | NOT CHECKED (name not found by Lean) |
 | DiscreteHSCumulative.lean | `SteklovAudit.DiscreteHSCumulative.expTail_vanishes` | NOT CHECKED (name not found by Lean) |
 | DiscreteHSCumulative.lean | `SteklovAudit.DiscreteHSCumulative.discrete_cumulative_oL` | NOT CHECKED (name not found by Lean) |
+| DiscreteMultiScalePropagation.lean | `SteklovAudit.DiscreteMultiScalePropagation.discrete_light_cone` | NOT CHECKED (name not found by Lean) |
+| DiscreteMultiScalePropagation.lean | `SteklovAudit.DiscreteMultiScalePropagation.finite_steps_error_bounded` | NOT CHECKED (name not found by Lean) |
+| DiscreteMultiScalePropagation.lean | `SteklovAudit.DiscreteMultiScalePropagation.discrete_endpoint_separation` | NOT CHECKED (name not found by Lean) |
 | DiscretePropagationModel.lean | `SteklovAudit.DiscretePropagationModel.discrete_finite_speed_int` | NOT CHECKED (name not found by Lean) |
 | DiscretePropagationModel.lean | `SteklovAudit.DiscretePropagationModel.discrete_feeds_propagation` | NOT CHECKED (name not found by Lean) |
 | DiscretePropagationModel.lean | `SteklovAudit.DiscretePropagationModel.discrete_remainder` | NOT CHECKED (name not found by Lean) |
@@ -1961,6 +1965,7 @@ Tautologies (proof is one of the theorem's own hypotheses): none
 ## Build errors
 
 ```
+error: SteklovAudit/DiscreteMultiScalePropagation.lean:32:2: No goals to be solved
 error: SteklovAudit/IntegralPartialSumComparison.lean:65:6: Tactic `rfl` failed: The left-hand side
   ∑ i ∈ Finset.range N, if h : i < N then C * Real.exp (-a * ↑(↑⟨i, h⟩ + 1)) else 0
 is not definitionally equal to the right-hand side
