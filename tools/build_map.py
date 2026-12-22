@@ -355,7 +355,8 @@ def main():
                 layout=dict(W=X0 + PER * (NW + GX) + 260, H=y + 20, NW=NW, NH=NH, bands=bands,
                             spineX=X0 + PER * (NW + GX) + 40))
     template = (MAP / "template.html").read_text()
-    snapshot = (MAP / "audit-2026-12-14.json").read_text().strip()
+    # Newest saved passing map; the page takes its date and counts from this file.
+    snapshot = max(MAP.glob("audit-*.json")).read_text().strip()
     data["error"] = (st.get("build_errors") or [""])[0][:240]
     data["basis"] = basis
     # Include both UI inputs, but avoid a fresh CI commit for a timestamp alone.
