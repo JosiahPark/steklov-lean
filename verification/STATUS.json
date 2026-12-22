@@ -1,13 +1,16 @@
 {
-  "checked_at": "2026-12-22 14:41 UTC",
+  "checked_at": "2026-12-22 16:55 UTC",
   "lean_exit_code": 1,
-  "commit": "865ced5a228d4a1586ce64c9e3cfa933d63a367b",
+  "commit": "034adec954c6c97898739823c7329d59589dda1e",
   "last_passing_commit": "19c9e2cfe00b84fa35b3137f65a8811382df16b2",
   "library_declarations_checked": 0,
-  "library_declarations": 1641,
+  "library_declarations": 1643,
   "ledger_inputs_proved_for_operator": 0,
   "ledger_inputs": 6,
   "build_errors": [
+    "error: SteklovAudit/Foundations/KBesselIntegrand.lean:49:83: unsolved goals",
+    "error: SteklovAudit/Foundations/KBesselIntegrand.lean:55:86: unsolved goals",
+    "error: SteklovAudit/Foundations/KBesselIntegrand.lean:76:2: ring failed, ring expressions not equal",
     "error: SteklovAudit/IntegralPartialSumComparison.lean:57:4: Type mismatch",
     "error: SteklovAudit/IntegralPartialSumComparison.lean:64:6: Tactic `rfl` failed: The left-hand side",
     "error: SteklovAudit/IntegralPartialSumComparison.lean:72:12: No goals to be solved",
@@ -18,7 +21,7 @@
     "error: SteklovAudit/SquaredPartialSumMono.lean:43:25: Application type mismatch: The argument",
     "error: build failed"
   ],
-  "theorems": 1641,
+  "theorems": 1643,
   "verified": 0,
   "problems": [
     "SteklovAudit.tetra_face_count",
@@ -442,11 +445,13 @@
     "SteklovAudit.Foundations.HalfPlaneDtN.laplacian_u",
     "SteklovAudit.Foundations.HalfPlaneDtN.dtn_symbol",
     "SteklovAudit.Foundations.HalfPlaneDtN.tendsto_u_atTop",
-    "SteklovAudit.Foundations.KBesselIntegrand.hasDerivAt_r",
-    "SteklovAudit.Foundations.KBesselIntegrand.hasDerivAt_r2",
-    "SteklovAudit.Foundations.KBesselIntegrand.hasDerivAt_exp_cosh",
-    "SteklovAudit.Foundations.KBesselIntegrand.hasDerivAt_H",
-    "SteklovAudit.Foundations.KBesselIntegrand.H_zero",
+    "SteklovAudit.Foundations.KBesselIntegrand.K_eq_integral_g",
+    "SteklovAudit.Foundations.KBesselIntegrand.hasDerivAt_g_r",
+    "SteklovAudit.Foundations.KBesselIntegrand.hasDerivAt_gr_r",
+    "SteklovAudit.Foundations.KBesselIntegrand.hasDerivAt_flux",
+    "SteklovAudit.Foundations.KBesselIntegrand.flux_zero",
+    "SteklovAudit.Foundations.KBesselIntegrand.continuous_bessel_integrand",
+    "SteklovAudit.Foundations.KBesselIntegrand.integral_bessel_integrand",
     "SteklovAudit.Foundations.KContinuity.K_neg",
     "SteklovAudit.Foundations.KContinuity.K_even",
     "SteklovAudit.Foundations.KContinuity.norm_integrand_le_of_le",
@@ -2206,7 +2211,7 @@
     },
     {
       "file": "Foundations/KBesselIntegrand.lean",
-      "declared": 5,
+      "declared": 7,
       "audited": 0
     },
     {
@@ -6211,31 +6216,43 @@
     },
     {
       "file": "Foundations/KBesselIntegrand.lean",
-      "theorem": "SteklovAudit.Foundations.KBesselIntegrand.hasDerivAt_r",
+      "theorem": "SteklovAudit.Foundations.KBesselIntegrand.K_eq_integral_g",
       "axioms": null,
       "status": "NOT CHECKED (name not found by Lean)"
     },
     {
       "file": "Foundations/KBesselIntegrand.lean",
-      "theorem": "SteklovAudit.Foundations.KBesselIntegrand.hasDerivAt_r2",
+      "theorem": "SteklovAudit.Foundations.KBesselIntegrand.hasDerivAt_g_r",
       "axioms": null,
       "status": "NOT CHECKED (name not found by Lean)"
     },
     {
       "file": "Foundations/KBesselIntegrand.lean",
-      "theorem": "SteklovAudit.Foundations.KBesselIntegrand.hasDerivAt_exp_cosh",
+      "theorem": "SteklovAudit.Foundations.KBesselIntegrand.hasDerivAt_gr_r",
       "axioms": null,
       "status": "NOT CHECKED (name not found by Lean)"
     },
     {
       "file": "Foundations/KBesselIntegrand.lean",
-      "theorem": "SteklovAudit.Foundations.KBesselIntegrand.hasDerivAt_H",
+      "theorem": "SteklovAudit.Foundations.KBesselIntegrand.hasDerivAt_flux",
       "axioms": null,
       "status": "NOT CHECKED (name not found by Lean)"
     },
     {
       "file": "Foundations/KBesselIntegrand.lean",
-      "theorem": "SteklovAudit.Foundations.KBesselIntegrand.H_zero",
+      "theorem": "SteklovAudit.Foundations.KBesselIntegrand.flux_zero",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "Foundations/KBesselIntegrand.lean",
+      "theorem": "SteklovAudit.Foundations.KBesselIntegrand.continuous_bessel_integrand",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "Foundations/KBesselIntegrand.lean",
+      "theorem": "SteklovAudit.Foundations.KBesselIntegrand.integral_bessel_integrand",
       "axioms": null,
       "status": "NOT CHECKED (name not found by Lean)"
     },

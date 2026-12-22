@@ -1,8 +1,8 @@
 # Lean verification status: FAIL
 
-Checked 2026-12-22 14:41 UTC at commit `865ced5a228d`. Last passing commit: `19c9e2cfe00b`.
+Checked 2026-12-22 16:55 UTC at commit `034adec954c6`. Last passing commit: `19c9e2cfe00b`.
 
-Library declarations checked: 0 of 1641 theorems compile with only Lean's standard axioms.
+Library declarations checked: 0 of 1643 theorems compile with only Lean's standard axioms.
 
 Ledger inputs proved for the actual operator: 0 of 6. The other inputs are named hypotheses; the two counts are separate.
 
@@ -735,11 +735,13 @@ Tautologies (proof is one of the theorem's own hypotheses): none
 | Foundations/HalfPlaneDtN.lean | `SteklovAudit.Foundations.HalfPlaneDtN.laplacian_u` | NOT CHECKED (name not found by Lean) |
 | Foundations/HalfPlaneDtN.lean | `SteklovAudit.Foundations.HalfPlaneDtN.dtn_symbol` | NOT CHECKED (name not found by Lean) |
 | Foundations/HalfPlaneDtN.lean | `SteklovAudit.Foundations.HalfPlaneDtN.tendsto_u_atTop` | NOT CHECKED (name not found by Lean) |
-| Foundations/KBesselIntegrand.lean | `SteklovAudit.Foundations.KBesselIntegrand.hasDerivAt_r` | NOT CHECKED (name not found by Lean) |
-| Foundations/KBesselIntegrand.lean | `SteklovAudit.Foundations.KBesselIntegrand.hasDerivAt_r2` | NOT CHECKED (name not found by Lean) |
-| Foundations/KBesselIntegrand.lean | `SteklovAudit.Foundations.KBesselIntegrand.hasDerivAt_exp_cosh` | NOT CHECKED (name not found by Lean) |
-| Foundations/KBesselIntegrand.lean | `SteklovAudit.Foundations.KBesselIntegrand.hasDerivAt_H` | NOT CHECKED (name not found by Lean) |
-| Foundations/KBesselIntegrand.lean | `SteklovAudit.Foundations.KBesselIntegrand.H_zero` | NOT CHECKED (name not found by Lean) |
+| Foundations/KBesselIntegrand.lean | `SteklovAudit.Foundations.KBesselIntegrand.K_eq_integral_g` | NOT CHECKED (name not found by Lean) |
+| Foundations/KBesselIntegrand.lean | `SteklovAudit.Foundations.KBesselIntegrand.hasDerivAt_g_r` | NOT CHECKED (name not found by Lean) |
+| Foundations/KBesselIntegrand.lean | `SteklovAudit.Foundations.KBesselIntegrand.hasDerivAt_gr_r` | NOT CHECKED (name not found by Lean) |
+| Foundations/KBesselIntegrand.lean | `SteklovAudit.Foundations.KBesselIntegrand.hasDerivAt_flux` | NOT CHECKED (name not found by Lean) |
+| Foundations/KBesselIntegrand.lean | `SteklovAudit.Foundations.KBesselIntegrand.flux_zero` | NOT CHECKED (name not found by Lean) |
+| Foundations/KBesselIntegrand.lean | `SteklovAudit.Foundations.KBesselIntegrand.continuous_bessel_integrand` | NOT CHECKED (name not found by Lean) |
+| Foundations/KBesselIntegrand.lean | `SteklovAudit.Foundations.KBesselIntegrand.integral_bessel_integrand` | NOT CHECKED (name not found by Lean) |
 | Foundations/KContinuity.lean | `SteklovAudit.Foundations.KContinuity.K_neg` | NOT CHECKED (name not found by Lean) |
 | Foundations/KContinuity.lean | `SteklovAudit.Foundations.KContinuity.K_even` | NOT CHECKED (name not found by Lean) |
 | Foundations/KContinuity.lean | `SteklovAudit.Foundations.KContinuity.norm_integrand_le_of_le` | NOT CHECKED (name not found by Lean) |
@@ -1959,6 +1961,29 @@ Tautologies (proof is one of the theorem's own hypotheses): none
 ## Build errors
 
 ```
+error: SteklovAudit/Foundations/KBesselIntegrand.lean:49:83: unsolved goals
+ν r t : ℝ
+⊢ -(cosh t * rexp ((-fun x => x) r * cosh t) * cos (ν * t)) = -(cosh t * cos (ν * t) * rexp (-(cosh t * r)))
+error: SteklovAudit/Foundations/KBesselIntegrand.lean:55:86: unsolved goals
+ν r t : ℝ
+⊢ cosh t ^ 2 * rexp (cosh t * (-fun x => x) r) * cos (ν * t) = cosh t ^ 2 * cos (ν * t) * rexp (-(cosh t * r))
+error: SteklovAudit/Foundations/KBesselIntegrand.lean:76:2: ring failed, ring expressions not equal
+ν r t : ℝ
+hE : HasDerivAt (fun x => rexp (-r * cosh x)) (rexp (-r * cosh t) * (-r * sinh t)) t
+hS : HasDerivAt (fun x => sin (ν * x)) (cos (ν * t) * (ν * 1)) t
+hC : HasDerivAt (fun x => cos (ν * x)) (-sin (ν * t) * (ν * 1)) t
+hA :
+  HasDerivAt ((fun y => ν * rexp (-r * cosh y)) * fun x => sin (ν * x))
+    (ν * (rexp (-r * cosh t) * (-r * sinh t)) * sin (ν * t) + ν * rexp (-r * cosh t) * (cos (ν * t) * (ν * 1))) t
+hB :
+  HasDerivAt (((fun y => r * sinh y) * fun x => rexp (-r * cosh x)) * fun x => cos (ν * x))
+    ((r * cosh t * rexp (-r * cosh t) + r * sinh t * (rexp (-r * cosh t) * (-r * sinh t))) * cos (ν * t) +
+      ((fun y => r * sinh y) * fun x => rexp (-r * cosh x)) t * (-sin (ν * t) * (ν * 1)))
+    t
+hc : cosh t ^ 2 - sinh t ^ 2 = 1
+⊢ -(ν * rexp (-r * cosh t) * r * sinh t * sin (ν * t)) +
+      ν * sin (ν * t) * ((fun y => r * sinh y) * fun x => rexp (-r * cosh x)) t =
+    0
 error: SteklovAudit/IntegralPartialSumComparison.lean:57:4: Type mismatch
   hle
 has type
