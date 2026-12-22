@@ -1,90 +1,94 @@
 import Mathlib
+import SteklovAudit.Foundations.KIntegral
 
 /-!
-# F3.3 (partial): the modified Bessel operator applied to the `K_{iν}` integrand is an exact
-# `t`-derivative
+# F3.3a The modified Bessel operator on the `K_{iν}` integrand is a total `t`-derivative
 
-Roadmap item F3.3 (Foundations), first step only. Write
-`E r t = exp (-r · cosh t)` and the `K_{iν}` integrand `k ν r t = E r t · cos (ν t)`, the same
-integrand as `K` in `SteklovAudit.Foundations.KIntegral` (item F3.1); this file does not import
-that file and works with the integrand pointwise. It proves:
+Roadmap item F3.3a (Foundations; first sub-step of F3.3). With
+`K ν r = ∫ t in (0, ∞), exp (-r cosh t) · cos (ν t)` from `SteklovAudit.Foundations.KIntegral`,
+write `g ν r t = exp (-r cosh t) cos (ν t)` for the integrand. This file proves, pointwise in `t`:
 
-* `hasDerivAt_r` : `∂_r k = -(cosh t) · k` (at every real `r`, for fixed `ν, t`);
-* `hasDerivAt_r2` : `∂_r (-(cosh t) · k) = cosh t ^ 2 · k`, so `∂_r² k = cosh t ^ 2 · k`;
-* `hasDerivAt_exp_cosh` : `∂_t E = -(r · sinh t) · E`;
-* `hasDerivAt_H` : with
-  `H ν r t = ν · E r t · sin (ν t) - r · sinh t · E r t · cos (ν t)`,
-  `∂_t H = r² · (cosh² t · k) + r · (-(cosh t) · k) - (r² - ν²) · k`.
-  That is, the modified Bessel operator `r² ∂_r² + r ∂_r - (r² - ν²)`, applied to the integrand
-  under the integral sign, gives an exact `t`-derivative (the two integrations by parts of the
-  classical proof, done once and for all pointwise; uses `cosh² = sinh² + 1`);
-* `H_zero` : `H ν r 0 = 0`.
+* `K_eq_integral_g` : `K ν r = ∫ t in (0, ∞), g ν r t` (definitional);
+* `hasDerivAt_g_r` : `∂_r g = gr := -cosh t · exp (-r cosh t) cos (ν t)`;
+* `hasDerivAt_gr_r` : `∂_r gr = grr := cosh² t · exp (-r cosh t) cos (ν t)`;
+* `hasDerivAt_flux` : with
+  `flux ν r t = ν exp (-r cosh t) sin (ν t) - r sinh t · exp (-r cosh t) cos (ν t)`,
+  `∂_t flux = r² grr + r gr - (r² - ν²) g`, i.e. the modified Bessel operator applied to the
+  integrand in the variable `r` is an exact derivative in `t` (uses `cosh² - sinh² = 1`);
+* `flux_zero` : `flux ν r 0 = 0`;
+* `integral_bessel_integrand` : for every `T`,
+  `∫ t in 0..T, (r² grr + r gr - (r² - ν²) g) = flux ν r T`.
 
-What this file does NOT prove: differentiation of `K` under the integral sign (twice), the
-limit `H ν r t → 0` as `t → ∞` for `r > 0`, the fundamental theorem of calculus on `(0, ∞)`,
-and hence NOT the ODE `r² K'' + r K' - (r² - ν²) K = 0` itself. Those remaining steps keep F3.3
-open. Nothing here concerns the tetrahedron, `[H1]`–`[H6]`, or Theorem 1.3 / 11.1; it is a
-one-dimensional calculus identity only.
+What this file does NOT prove: differentiation under the integral sign (that `K` is twice
+differentiable in `r` with `∂_r K = ∫ gr`, `∂_r² K = ∫ grr`), that `flux ν r T → 0` as `T → ∞`,
+and hence NOT the Bessel ODE `r² K'' + r K' - (r² - ν²) K = 0` for `K` itself; those remain
+F3.3b/F3.3c. Nothing here concerns the Kontorovich–Lebedev transform, the tetrahedron,
+`[H1]`–`[H6]`, or Theorem 1.3 / 11.1. It is a one-dimensional toy identity only.
 -/
 
 namespace SteklovAudit.Foundations.KBesselIntegrand
 
-open Real
+open Real MeasureTheory Set
+open SteklovAudit.Foundations.KIntegral
 
-/-- First `r`-derivative of the integrand `exp (-r cosh t) cos (ν t)`. -/
-theorem hasDerivAt_r (ν r t : ℝ) :
-    HasDerivAt (fun s => exp (-s * cosh t) * cos (ν * t))
-      (-(cosh t) * (exp (-r * cosh t) * cos (ν * t))) r := by
-  have h := ((((hasDerivAt_id' r).neg).mul_const (cosh t)).exp).mul_const (cos (ν * t))
-  refine h.congr_deriv ?_
-  simp only [Pi.neg_apply, Pi.mul_apply]
+/-- The `K_{iν}` integrand. -/
+noncomputable def g (ν r t : ℝ) : ℝ := exp (-r * cosh t) * cos (ν * t)
+
+/-- Its first `r`-derivative. -/
+noncomputable def gr (ν r t : ℝ) : ℝ := -cosh t * exp (-r * cosh t) * cos (ν * t)
+
+/-- Its second `r`-derivative. -/
+noncomputable def grr (ν r t : ℝ) : ℝ := cosh t ^ 2 * exp (-r * cosh t) * cos (ν * t)
+
+/-- The boundary flux whose `t`-derivative is the Bessel operator applied to `g`. -/
+noncomputable def flux (ν r t : ℝ) : ℝ :=
+  ν * exp (-r * cosh t) * sin (ν * t) - r * sinh t * exp (-r * cosh t) * cos (ν * t)
+
+theorem K_eq_integral_g (ν r : ℝ) : K ν r = ∫ t in Ioi (0 : ℝ), g ν r t := rfl
+
+theorem hasDerivAt_g_r (ν r t : ℝ) : HasDerivAt (fun s => g ν s t) (gr ν r t) r := by
+  refine ((((hasDerivAt_id' r).neg.mul_const (cosh t)).exp).mul_const (cos (ν * t))).congr_deriv ?_
+  beta_reduce
+  unfold gr
   ring
 
-/-- Second `r`-derivative of the integrand: `∂_r (-(cosh t) · k) = cosh² t · k`. -/
-theorem hasDerivAt_r2 (ν r t : ℝ) :
-    HasDerivAt (fun s => -(cosh t) * (exp (-s * cosh t) * cos (ν * t)))
-      (cosh t ^ 2 * (exp (-r * cosh t) * cos (ν * t))) r := by
-  refine ((hasDerivAt_r ν r t).const_mul (-(cosh t))).congr_deriv ?_
+theorem hasDerivAt_gr_r (ν r t : ℝ) : HasDerivAt (fun s => gr ν s t) (grr ν r t) r := by
+  refine ((((hasDerivAt_id' r).neg.mul_const (cosh t)).exp.const_mul (-cosh t)).mul_const
+    (cos (ν * t))).congr_deriv ?_
+  beta_reduce
+  unfold grr
   ring
 
-/-- `t`-derivative of `exp (-r cosh t)`. -/
-theorem hasDerivAt_exp_cosh (r t : ℝ) :
-    HasDerivAt (fun u => exp (-r * cosh u)) (-(r * sinh t) * exp (-r * cosh t)) t := by
-  have h := ((Real.hasDerivAt_cosh t).const_mul (-r)).exp
-  refine h.congr_deriv ?_
-  first
-    | ring
-    | (simp only [Pi.neg_apply, Pi.mul_apply]; ring)
+theorem hasDerivAt_flux (ν r t : ℝ) :
+    HasDerivAt (flux ν r) (r ^ 2 * grr ν r t + r * gr ν r t - (r ^ 2 - ν ^ 2) * g ν r t) t := by
+  have hE : HasDerivAt (fun x => exp (-r * cosh x)) (exp (-r * cosh t) * (-r * sinh t)) t :=
+    ((Real.hasDerivAt_cosh t).const_mul (-r)).exp
+  have hS : HasDerivAt (fun x => sin (ν * x)) (cos (ν * t) * (ν * 1)) t :=
+    ((hasDerivAt_id' t).const_mul ν).sin
+  have hC : HasDerivAt (fun x => cos (ν * x)) (-sin (ν * t) * (ν * 1)) t :=
+    ((hasDerivAt_id' t).const_mul ν).cos
+  have hA := (hE.const_mul ν).mul hS
+  have hB := (((Real.hasDerivAt_sinh t).const_mul r).mul hE).mul hC
+  refine (hA.sub hB).congr_deriv ?_
+  beta_reduce
+  unfold grr gr g
+  have hc := Real.cosh_sq_sub_sinh_sq t
+  linear_combination (-(r ^ 2) * exp (-r * cosh t) * cos (ν * t)) * hc
 
-/-- The modified Bessel operator applied to the integrand is the `t`-derivative of
-`H ν r t = ν e^{-r cosh t} sin (ν t) - r sinh t e^{-r cosh t} cos (ν t)`. -/
-theorem hasDerivAt_H (ν r t : ℝ) :
-    HasDerivAt (fun u => ν * (exp (-r * cosh u) * sin (ν * u))
-        - r * sinh u * exp (-r * cosh u) * cos (ν * u))
-      (r ^ 2 * (cosh t ^ 2 * (exp (-r * cosh t) * cos (ν * t)))
-        + r * (-(cosh t) * (exp (-r * cosh t) * cos (ν * t)))
-        - (r ^ 2 - ν ^ 2) * (exp (-r * cosh t) * cos (ν * t))) t := by
-  have hE := hasDerivAt_exp_cosh r t
-  have hlin : HasDerivAt (fun u : ℝ => ν * u) ν t := by
-    simpa using (hasDerivAt_id' t).const_mul ν
-  have hsin := hlin.sin
-  have hcos := hlin.cos
-  have h1 := (hE.mul hsin).const_mul ν
-  have h2 := (((Real.hasDerivAt_sinh t).const_mul r).mul hE).mul hcos
-  have hc : cosh t ^ 2 = sinh t ^ 2 + 1 := by
-    first
-      | rw [Real.cosh_sq]
-      | linarith [Real.cosh_sq_sub_sinh_sq t]
-      | simp [Real.cosh_sq]
-  refine (h1.sub h2).congr_deriv ?_
-  simp only [Pi.mul_apply]
-  first
-    | linear_combination (-(r ^ 2 * (exp (-r * cosh t) * cos (ν * t)))) * hc
-    | linear_combination (r ^ 2 * (exp (-r * cosh t) * cos (ν * t))) * hc
+theorem flux_zero (ν r : ℝ) : flux ν r 0 = 0 := by
+  simp [flux]
 
-/-- The boundary term at `t = 0` vanishes. -/
-theorem H_zero (ν r : ℝ) :
-    ν * (exp (-r * cosh 0) * sin (ν * 0)) - r * sinh 0 * exp (-r * cosh 0) * cos (ν * 0) = 0 := by
-  simp
+theorem continuous_bessel_integrand (ν r : ℝ) :
+    Continuous fun t => r ^ 2 * grr ν r t + r * gr ν r t - (r ^ 2 - ν ^ 2) * g ν r t := by
+  unfold grr gr g
+  fun_prop
+
+/-- Truncated form of "the Bessel operator under the integral sign is a boundary term". -/
+theorem integral_bessel_integrand (ν r T : ℝ) :
+    ∫ t in (0 : ℝ)..T, (r ^ 2 * grr ν r t + r * gr ν r t - (r ^ 2 - ν ^ 2) * g ν r t) =
+      flux ν r T := by
+  have h := intervalIntegral.integral_eq_sub_of_hasDerivAt
+    (fun t _ => hasDerivAt_flux ν r t) ((continuous_bessel_integrand ν r).intervalIntegrable 0 T)
+  rw [h, flux_zero, sub_zero]
 
 end SteklovAudit.Foundations.KBesselIntegrand
