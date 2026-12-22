@@ -1,8 +1,8 @@
 # Lean verification status: FAIL
 
-Checked 2026-12-22 02:25 UTC at commit `bab47783e4ba`. Last passing commit: `19c9e2cfe00b`.
+Checked 2026-12-22 06:14 UTC at commit `fc7c79b630ca`. Last passing commit: `19c9e2cfe00b`.
 
-Library declarations checked: 0 of 1636 theorems compile with only Lean's standard axioms.
+Library declarations checked: 0 of 1640 theorems compile with only Lean's standard axioms.
 
 Ledger inputs proved for the actual operator: 0 of 6. The other inputs are named hypotheses; the two counts are separate.
 
@@ -19,7 +19,7 @@ Named hypotheses behind the conditional main theorem (`MainConditional.lean`): 6
 - H5 edge: (11.3), fed by (7.29), (7.38)/(7.45), (9.1).
 - H6 face: Lemma 7.4 with Section 10.2.
 
-Modules audited: 285 files; files declaring theorems but with 0 audited declarations: 284 FOUND
+Modules audited: 286 files; files declaring theorems but with 0 audited declarations: 285 FOUND
   - SteklovAudit.lean
   - AbstractHSDefect.lean
   - AbstractHSDefectClosed.lean
@@ -46,6 +46,7 @@ Modules audited: 285 files; files declaring theorems but with 0 audited declarat
   - CuspBarrierSupport.lean
   - DihedralBounds.lean
   - DihedralBracket.lean
+  - DihedralEventualMono.lean
   - DihedralIntegrable.lean
   - DihedralPartialSumRate.lean
   - DihedralSanity.lean
@@ -305,7 +306,8 @@ Modules audited: 285 files; files declaring theorems but with 0 audited declarat
   - WindowLocalMassBounded.lean
   - WindowMassSharp.lean
 
-Escape hatches (sorry, admit, axiom, maxHeartbeats, native_decide, unsafe, opaque): none
+Escape hatches (sorry, admit, axiom, maxHeartbeats, native_decide, unsafe, opaque): 1 FOUND
+  - DihedralEventualMono.lean: `sorry`
 
 Tautologies (proof is one of the theorem's own hypotheses): none
 
@@ -585,6 +587,10 @@ Tautologies (proof is one of the theorem's own hypotheses): none
 | DihedralBracket.lean | `SteklovAudit.DihedralBracket.bound_le_of_ge` | NOT CHECKED (name not found by Lean) |
 | DihedralBracket.lean | `SteklovAudit.DihedralBracket.dihedralCoeff_tetra_le_bracket` | NOT CHECKED (name not found by Lean) |
 | DihedralBracket.lean | `SteklovAudit.DihedralBracket.dihedralCoeff_tetra_bracket` | NOT CHECKED (name not found by Lean) |
+| DihedralEventualMono.lean | `SteklovAudit.DihedralEventualMono.sinh_div_id_strictMonoOn` | NOT CHECKED (name not found by Lean) |
+| DihedralEventualMono.lean | `SteklovAudit.DihedralEventualMono.t_div_sinh_strictAnti` | NOT CHECKED (name not found by Lean) |
+| DihedralEventualMono.lean | `SteklovAudit.DihedralEventualMono.one_add_f_eq_tanh_ratio` | NOT CHECKED (name not found by Lean) |
+| DihedralEventualMono.lean | `SteklovAudit.DihedralEventualMono.continuousIntegrand_eventually_strictAnti` | NOT CHECKED (name not found by Lean) |
 | DihedralIntegrable.lean | `SteklovAudit.DihedralIntegrable.sinh_le_mul_exp` | NOT CHECKED (name not found by Lean) |
 | DihedralIntegrable.lean | `SteklovAudit.DihedralIntegrable.half_le_sinh` | NOT CHECKED (name not found by Lean) |
 | DihedralIntegrable.lean | `SteklovAudit.DihedralIntegrable.exp_half_le_cosh` | NOT CHECKED (name not found by Lean) |
@@ -2005,6 +2011,6 @@ error: build failed
 ## Lean output
 
 ```
-/home/runner/work/steklov-lean/steklov-lean/AxiomAudit.lean:1:0: error: object file '/home/runner/work/steklov-lean/steklov-lean/.lake/build/lib/lean/SteklovAudit/DihedralPartialSumRate.olean' of module SteklovAudit.DihedralPartialSumRate does not exist
+/home/runner/work/steklov-lean/steklov-lean/AxiomAudit.lean:1:0: error: object file '/home/runner/work/steklov-lean/steklov-lean/.lake/build/lib/lean/SteklovAudit/DihedralEventualMono.olean' of module SteklovAudit.DihedralEventualMono does not exist
 
 ```
