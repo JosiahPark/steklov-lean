@@ -4,6 +4,12 @@ This Lean 4 + Mathlib (v4.35.0) project formalizes the checkable lemmas behind
 "Edge spectral invariants and second-order Steklov asymptotics for the regular tetrahedron".
 GitHub Actions rebuilds it and audits its axioms on every push, and every 6 hours as a safety check.
 
+**Theorem count (December 22 UTC, at `cd1745f`): 1,643 `theorem`/`lemma` declarations** in 286 Lean files.
+1,589 are in the paper modules (`SteklovAudit.lean` and `SteklovAudit/*.lean`) and 54 are in the
+toy foundations models (`SteklovAudit/Foundations/`). This counts statements in the source, using the
+same rule as `axiom_audit.py`. The build at this commit is failing, so they are not all compiler-checked;
+the last passing build verified 1,621 at `19c9e2c`.
+
 ---
 
 ### **DEPENDENCY: (9.1) MUST BE PROVED FOR THE MAIN THEOREM**
