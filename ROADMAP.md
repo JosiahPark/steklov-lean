@@ -11,6 +11,8 @@ fixing it is the next item. Never redo a `[~]` item from scratch.
 Every new file goes in `SteklovAudit/`, starts with `import Mathlib`, states in its docstring
 what it does NOT prove, and uses no `sorry`, `axiom` or other escape hatch.
 
+Links such as [(7.29)] open the cited place in the [arXiv v1 PDF](https://arxiv.org/pdf/2611.02733v1).
+
 ## Toolchain and verification status
 
 ### Reading the dependency map during a failed build
@@ -19,7 +21,7 @@ The December 22 [scheduled build on main](https://github.com/JosiahPark/steklov-
 
 The [last passing build](https://github.com/JosiahPark/steklov-lean/actions/runs/50586550811) verified all **1,621 declarations** at [`19c9e2c`](https://github.com/JosiahPark/steklov-lean/commit/19c9e2cfe00b84fa35b3137f65a8811382df16b2) with standard axioms. [Passing audit](https://github.com/JosiahPark/steklov-lean/blob/66e1cd00ac87982b92c179237fe50942af859dd9/verification/STATUS.json)
 
-The [dependency map](https://github.com/JosiahPark/steklov-lean/tree/ff6e111d838b8a473e425efda96729c3fe04672e/docs/map) now [uses the last passing build for colors](https://github.com/JosiahPark/steklov-lean/blob/ff6e111d838b8a473e425efda96729c3fe04672e/tools/build_map.py#L260-L301) when compilation fails. All 1,621 names in the [saved list](https://github.com/JosiahPark/steklov-lean/blob/ff6e111d838b8a473e425efda96729c3fe04672e/docs/map/last_passing.json) match the passing audit. The map classifies 286 as outright paper steps, 69 as conditional steps and 1,266 as supporting lemmas. The **15 pending** entries are the declarations added since that pass. H1–H6 remain open for the tetrahedron operator, so Theorem 11.1 remains conditional.
+The [dependency map](https://github.com/JosiahPark/steklov-lean/tree/ff6e111d838b8a473e425efda96729c3fe04672e/docs/map) now [uses the last passing build for colors](https://github.com/JosiahPark/steklov-lean/blob/ff6e111d838b8a473e425efda96729c3fe04672e/tools/build_map.py#L260-L301) when compilation fails. All 1,621 names in the [saved list](https://github.com/JosiahPark/steklov-lean/blob/ff6e111d838b8a473e425efda96729c3fe04672e/docs/map/last_passing.json) match the passing audit. The map classifies 286 as outright paper steps, 69 as conditional steps and 1,266 as supporting lemmas. The **15 pending** entries are the declarations added since that pass. H1–H6 remain open for the tetrahedron operator, so [Theorem 11.1] remains conditional.
 
 ### Geometric comparison and finite sums in §7
 
@@ -46,7 +48,7 @@ The [December 21 revision](https://github.com/JosiahPark/steklov-lean/commit/00d
 
 #### December 21 proof plan for the dihedral integrand
 
-The [December 21 note](https://github.com/JosiahPark/steklov-lean/blob/3d7ac373a4e5079bf19024ac5747734c65d5fa25/docs/collocation_gaps_2026-12-21.md#L19-L28) describes a ratio argument and a draft light-cone model. [`3d7ac37`](https://github.com/JosiahPark/steklov-lean/commit/3d7ac373a4e5079bf19024ac5747734c65d5fa25) added documentation only. Its [main CI run](https://github.com/JosiahPark/steklov-lean/actions/runs/50796490858/job/156759585352) reproduced both compiler failures. The [audit](https://github.com/JosiahPark/steklov-lean/blob/e50fdd2a2a0ae8047e4acdabcb4216081e4d4db2/verification/STATUS.json) recorded three unfinished proofs and 1,632 unchecked declarations before the revision. It contained no `DiscreteLightCone` results. The existing [finite light-cone model](https://github.com/JosiahPark/steklov-lean/blob/3d7ac373a4e5079bf19024ac5747734c65d5fa25/SteklovAudit/MourreLightConeFinite.lean) leaves (9.1) open.
+The [December 21 note](https://github.com/JosiahPark/steklov-lean/blob/3d7ac373a4e5079bf19024ac5747734c65d5fa25/docs/collocation_gaps_2026-12-21.md#L19-L28) describes a ratio argument and a draft light-cone model. [`3d7ac37`](https://github.com/JosiahPark/steklov-lean/commit/3d7ac373a4e5079bf19024ac5747734c65d5fa25) added documentation only. Its [main CI run](https://github.com/JosiahPark/steklov-lean/actions/runs/50796490858/job/156759585352) reproduced both compiler failures. The [audit](https://github.com/JosiahPark/steklov-lean/blob/e50fdd2a2a0ae8047e4acdabcb4216081e4d4db2/verification/STATUS.json) recorded three unfinished proofs and 1,632 unchecked declarations before the revision. It contained no `DiscreteLightCone` results. The existing [finite light-cone model](https://github.com/JosiahPark/steklov-lean/blob/3d7ac373a4e5079bf19024ac5747734c65d5fa25/SteklovAudit/MourreLightConeFinite.lean) leaves [(9.1)] open.
 
 For the [integrand `f`](https://github.com/JosiahPark/steklov-lean/blob/3d7ac373a4e5079bf19024ac5747734c65d5fa25/SteklovAudit/IntegralPartialSumComparison.lean#L26-L28) with `0 < α < π`, expanding the hyperbolic functions gives `f(v) ∼ 2 exp(−2αv)` as `v → ∞`. Thus `f(v+1)/f(v) → exp(−2α)`. The rate `exp(−α)` in the note applies to the exponential majorant. A unit-step comparison alone leaves the behavior between samples undetermined.
 
@@ -78,7 +80,7 @@ On December 19, [main CI](https://github.com/JosiahPark/steklov-lean/actions/run
 - `cutoff_uniform_growth` bounds the squared Frobenius norm of the sampled defect by `C(1 + L)²` for every `L ≥ 0`. The constant may depend on `N` and `α`.
 - `cutoff_cumulative_oL` shows that for every `η > 0`, the scalar expression `C(1 + log L) + CL exp(−log L)` is at most `ηL` for all sufficiently large `L`.
 
-A bound uniform over all cutoffs, the continuum estimates (7.2), (7.29), (7.38)/(7.45), and propagation (9.1) remain open. H1–H6 still require proofs for the tetrahedron operator. Theorem 11.1 remains conditional.
+A bound uniform over all cutoffs, the continuum estimates [(7.2)], [(7.29)], [(7.38)]/[(7.45)], and propagation [(9.1)] remain open. H1–H6 still require proofs for the tetrahedron operator. [Theorem 11.1] remains conditional.
 
 The [report published at `8d9a9a7`](https://github.com/JosiahPark/steklov-lean/blob/8d9a9a79018686c3c890e790ee515e22f4f18a4b/verification/STATUS.json) retained 1,623 unchecked entries from the [earlier failed audit](https://github.com/JosiahPark/steklov-lean/blob/cdfc6e228516ad808e05a8998e17153b18df00a8/verification/STATUS.json) alongside the two new verified results. This left 1,619 declarations marked pending on that map despite the passing CI log above. [Latest verification report](verification/STATUS.md)
 
@@ -86,21 +88,21 @@ The [report published at `8d9a9a7`](https://github.com/JosiahPark/steklov-lean/b
 
 The [December 16 failure](https://github.com/JosiahPark/steklov-lean/actions/runs/49803397415) in `FixedTimeCollarIndependent.lean` is resolved. On December 19, `main` passed `lake build` and the axiom audit at [`0c2430c`](https://github.com/JosiahPark/steklov-lean/commit/0c2430cac4ba9d1c33a9e28ca58d2309e9389a55) on Lean and Mathlib 4.35.0. All 1,619 declarations verified, including nine new supporting results across three modules. [Passing main CI](https://github.com/JosiahPark/steklov-lean/actions/runs/50488712929) · [Audit record](https://github.com/JosiahPark/steklov-lean/blob/8ebf857e1dc96129429cb32cc67021d314a22cc8/verification/STATUS.json)
 
-- For fixed `C ≥ 0`, if the tails vanish uniformly over all collar widths `γ > 0`, then for every `η > 0` one threshold `L₀` works for every width in the scalar bound `C(1 + log L) + CLτ(γ, log L) ≤ ηL`. The exponential family satisfies this hypothesis. Establishing a common observation time and uniform tails for the actual operators in (7.29) remains open. [FixedTimeCollarIndependent.lean](SteklovAudit/FixedTimeCollarIndependent.lean)
+- For fixed `C ≥ 0`, if the tails vanish uniformly over all collar widths `γ > 0`, then for every `η > 0` one threshold `L₀` works for every width in the scalar bound `C(1 + log L) + CLτ(γ, log L) ≤ ηL`. The exponential family satisfies this hypothesis. Establishing a common observation time and uniform tails for the actual operators in [(7.29)] remains open. [FixedTimeCollarIndependent.lean](SteklovAudit/FixedTimeCollarIndependent.lean)
 - For `0 < α < π`, the dihedral integrand is positive at the first `N` positive integers. The diagonal matrix of samples has squared Frobenius norm equal to the sum of their squares, strictly positive for `N ≥ 1`. A separate scalar comparison uses an exponential tail. [MultiEntryDihedralModel.lean](SteklovAudit/MultiEntryDihedralModel.lean)
 - `partialSum_mono` proves that the sum of the unsquared samples is nondecreasing in `N`. A quantitative truncation bound and identification with the continuum wedge coefficient remain open. [TruncatedDihedralRemainder.lean](SteklovAudit/TruncatedDihedralRemainder.lean)
 
-The earlier main audit at [`9fb8248`](https://github.com/JosiahPark/steklov-lean/commit/9fb8248974d4b85e815220d612e7b38d44b687e3) passed all 1,610 declarations on Lean and Mathlib 4.35.0. Its five `WedgeCoeffComparison` theorems use only standard axioms. The zero matrix has squared Frobenius norm zero, and subtracting it from the rank-one matrix gives squared norm one. A separate scalar estimate uses a prescribed exponential tail. Identifying the actual wedge coefficient in (7.38)/(7.45), proving continuum propagation (9.1), and establishing H1–H6 for the tetrahedron remain open. [Passing main CI](https://github.com/JosiahPark/steklov-lean/actions/runs/49756834391) · [Passing audit record](https://github.com/JosiahPark/steklov-lean/blob/fc90f4afac353c9b8e4c7ce29eb8463de8e49dde/verification/STATUS.json)
+The earlier main audit at [`9fb8248`](https://github.com/JosiahPark/steklov-lean/commit/9fb8248974d4b85e815220d612e7b38d44b687e3) passed all 1,610 declarations on Lean and Mathlib 4.35.0. Its five `WedgeCoeffComparison` theorems use only standard axioms. The zero matrix has squared Frobenius norm zero, and subtracting it from the rank-one matrix gives squared norm one. A separate scalar estimate uses a prescribed exponential tail. Identifying the actual wedge coefficient in [(7.38)]/[(7.45)], proving continuum propagation [(9.1)], and establishing H1–H6 for the tetrahedron remain open. [Passing main CI](https://github.com/JosiahPark/steklov-lean/actions/runs/49756834391) · [Passing audit record](https://github.com/JosiahPark/steklov-lean/blob/fc90f4afac353c9b8e4c7ce29eb8463de8e49dde/verification/STATUS.json)
 
 The [December 12 build](https://github.com/JosiahPark/steklov-lean/actions/runs/49090816645) stopped at a false global commutator bound. [ConcreteMourreExample.lean](SteklovAudit/ConcreteMourreExample.lean) now treats this as an obstruction. The original quadratic form vanishes identically. For the swap Hamiltonian and a skew generator, the new form is 2(x² − y²). It is positive on nonzero first-axis states and negative on nonzero second-axis states.
 
-[FiniteDimGoodFamilyCutoff.lean](SteklovAudit/FiniteDimGoodFamilyCutoff.lean) pairs that restricted rate with a rank-one projection. Removing the second row contracts the squared Frobenius norm for every defect matrix. The unit vector (1, 0) witnesses the rate. Neither estimate gives finite-time propagation. The next analytic task is still (9.1), including control of leakage outside the cutoff. The December 13 [main build and axiom audit](https://github.com/JosiahPark/steklov-lean/actions/runs/49170583078) verified all 1,516 declarations at [`425ad41`](https://github.com/JosiahPark/steklov-lean/commit/425ad41f6ade346b8f426c1da0a99480856a78ad), including `original_expectation_zero` and `first_axis_witness`, using only standard axioms. [Audit record](https://github.com/JosiahPark/steklov-lean/blob/baa5a07dfea17805350cd9b626935a9fa3d06b26/verification/STATUS.json)
+[FiniteDimGoodFamilyCutoff.lean](SteklovAudit/FiniteDimGoodFamilyCutoff.lean) pairs that restricted rate with a rank-one projection. Removing the second row contracts the squared Frobenius norm for every defect matrix. The unit vector (1, 0) witnesses the rate. Neither estimate gives finite-time propagation. The next analytic task is still [(9.1)], including control of leakage outside the cutoff. The December 13 [main build and axiom audit](https://github.com/JosiahPark/steklov-lean/actions/runs/49170583078) verified all 1,516 declarations at [`425ad41`](https://github.com/JosiahPark/steklov-lean/commit/425ad41f6ade346b8f426c1da0a99480856a78ad), including `original_expectation_zero` and `first_axis_witness`, using only standard axioms. [Audit record](https://github.com/JosiahPark/steklov-lean/blob/baa5a07dfea17805350cd9b626935a9fa3d06b26/verification/STATUS.json)
 
 ### Rank-one defect and scalar tail in §7
 
 At [`5fbb6b3`](https://github.com/JosiahPark/steklov-lean/commit/5fbb6b3f753a91b3355f6097dc5ec2587499fe91) the [main build](https://github.com/JosiahPark/steklov-lean/actions/runs/49723206604) stopped in the finite-sum and exponential-tail proofs. The repaired [verification run](https://github.com/JosiahPark/steklov-lean/actions/runs/49723431848) passed `lake build` and the axiom audit on Lean and Mathlib 4.35.0 at [`cbbcd94`](https://github.com/JosiahPark/steklov-lean/commit/cbbcd94d8ce1c774be25a5f2e6a06b26dddbeec8). All 1,605 declarations passed, including the four in `DiscreteHSCumulative`. [Branch audit](https://github.com/JosiahPark/steklov-lean/blob/6da7ba435d70c17de7156b1673c3dd018d03f5b4/verification/STATUS.json) · [Current main audit](verification/STATUS.md)
 
-The single-entry matrix has squared Frobenius norm 1, hence at most `(1 + L)²` for `L ≥ 0`. For the separately specified tail `τ(M) = exp(−M)` and `C ≥ 0`, the scalar budget `C(1 + log L) + CLτ(log L)` is eventually at most `ηL` for every `η > 0`. A proof of (7.29) still needs an estimate relating the tetrahedron operator’s cumulative error to its spectral tail. [DiscreteHSCumulative.lean](SteklovAudit/DiscreteHSCumulative.lean)
+The single-entry matrix has squared Frobenius norm 1, hence at most `(1 + L)²` for `L ≥ 0`. For the separately specified tail `τ(M) = exp(−M)` and `C ≥ 0`, the scalar budget `C(1 + log L) + CLτ(log L)` is eventually at most `ηL` for every `η > 0`. A proof of [(7.29)] still needs an estimate relating the tetrahedron operator’s cumulative error to its spectral tail. [DiscreteHSCumulative.lean](SteklovAudit/DiscreteHSCumulative.lean)
 
 ### Nested cutoffs and retained energy in §9
 
@@ -112,7 +114,7 @@ The first `main` build containing both nested-cutoff modules also passed `lake b
 
 For a fixed defect matrix `K`, let `Eₖ = ‖Pₖ K‖²_HS`. The shell between successive nested orthogonal projections removes exactly `Eₖ − Eₖ₊₁`. Across any finite block the removed energies telescope. If every shell removes at least `(1−ρ)Eₖ` for a fixed `0 ≤ ρ < 1`, then `Eₐ₊ⱼ ≤ Eₐ ρʲ` and the sum over the next `m` scales is at most `Eₐ(1−ρᵐ)/(1−ρ)`. Verifying this fraction for a given cutoff family is the remaining estimate. [NestedDefectDecay.lean](SteklovAudit/NestedDefectDecay.lean)
 
-For an observable commuting with the inner projection, the outer expectation minus the inner expectation equals the expectation on the discarded shell. The identity observable gives the same splitting for squared norms. A lower commutator bound on that shell therefore bounds the difference of the two projected expectations. Extending this result to continuum propagation (9.1) requires control of the actual cutoffs and their commutators. [NestedShellExpectation.lean](SteklovAudit/NestedShellExpectation.lean)
+For an observable commuting with the inner projection, the outer expectation minus the inner expectation equals the expectation on the discarded shell. The identity observable gives the same splitting for squared norms. A lower commutator bound on that shell therefore bounds the difference of the two projected expectations. Extending this result to continuum propagation [(9.1)] requires control of the actual cutoffs and their commutators. [NestedShellExpectation.lean](SteklovAudit/NestedShellExpectation.lean)
 
 ### Geometric scales in §9
 
@@ -122,7 +124,7 @@ The December 14 [build and axiom audit](https://github.com/JosiahPark/steklov-le
 
 [GeometricMourreNested.lean](SteklovAudit/GeometricMourreNested.lean) puts each integer radius `⌊θrᵏt⌋` inside the discrete unit-speed cone for `0 ≤ θ,r ≤ 1`. Its weighted budget is at most `θC/(1−r)` for `r < 1` and `C ≥ 0`. The relative quadratic-form identity keeps both mixed terms. A lower bound on the difference of two expectations also uses an upper bound on the subtracted expectation.
 
-Two finite examples explain those hypotheses. With the swap Hamiltonian, skew generator giving commutator `diag(2,−2)`, successive cutoffs `I,0`, zero defect and state `e₁`, the expectation of the difference is 2 while the difference of expectations is −2. With `H=A=0`, rate `θ=−1`, cutoffs `P=0, Q=I` and a unit state, subtracting the two lower bounds would give `0 ≥ 1`. The continuum step in (9.1) still requires control of the evolved, localized waves on the tetrahedron and the wedge.
+Two finite examples explain those hypotheses. With the swap Hamiltonian, skew generator giving commutator `diag(2,−2)`, successive cutoffs `I,0`, zero defect and state `e₁`, the expectation of the difference is 2 while the difference of expectations is −2. With `H=A=0`, rate `θ=−1`, cutoffs `P=0, Q=I` and a unit state, subtracting the two lower bounds would give `0 ≥ 1`. The continuum step in [(9.1)] still requires control of the evolved, localized waves on the tetrahedron and the wedge.
 
 ### Finite-time leakage in §9
 
@@ -172,11 +174,11 @@ Suppose this derivative is at least $\|z\|^2+2\langle z,r\rangle$. Completing th
 
 The critical missing step is a construction of $P$, $z$ and $r$ for the actual evolution with a residual estimate uniform in the required scales.
 
-**Open for (9.1).** Construct the localized observable and cutoff for the actual tetrahedron evolution. Verify the generator-domain and regularity conditions, prove the derivative lower bound with integrated error, and estimate inward transfer uniformly over the required time and frequency scales. The absolute commutator integral can overestimate inward transfer because it also charges outward motion.
+**Open for [(9.1)].** Construct the localized observable and cutoff for the actual tetrahedron evolution. Verify the generator-domain and regularity conditions, prove the derivative lower bound with integrated error, and estimate inward transfer uniformly over the required time and frequency scales. The absolute commutator integral can overestimate inward transfer because it also charges outward motion.
 
 [PR #8](https://github.com/JosiahPark/steklov-lean/pull/8) merged the propagation and saturation repairs into main. Its [proof commit](https://github.com/JosiahPark/steklov-lean/commit/0aa01589cc90a99c4b60072d766081e6634fb10c) passed `lake build` and the axiom audit on Lean 4.35.0. All 1,491 declarations verified using only standard axioms. See the [passing branch run](https://github.com/JosiahPark/steklov-lean/actions/runs/48904099790), the [merge build on main](https://github.com/JosiahPark/steklov-lean/actions/runs/48905605058), and the [current audit](verification/STATUS.md).
 
-In the [propagation module](SteklovAudit/FiniteDomainPropagationAbstract.lean), `multi_scale_error_remainder` gives the exact unused budget after the first `n` scales as `C * r ^ n / (1 - r)` for real `r < 1`. The weighted finite-sum bound and the [finite-dimensional saturation equalities](SteklovAudit/SaturationExample.lean) also verified. The continuum estimate (9.1) and all six hypotheses H1–H6 for the tetrahedron operator remain open. Theorem 11.1 remains conditional on those hypotheses.
+In the [propagation module](SteklovAudit/FiniteDomainPropagationAbstract.lean), `multi_scale_error_remainder` gives the exact unused budget after the first `n` scales as `C * r ^ n / (1 - r)` for real `r < 1`. The weighted finite-sum bound and the [finite-dimensional saturation equalities](SteklovAudit/SaturationExample.lean) also verified. The continuum estimate [(9.1)] and all six hypotheses H1–H6 for the tetrahedron operator remain open. [Theorem 11.1] remains conditional on those hypotheses.
 
 Main pins [Lean](lean-toolchain) and [Mathlib](lake-manifest.json) to 4.35.0. The original [4.36 PR build](https://github.com/JosiahPark/steklov-lean/actions/runs/48664429797) failed. A later build on `codex/verify-lean-4.36` passed on matching 4.36.0 pins at [`8130304`](https://github.com/JosiahPark/steklov-lean/commit/8130304b1f1923e9f68dfc33def527048b269131) and audited all 1,498 declarations in that snapshot. The 1,636 declarations on `main` at `34012b6` still need a 4.36.0 audit. [Passing 4.36 CI](https://github.com/JosiahPark/steklov-lean/actions/runs/49006505846) · [Branch audit record](https://github.com/JosiahPark/steklov-lean/blob/d5bf9c167bc85a7e1e5798fab47ce88db9329c0c/verification/STATUS.json)
 
@@ -220,32 +222,32 @@ re-using the definitions (`Data`, `Data.K`, `hs2`, `PDEInputs`) by importing
 - [x] B4. Time-factor cancellation: for a smoothed step F_S whose difference quotient is
       bounded by S·c (a hypothesis), show the cumulative comparison is bounded by
       c·S·(C(1+M)·√(mass) + √τ(M)·√(mass)); then state exactly which growth of τ and choice
-      of M = M(L) makes it o(L). This is the heart of (7.29).
+      of M = M(L) makes it o(L). This is the heart of [(7.29)].
 - [x] B5. Connect B4 to `SteklovAudit.sharp_real_law_of_two_scale`: named inputs + tail
       hypothesis ⇒ `HasRealTwoScaleBound`, hence `HasSharpRealLaw`.
-- [x] B6. Band part of Lemma 5.1 in spectral coordinates (window counting from band and
+- [x] B6. Band part of [Lemma 5.1] in spectral coordinates (window counting from band and
       off-band pieces), using `offband_window_bound`.
 
 ## C. Statement-first audit: main theorem from named hypotheses, then shrink the list
 
-`SteklovAudit/MainConditional.lean` proves Theorem 11.1 / (11.4), with the paper's constants, from
+`SteklovAudit/MainConditional.lean` proves [Theorem 11.1] / [(11.4)], with the paper's constants, from
 the ledger `Thm111Inputs` (hypotheses tagged `[H1]`..`[H6]`). `axiom_audit.py` counts them in
 STATUS.md. Every item below should either remove a hypothesis, replace one by strictly weaker
 named inputs, or check a definition. Never add a hypothesis without removing a stronger one.
 
 - [x] C1. `MainConditional.lean`: ledger H1–H6, `theorem_11_1_of_inputs`, `formula_11_4_of_inputs`,
       non-vacuity (`nonvacuous`) and nontriviality (`conclusion_nontrivial`).
-- [x] C2. Definition check for `dihedralCoeff`: prove the integrand of (1.4) is integrable on
+- [x] C2. Definition check for `dihedralCoeff`: prove the integrand of [(1.4)] is integrable on
       (0, ∞) for 0 < α < π (bounded near 0, ≤ 4e^{−2αv} for large v), so the Bochner integral is
       not Mathlib's junk value 0. File `SteklovAudit/DihedralIntegrable.lean`.
 - [x] C3. Right-angle calibration: `dihedralCoeff (π/2) = 1/(2π)` (∫₀^∞ sech(πv) dv = 1/2).
-- [x] C4. Shrink H5: state (7.38)/(7.45) (model edge law) and the cumulative comparison o(L)
+- [x] C4. Shrink H5: state [(7.38)]/[(7.45)] (model edge law) and the cumulative comparison o(L)
       (from B4/B5) as two named inputs and prove `[H5 edge]` from them.
 - [x] C5. Shrink H1/H2: finite-dimensional trace linearity of a squared partition,
       Tr(P) = Σ_k Tr(χ_k P χ_k) when Σ_k χ_k² = 1 (diagonal χ_k), and additivity of the area
       coefficients; then derive `[H1]` and `[H2]` from a partition structure.
 - [x] C6. Shrink H3 (`SteklovAudit/EdgeLength.lean`): Σ_e ∫ q_e² = 6a − O(ε) from cutoff support lengths (interval arithmetic).
-- [x] C7. Definition sanity for (1.4) in `SteklovAudit/DihedralSanity.lean`: `dihedralCoeff π = 0`,
+- [x] C7. Definition sanity for [(1.4)] in `SteklovAudit/DihedralSanity.lean`: `dihedralCoeff π = 0`,
       strict positivity of the integrand and `0 < dihedralCoeff α` for 0 < α < π (so the linear
       coefficient `6 a c_{α₀}` is nonzero), `cos α₀ = 1/3`, `α₀ < π/2`.
 - [x] C8. Non-vacuity of the C6 ledger in `SteklovAudit/LedgerNonvacuousC6.lean`: an explicit
@@ -253,7 +255,7 @@ named inputs, or check a definition. Never add a hypothesis without removing a s
 - [x] C9. Quantitative edge coefficient in `SteklovAudit/DihedralBounds.lean`:
       `dihedralCoeff α ≤ 4(π − α) / (π α²)` for 0 < α < π, from `DihedralIntegrable.integrand_bound`
       and ∫₀^∞ e^{−αv} dv = 1/α; specialize at α₀.
-- [x] C10. Monotonicity in `SteklovAudit/DihedralBounds.lean`: the integrand of (1.4) is
+- [x] C10. Monotonicity in `SteklovAudit/DihedralBounds.lean`: the integrand of [(1.4)] is
       antitone in α on (0, π) for each v > 0, hence `dihedralCoeff` is antitone on (0, π);
       with C3 this gives `dihedralCoeff α₀ ≥ 1/(2π)` since α₀ < π/2.
 - [x] C11. Numeric bracket for the edge coefficient (new file `SteklovAudit/DihedralBracket.lean`):
@@ -270,15 +272,15 @@ any of `[H1]`–`[H6]` or the main theorem.
 - [x] D1. Sign of `c_α` and `c_π = 0`: covered by C7 (`DihedralSanity.lean`); no separate file.
 - [x] D2. `c_α` antitone and `c_{α₀} ≥ 1/(2π)`: covered by C10 (`DihedralBounds.lean`); no separate file.
 - [x] D3. Uniqueness of the coefficients (`SteklovAudit/SharpLawUnique.lean`): two sharp laws for
-      the same `N` have the same `(A, B)`; so the edge invariant `c` in (11.4) is determined by the
+      the same `N` have the same `(A, B)`; so the edge invariant `c` in [(11.4)] is determined by the
       counting function (`edge_invariant_determined`), and with `a, c ≠ 0` the two-term law excludes
       the one-term law (`not_one_term_law`).
 - [x] D4. Scaling consistency (`SteklovAudit/ScalingLaw.lean`): with `N_a(L) = N_1(aL)` (eigenvalues
       scale like 1/a; this relation is assumed, not proved), the law with the paper's constants at
       side 1 holds iff it holds at side `a > 0` (`law_scaling_iff`). Checks the `a²` and `a` factors.
 - [x] D5. `[H4 vertex]` in the paper's form (`SteklovAudit/VertexLog.lean`): `log L ≤ 2√L`, and the
-      (7.49) bound `C_V ε L + K(log L + 1)` implies the `[H4]` form; ledger `Thm111InputsD5`
-      (C6 ledger with H4 in the (7.49) form), `toC6`, `theorem_11_1_of_D5`. A restatement, not a
+      [(7.49)] bound `C_V ε L + K(log L + 1)` implies the `[H4]` form; ledger `Thm111InputsD5`
+      (C6 ledger with H4 in the [(7.49)] form), `toC6`, `theorem_11_1_of_D5`. A restatement, not a
       weakening: the hypothesis count is unchanged.
 - [x] D6. Non-vacuity of the D5 ledger (`SteklovAudit/LedgerNonvacuousD5.lean`), reusing the C8 witness.
 - [x] D7. Real law ⇒ integer-level law (`SteklovAudit/RealToIntegerLaw.lean`):
@@ -354,20 +356,20 @@ same time; the parts that add something are E11–E13 below (and D8–D9).
 
 ## H. The hypothesis ledger (reference only: no items here)
 
-`SteklovAudit/MainConditional.lean` proves Theorem 11.1 / (11.4) from the six named hypotheses below
+`SteklovAudit/MainConditional.lean` proves [Theorem 11.1] / [(11.4)] from the six named hypotheses below
 (`Thm111Inputs`; STATUS.md counts them as `named_hypotheses`). This section has no checkboxes and the :07 task
 does not work on it directly. Work that weakens or restates an `[H…]` goes in section C or D; the "Lean so
 far" column records what those items did. None of H1–H6 is proved for the Steklov operator of the
-tetrahedron, so the main theorem stays conditional. Gaps (7.2), (7.29), (7.38)/(7.45) and (9.1) are open.
+tetrahedron, so the main theorem stays conditional. Gaps [(7.2)], [(7.29)], [(7.38)]/[(7.45)] and [(9.1)] are open.
 
 | H | Paper | Says | Lean so far | Still open | Related paper proofs |
 |---|---|---|---|---|---|
-| H1 splitting | §11.2 | `N = V + E + F`: trace linearity of the squared partition | C5 gives the finite trace identity. K9 splits the integral for normalized eigenfunctions when the weights sum to one and each weighted density is integrable | Identify the boundary spectral projector and verify these conditions for its vertex, edge and face weights | R01.1, R02.1, R13.1, R14.1, R15.1 |
-| H2 area | §11.2 | The area coefficients add to √3 a²/(4π) | K10a adds the localized area coefficients. K10b computes the planar equilateral triangle area and derives the coefficient under the four-face measure identity | Identify the tetrahedron boundary measure with the sum of its four planar face measures and the weights with the operator partition | R01.1 |
-| H3 length | §11.2 (vertex cutoffs) | Edge length kept by the vertex cutoffs is 6a + O(ε) | For the six model edges, `ledger_length_all_scales` bounds the loss by 18ε for every ε > 0 and a ≥ 0. The kept length is exactly 6a − 18ε when 4ε ≤ a | Identify the model weights with the boundary cutoffs. K11b bounds the Euclidean radius error by 2γ²/ε on the strip for z ≥ ε. The adapted radius and its support identities remain open | — |
-| H4 vertex | (7.49) | Vertex part, error O(εL) + o(L) | D5 absorbs the logarithmic remainder K(log L + 1) into o(L) at fixed ε | Establish (7.49) for the vertex-localized count with a leading constant uniform in ε | — |
-| H5 edge | (11.3) | Edge part, error C_ε γ L + o(L) | C4 combines the wedge model law (7.38)/(7.45) with an o(L) cumulative comparison at each fixed ε, γ (B4/B5, with a named tail hypothesis); A: Lemma 7.1′ replaces (7.2); E1/E6/E8: counting transfer at shift δ = L^(−β) when ‖K P‖²_HS = O(L^α), α < 1 | (7.2) for the DtN operator (replaced by 7.1′, whose PDE inputs are not proved), (7.29), (7.38)/(7.45), (9.1) | R16.2, R20.2, R25.1, R27.1, R29.1, R30.1, R32.1, R32.2, R33.1, R33.2, R37.1, R39.1 |
-| H6 face | Lemma 7.4, §10.2 | Face part: zero linear coefficient, error o(L) | Nothing beyond the ledger | Lemma 7.4 and §10.2 | R26.1, R26.2 |
+| H1 splitting | [§11.2] | `N = V + E + F`: trace linearity of the squared partition | C5 gives the finite trace identity. K9 splits the integral for normalized eigenfunctions when the weights sum to one and each weighted density is integrable | Identify the boundary spectral projector and verify these conditions for its vertex, edge and face weights | R01.1, R02.1, R13.1, R14.1, R15.1 |
+| H2 area | [§11.2] | The area coefficients add to √3 a²/(4π) | K10a adds the localized area coefficients. K10b computes the planar equilateral triangle area and derives the coefficient under the four-face measure identity | Identify the tetrahedron boundary measure with the sum of its four planar face measures and the weights with the operator partition | R01.1 |
+| H3 length | [§11.2] (vertex cutoffs) | Edge length kept by the vertex cutoffs is 6a + O(ε) | For the six model edges, `ledger_length_all_scales` bounds the loss by 18ε for every ε > 0 and a ≥ 0. The kept length is exactly 6a − 18ε when 4ε ≤ a | Identify the model weights with the boundary cutoffs. K11b bounds the Euclidean radius error by 2γ²/ε on the strip for z ≥ ε. The adapted radius and its support identities remain open | — |
+| H4 vertex | [(7.49)] | Vertex part, error O(εL) + o(L) | D5 absorbs the logarithmic remainder K(log L + 1) into o(L) at fixed ε | Establish [(7.49)] for the vertex-localized count with a leading constant uniform in ε | — |
+| H5 edge | [(11.3)] | Edge part, error C_ε γ L + o(L) | C4 combines the wedge model law [(7.38)]/[(7.45)] with an o(L) cumulative comparison at each fixed ε, γ (B4/B5, with a named tail hypothesis); A: Lemma 7.1′ replaces [(7.2)]; E1/E6/E8: counting transfer at shift δ = L^(−β) when ‖K P‖²_HS = O(L^α), α < 1 | [(7.2)] for the DtN operator (replaced by 7.1′, whose PDE inputs are not proved), [(7.29)], [(7.38)]/[(7.45)], [(9.1)] | R16.2, R20.2, R25.1, R27.1, R29.1, R30.1, R32.1, R32.2, R33.1, R33.2, R37.1, R39.1 |
+| H6 face | [Lemma 7.4], [§10.2] | Face part: zero linear coefficient, error o(L) | Nothing beyond the ledger | [Lemma 7.4] and [§10.2] | R26.1, R26.2 |
 
 ## R. Paper proofs from the hourly runs that are not yet in Lean
 
@@ -405,30 +407,30 @@ are done.
 Elementary steps of the paper that are not part of `Thm111Inputs`. All four compiled in CI (STATUS PASS 421/421,
 2026-11-04 19:18 UTC; 50 theorems). None proves any `[H…]`.
 
-- [x] S1. `SteklovAudit/SectorTrace.lean` (§3.1–3.2): endpoint matrix (3.2) → multipliers (3.6)
-      (`endpoint_eigen_plus/minus`); gamma step of (3.4), `π Γ(1/2−iv)Γ(1/2+iv)/4 = π²/(4 cosh πv)`;
-      rank-one weight in (3.8); parity signs; the (3.8) and (3.9) integrands; `dihedralCoeff` in the
-      coth form of (3.9); the integrand tends to (π−α)/α at 0. Not proved: (3.4) for `K_{iv}`, trace class.
-- [x] S2. `SteklovAudit/EdgeMomentum.lean` (§3.3): (3.13) from the spectral-shift formula (3.10) taken as a
+- [x] S1. `SteklovAudit/SectorTrace.lean` ([§3.1]–[3.2]): endpoint matrix [(3.2)] → multipliers [(3.6)]
+      (`endpoint_eigen_plus/minus`); gamma step of [(3.4)], `π Γ(1/2−iv)Γ(1/2+iv)/4 = π²/(4 cosh πv)`;
+      rank-one weight in [(3.8)]; parity signs; the [(3.8)] and [(3.9)] integrands; `dihedralCoeff` in the
+      coth form of [(3.9)]; the integrand tends to (π−α)/α at 0. Not proved: [(3.4)] for `K_{iv}`, trace class.
+- [x] S2. `SteklovAudit/EdgeMomentum.lean` ([§3.3]): [(3.13)] from the spectral-shift formula [(3.10)] taken as a
       hypothesis for each momentum: `∫₀^∞ dk ∫₀^∞ ∂_b φ(k/b) ξ(b) db = (∫ξ)(∫φ)` (Fubini with the
-      integrability of (3.12), substitution, integration by parts), `formula_3_13`.
-- [x] S3. `SteklovAudit/RieszMeans.lean` (§8, (1.9)): (8.4) for a finite nonnegative spectrum; for monotone
-      `N` with the sharp law, every Riesz mean of order r > 0 obeys (1.9); `riesz_of_inputs` gives (1.9) with
+      integrability of [(3.12)], substitution, integration by parts), `formula_3_13`.
+- [x] S3. `SteklovAudit/RieszMeans.lean` ([§8], [(1.9)]): [(8.4)] for a finite nonnegative spectrum; for monotone
+      `N` with the sharp law, every Riesz mean of order r > 0 obeys [(1.9)]; `riesz_of_inputs` gives [(1.9)] with
       the paper's constants from the ledger; at r = 1 the coefficients are √3a²/(12π) and 3ac.
 - [x] S4. `SteklovAudit/DihedralThird.lean`: `c_{π/3} = 2√3/(3π)` (closed form via an arctan
       antiderivative), hence with C10/C11 `1/(2π) ≤ c_{α₀} ≤ 2√3/(3π)` and `0.158 < c_{α₀} < 0.368`
-      (improves C11's 24/π²). The decimals of (1.5) are still not certified.
-- [x] S5. `SteklovAudit/HeatFiber.lean` (§4): Lemma 4.1's convolution is exactly `C C' B(q,q) u^(2q−1) e^{−cu}`
-      (Beta scaling; `B(q,q)` convergent for 0 < q ≤ 1); (4.5) ⇒ the trace norm is integrable in `u` with
-      `∫ ≤ K c^{−2q} Γ(2q)`, so `M_α < ∞`; (4.7) scaling `(1/2π)∫ f(t|k|) dk = M_α/t`; (4.9) ⇒ edge term of
-      (4.10) by dominated convergence; (4.11) integral `∫₀^∞ dv/(1 + k cosh v) ≤ 2 log(2/k)`.
-- [x] S6. `SteklovAudit/WindowBounds.lean` (§5): (5.2) strip-trace increment `≤ 2Cγ(L₂² − L₁²)`; (5.9)
-      `∫_{L/2}^{2L} t/((t−L)² + w²) ≤ 2πL/w`; `‖S_o‖ ≤ 2/L`; (5.10) absorption `‖X‖ ≤ 4‖K‖/L` when `L > 4w`.
-- [x] S7. `SteklovAudit/RieszCounterexample.lean` (§8, end): `N(L) = ⌊A L² + B L + ε L sin L⌋` (0 < ε < 2A,
+      (improves C11's 24/π²). The decimals of [(1.5)] are still not certified.
+- [x] S5. `SteklovAudit/HeatFiber.lean` ([§4]): [Lemma 4.1]'s convolution is exactly `C C' B(q,q) u^(2q−1) e^{−cu}`
+      (Beta scaling; `B(q,q)` convergent for 0 < q ≤ 1); [(4.5)] ⇒ the trace norm is integrable in `u` with
+      `∫ ≤ K c^{−2q} Γ(2q)`, so `M_α < ∞`; [(4.7)] scaling `(1/2π)∫ f(t|k|) dk = M_α/t`; [(4.9)] ⇒ edge term of
+      [(4.10)] by dominated convergence; [(4.11)] integral `∫₀^∞ dv/(1 + k cosh v) ≤ 2 log(2/k)`.
+- [x] S6. `SteklovAudit/WindowBounds.lean` ([§5]): [(5.2)] strip-trace increment `≤ 2Cγ(L₂² − L₁²)`; [(5.9)]
+      `∫_{L/2}^{2L} t/((t−L)² + w²) ≤ 2πL/w`; `‖S_o‖ ≤ 2/L`; [(5.10)] absorption `‖X‖ ≤ 4‖K‖/L` when `L > 4w`.
+- [x] S7. `SteklovAudit/RieszCounterexample.lean` ([§8], end): `N(L) = ⌊A L² + B L + ε L sin L⌋` (0 < ε < 2A,
       adjusted on a bounded interval) is monotone, obeys every positive Riesz law with coefficients `A, B`
       (`Nc_riesz`, via `|∫₀^L (L−u)^(r−1) u sin u| ≤ 2L + L^r + L/r`), and has no sharp law `A L² + B'L + o(L)`
       for any `B'` (`Nc_not_sharp`). With S3 (sharp ⇒ Riesz) this shows Riesz laws are strictly weaker.
-      The heat expansion (8.1) for the example is not formalized.
+      The heat expansion [(8.1)] for the example is not formalized.
 - [x] S8. `SteklovAudit/WedgeChannel.lean` (continuation 176, 2026-11-10; added by the interactive session
       2026-11-15, uncompiled at push): scalar part of the two-channel wedge bounds. `channel_sum`,
       `channel_difference`; `sinh_le_mul_cosh`, `mul_cosh_le`; 176.2 `tanh_le_id`, `div_one_add_le_tanh`,
@@ -444,7 +446,7 @@ Elementary steps of the paper that are not part of `Thm111Inputs`. All four comp
 Change of priority after the 2026-11-05 repository assessment. Sections A–E, R and S built a supporting
 library (488 declarations compiled at 02:12 UTC), while the number of ledger inputs proved for the actual
 Steklov operator stayed at 0 of 6. New auxiliary items are no longer queued. The target is one input:
-H5b `compare` in `Thm111InputsC4` (`EdgeFromModel.lean`), the cumulative comparison (7.29): the true
+H5b `compare` in `Thm111InputsC4` (`EdgeFromModel.lean`), the cumulative comparison [(7.29)]: the true
 edge-localized count differs from the model count by o(L). B4/B5 reduce it to named inputs; F turns that
 reduction into one checked statement and keeps a status for each input in the table below.
 
@@ -475,13 +477,13 @@ anywhere, it writes new items in section G aimed at the table below.
 
 | Input (field of `H5bInputs`) | Paper | Lean shape taken from | Status |
 |---|---|---|---|
-| Localized spectral mass at each cutoff | (2.2) | `PDEInputs.mass` | not recorded (Josiah to fill) |
-| Uniform localized HS defect bound | Lemma 7.1′ (replaces (7.2)) | `PDEInputs.defect` | written proof in the Claude Doc; concrete inequalities checked (section A); PDE inputs unproved; not reviewed |
-| High-energy defect tail τ(M), σ(M) → 0 | (7.29) proof | B4/B5 tail hypothesis | open |
-| Low-energy defect bound κ | (7.29) proof | B4 low-energy hypothesis | open |
-| Lipschitz-type bounds Λ, λ for the smoothed counting function | §7 | B3/B4 | not recorded (Josiah to fill) |
-| Finite cutoff → continuous model spectrum | §7 | not formalized (B1 docstring) | open; to be stated as its own field in F1 |
-| Propagation (9.1) | §9 | Geometric error budgets and discrete radii (see “Geometric scales in §9”) | Open for the continuum evolution. Its role in H5b versus the H5a model law still needs confirmation. |
+| Localized spectral mass at each cutoff | [(2.2)] | `PDEInputs.mass` | not recorded (Josiah to fill) |
+| Uniform localized HS defect bound | Lemma 7.1′ (replaces [(7.2)]) | `PDEInputs.defect` | written proof in the Claude Doc; concrete inequalities checked (section A); PDE inputs unproved; not reviewed |
+| High-energy defect tail τ(M), σ(M) → 0 | [(7.29)] proof | B4/B5 tail hypothesis | open |
+| Low-energy defect bound κ | [(7.29)] proof | B4 low-energy hypothesis | open |
+| Lipschitz-type bounds Λ, λ for the smoothed counting function | [§7] | B3/B4 | not recorded (Josiah to fill) |
+| Finite cutoff → continuous model spectrum | [§7] | not formalized (B1 docstring) | open; to be stated as its own field in F1 |
+| Propagation [(9.1)] | [§9] | Geometric error budgets and discrete radii (see “Geometric scales in §9”) | Open for the continuum evolution. Its role in H5b versus the H5a model law still needs confirmation. |
 
 ## G. Next items toward the F table (from 2026-11-05)
 
@@ -613,7 +615,7 @@ claims a row is proved for the actual operator.
       `lowMass_satisfiable`, `lowMass_not_target` (reuses G9's `not_target_double`; the file now imports
       `SteklovAudit.H5TailRate`). Next run: tick if STATUS shows it compiled.
       Ticked by the formalize task 2026-11-11: STATUS PASS 574/574 at 0d76599, all G11 theorems verified.
-- [x] G12. `SteklovAudit/H5MassRow.lean`: reduce the mass row (2.2) to a Bessel bound plus a Weyl count.
+- [x] G12. `SteklovAudit/H5MassRow.lean`: reduce the mass row [(2.2)] to a Bessel bound plus a Weyl count.
       `mass_of_bessel_count`: if `∀ i, ∑ j, J i j ^ 2 ≤ 1` and `(Fintype.card ι : ℝ) ≤ Cw * (1 + L) ^ 2`, then
       `hs2 J ≤ Cw * (1 + L) ^ 2` (`Finset.sum_le_sum`, `Finset.sum_const`, `Finset.card_univ`);
       `pde_of_bessel_count`: the same with a defect bound gives `PDEInputs D L Cw Ck`; and
@@ -736,13 +738,13 @@ model side, each mentioning only one spectrum. None claims a row is proved for t
       non-cutoff fields), and `cutoff_not_sides`: an explicit Fin 1 example (J i j = 1, a = b, E = Emod = 2L, φ = arctan from G8, so the weighted trace is bounded by π/2)
       where the G16 cutoff row holds with disc = 0 but the true-side row fails for every vanishing d1, so
       G19 is a strictly stronger, two-row form of the cutoff row, not a weaker one. Record that in the F table
-      text of G19 (the side rows are what the paper's §7 localization argues, one spectrum at a time).
+      text of G19 (the side rows are what the paper's [§7] localization argues, one spectrum at a time).
       Written by the formalize task 2026-11-13 in `SteklovAudit/H5SideAudit.lean` (uncompiled at push, commit
       1e87cc2): `sides_imply_cutoff`, `arctan_abs_le_two`, `fin1_cutoff`, `fin1_rowTrace`,
       `fin1_trueSide_fails`, `cutoff_not_sides` (eigenvalues a = b = 0 rather than a = b free; the bound
       used is |arctan| ≤ 2 via `Real.pi_le_four`). F table note for G19: the two side rows are strictly
       stronger than the cutoff row (they imply it, and `cutoff_not_sides` shows the converse fails); they
-      are what the paper's §7 localization argues, one spectrum at a time. Next run: tick if STATUS shows
+      are what the paper's [§7] localization argues, one spectrum at a time. Next run: tick if STATUS shows
       it compiled.
       Ticked by the formalize task 2026-11-13: STATUS PASS 633/633 at 1fe8bce, all six G21 theorems verified.
 
@@ -928,7 +930,7 @@ counts to a linear growth condition on the eigenvalues. None claims a row is pro
 G34–G37 written by the formalize task on 2026-11-14 (after G33 was ticked). G33 showed that all E-dependent
 content of H5b sits in the two one-spectrum count rows `trueCount` and `modelCount`. These items replace that
 pair by ONE strictly weaker row on the difference of the two smoothed counts (the chain only ever uses the
-difference), audit it, and record that this row is (7.29) for the smoothed test with `J` removed. None claims
+difference), audit it, and record that this row is [(7.29)] for the smoothed test with `J` removed. None claims
 a row is proved for the actual operator.
 
 - [x] G34. `SteklovAudit/H5DiffCount.lean`: the reduction step, over arbitrary `Fintype ι`, `Fintype κ` with
@@ -972,14 +974,14 @@ a row is proved for the actual operator.
       Ticked by the formalize task 2026-11-14: STATUS PASS 711/711 at 138418a, all G36 theorems in
       `H5DiffAudit.lean` verified (`z_diffCount`, `self_diff_bound`, `diffWitness_nonempty`,
       `double_diffCount`, `double_trueCount_fails`, `diff_not_counts`).
-- [x] G37. Same file as G36: the difference row is not the target in disguise and is where (7.29) now sits.
+- [x] G37. Same file as G36: the difference row is not the target in disguise and is where [(7.29)] now sits.
       `diff_row_not_target`: the family of G25 (`nA L = ⌈L⌉₊` true eigenvalues at 0, `nB = 0`, φ = arctan,
       `E L = ⌈L⌉₊ * arctan (0 - L)`, `Emod = 0`) satisfies `diffCount` with `e12 = 0` (reuse G25's
       `ceil_trueCount` / `const_sum_fin`) while `H5bTarget E Emod` fails (|E| ≥ (π/4) L for L ≥ 1; η = 1/2 as in
       G25's `ceil_trueSide_fails`). Also `diff_rows_E_free`: every field of `H5bDiffInputs` other than
       `diffCount` is a `Prop` on `D`, `P` and the rates only (state it as G33 did: those rows hold for the
       witness data while `H5bTarget` fails for E = 2L, Emod = 0). F table text: after G35, all E-dependent
-      content of H5b is the one row `diffCount`, i.e. (7.29) for the test `φ (· - L)` with `J` removed; that row
+      content of H5b is the one row `diffCount`, i.e. [(7.29)] for the test `φ (· - L)` with `J` removed; that row
       is open for the actual operator. Theorem names: `diff_row_not_target`, `diff_rows_E_free`.
       Written by the formalize task 2026-11-14 in `SteklovAudit/H5DiffAudit.lean` (uncompiled at push):
       helpers `ceil_diffCount` (G25 family, empty model, `e12 = 0`), `ceil_not_target` (η = 1/2);
@@ -1032,7 +1034,7 @@ claims a row is proved for the actual operator.
       `h5b_of_smoothed : H5bTarget W.Esm W.Emodsm`, plus `diffCount_iff_ident`: for any `E`, `Emod`, the
       difference row with rate `e` is the same statement as `|(E - W.Esm) - (Emod - W.Emodsm)| ≤ e` (`ring_nf` or
       `congr 1; ring`). Docstring: if the paper's `E`, `Emod` are the smoothed counts of the same coupled spectra,
-      (7.29) needs only the E-free rows; this does not prove those rows. Theorem names: `smoothed_diffCount`,
+      [(7.29)] needs only the E-free rows; this does not prove those rows. Theorem names: `smoothed_diffCount`,
       `h5b_of_smoothed`, `diffCount_iff_ident`.
       Written by the formalize task 2026-11-14 in `SteklovAudit/H5SmoothedIdent.lean` (uncompiled at push):
       `H5bSmoothedInputs`, defs `Esm`, `Emodsm`, `toDiff` (`e12 = 0`, `L₀ = 0`), theorems `smoothed_diffCount`,
@@ -1044,7 +1046,7 @@ claims a row is proved for the actual operator.
       mass `∑ j : Fin 0, J i j ^ 2` is `0`), any `m1` meeting `rowMiss` has `m1 ε γ L ≥ ⌈L⌉₊`, hence `m1Vanish`
       fails (η = 1/2 at `L = max L₀ 1`, `Nat.le_ceil`); `smoothed_needs_mass`: for that family the smoothed counts
       violate `H5bTarget` (G37's `ceil_not_target`) and no `H5bSmoothedInputs` with those data exists. F table text:
-      on the smoothed-identification route the open content of (7.29) is the missing-mass (completeness) rows.
+      on the smoothed-identification route the open content of [(7.29)] is the missing-mass (completeness) rows.
       Theorem names: `smoothed_rowMiss_forces`, `smoothed_needs_mass`.
       Written by the formalize task 2026-11-14 in `SteklovAudit/H5SmoothedAudit.lean` (uncompiled at push):
       `smCeilD` (the G25 family as `Data (Fin ⌈L⌉₊) (Fin 0)`), `smCeil_rowMass` (missing row mass `= ⌈L⌉₊`),
@@ -1055,7 +1057,7 @@ claims a row is proved for the actual operator.
       `smoothed_rowMiss_forces`, `smCeil_E`, `smCeil_Emod`, `smCeil_not_target`, `smoothed_needs_mass` verified.
 
 G42–G45 written by the formalize task on 2026-11-14 (after G41 was ticked). G40–G41 put the open content of
-(7.29), on the smoothed-identification route, in the E-free rows of `H5bSmoothedInputs`, chiefly missing mass.
+[(7.29)], on the smoothed-identification route, in the E-free rows of `H5bSmoothedInputs`, chiefly missing mass.
 G42 checks that structure is non-vacuous and is implied by the G35 form; G43 replaces its missing-mass rows by
 the weaker high-mass rows (G38 shape); G44 reduces the missing-mass rows to row/column normalization of `J`
 (completeness in spectral coordinates); G45 shows the column row carries content of its own. None claims a row
@@ -1181,7 +1183,7 @@ G50–G53 written by the formalize task on 2026-11-15 (after G49 was ticked). De
 over all real `L`, but `H5bTarget` only concerns large `L`. G48's `rowNorm_count_neg_one` shows the count row
 at `L = -1` forces an empty true truncation there, a constraint with no paper content. G50–G53 replace
 `H5bSmoothedInputs` by a strictly weaker form whose E-free rows are required only for `1 ≤ L` (the paper's
-range), prove it still gives (7.29) for the smoothed counts, and prove it is strictly weaker. None claims a
+range), prove it still gives [(7.29)] for the smoothed counts, and prove it is strictly weaker. None claims a
 row is proved for the actual operator.
 
 - [x] G50. `SteklovAudit/H5Reindex.lean` (reduction step G51 needs): `def Data.reindex (D : Data ι κ)
@@ -1441,7 +1443,7 @@ G66–G70 written by the formalize task on 2026-11-16 (after G65 was ticked). Ta
 τ(M), σ(M) → 0". In `H5bLowLInputs` (G62) the tail bound `tail : hs2 (mask (hiE (D ε γ L) M) (D ε γ L).K) ≤ τ ε γ M`
 must hold for every `L` (including `L < 1` and every bounded range of `L`), and the high term of
 `cumulative_transfer_bound` is `Λ0 · √(τ · mHi)` with `mHi = Cm (1 + L)²` fixed by `pde.mass`. Only large `L`
-matters for (7.29). G66–G70 let the tail depend on `L` with eventual vanishing, check that this is no stronger and
+matters for [(7.29)]. G66–G70 let the tail depend on `L` with eventual vanishing, check that this is no stronger and
 strictly weaker, then keep the high-energy mass as its own bound (the mirror of G62). None claims a row is proved for
 the actual operator.
 
@@ -1609,7 +1611,7 @@ operator.
       ≤ η * L` (`Msel = id`, `L₀ = 0`, `if_pos le_rfl`, `positivity`); `const_fails : ¬ ∃ M L₀ : ℝ, ∀ L, L₀ ≤ L → late M
       L ≤ 1 / 2 * L` (take `L = max L₀ (M + 1) ` and also `L ≥ 1`: use `max (max L₀ (M + 1)) 1`, `if_neg`, `linarith`).
       Theorem names: `ofJoint_τ`, `ofJoint_target`, `sel_holds`, `const_fails`, `sel_strictly_weaker`. F table text:
-      the split energy in (7.29) may be chosen as a function of `L`.
+      the split energy in [(7.29)] may be chosen as a function of `L`.
       Written by the formalize task 2026-11-18 in `SteklovAudit/H5JointSelAudit.lean` (uncompiled at push,
       commit 0f789c1): defs `ofJoint`, `late`; theorems `ofJoint_τ`, `ofJoint_target`, `sel_holds`,
       `const_fails`, `sel_strictly_weaker`. Next run: tick if STATUS shows it compiled.
@@ -1678,7 +1680,7 @@ Items G83–G86 written by the formalize task on 2026-11-18 (no unchecked item w
       from `H5SelDirect.lean`) without `Cm`, `Ck`, `hCm`, `pde`. `h5b_of_selMinInputs : H5bTarget E Emod` (the proof
       of `h5b_of_selDirectInputs` verbatim; it never uses those fields). `noncomputable def forgetPde :
       H5bSelDirectInputs E Emod → H5bSelMinInputs E Emod` (fields copied) and `forgetPde_target`. Theorem names:
-      `h5b_of_selMinInputs`, `forgetPde_target`. F table text: in the direct form the rows (2.2) and Lemma 7.1′
+      `h5b_of_selMinInputs`, `forgetPde_target`. F table text: in the direct form the rows [(2.2)] and Lemma 7.1′
       (`PDEInputs.mass`, `.defect`) are not separate inputs; they matter only as a means of proving `directVanish`.
       Written by the formalize task 2026-11-18 in `SteklovAudit/H5SelMin.lean` (uncompiled at push,
       commit 2e8988f): structure `H5bSelMinInputs`; def `forgetPde`; theorems `h5b_of_selMinInputs`,
@@ -1691,7 +1693,7 @@ Items G83–G86 written by the formalize task on 2026-11-18 (no unchecked item w
       `F = 0`, `disc = 0`, `Λ0 = lam = 0`, `Msel = fun _ => 0`, `L₀ = 0` (`directVanish`: `K = 0`, so every `hs2` of a
       masked `K` is 0; `simp [hs2, mask, Data.K]`). `bigD_not_pde : ∀ Cm Ck : ℝ, ¬ PDEInputs (bigD |Cm|) |Cm| Cm Ck`
       (`hs2 J = (1 + |Cm|) ^ 4 > Cm * (1 + |Cm|) ^ 2`; `nlinarith [abs_nonneg Cm, le_abs_self Cm]`). Theorem names:
-      `bigD_selMin`, `bigD_not_pde`. F table text: an instance of the G83 rows whose overlap mass violates (2.2) at
+      `bigD_selMin`, `bigD_not_pde`. F table text: an instance of the G83 rows whose overlap mass violates [(2.2)] at
       every constant.
       Written by the formalize task 2026-11-18 in `SteklovAudit/H5SelMinStrict.lean` (uncompiled at push,
       commit 529d782): defs `bigD`, `bigD_selMin`; theorems `bigD_K`, `bigD_selMin_target`, `hs2_bigD_J`,
@@ -1755,7 +1757,7 @@ Items G87–G90 written by the formalize task on 2026-11-18 (no unchecked item w
       Next run: tick if STATUS shows it compiled.
       Ticked by the interactive session 2026-11-21: STATUS PASS 974/974 at 41473f6, all three
       `H5GlobalLipStrict` theorems verified.
-- [x] G89. `SteklovAudit/H5GlobalVanishNeeded.lean` (imports `SteklovAudit.H5GlobalLip`): the rows (2.2) and
+- [x] G89. `SteklovAudit/H5GlobalVanishNeeded.lean` (imports `SteklovAudit.H5GlobalLip`): the rows [(2.2)] and
       Lemma 7.1′ do not give `globalVanish`. `pdeD (L : ℝ) : Data (Fin 1) (Fin 1)` with `a = 1`, `b = 0`,
       `J _ _ = 1 + L` (so `K _ _ = 1 + L`). `pdeD_pde : ∀ L, PDEInputs (pdeD L) L 1 1` (both fields: `simp [hs2, pdeD,
       Data.K]`). `pdeD_prod : Real.sqrt (hs2 (pdeD L).K * hs2 (pdeD L).J) = (1 + L) ^ 2` (`Real.sqrt_eq_iff_mul_self_eq`
@@ -1777,7 +1779,7 @@ Items G87–G90 written by the formalize task on 2026-11-18 (no unchecked item w
       m * L) (hk0 : 0 ≤ k) (hj0 : 0 ≤ j) (hd : d ≤ t ^ 2) (ht : 0 ≤ t) (hm : 0 ≤ m) : Λ * √(k * j) ≤ Λ * (t * √m * L)` for
       `0 ≤ Λ` (`Real.sqrt_le_sqrt` to `√((t * √m * L) ^ 2)`, `Real.sqrt_sq`, `Real.sq_sqrt hm`, `nlinarith`).
       `noncomputable def toGlobalLip` (for `η`: apply `δVanish` with `(η / ((Λ ε γ + 1) * (√(m ε γ) + 1))) ^ 2`, take
-      `max 1 L₀`); `h5b_of_globalLipRows`. Docstring: `massLin` is (2.2) at the scale `L` rather than `(1 + L)²` and
+      `max 1 L₀`); `h5b_of_globalLipRows`. Docstring: `massLin` is [(2.2)] at the scale `L` rather than `(1 + L)²` and
       `defectLin` is an `o(L)` Hilbert–Schmidt defect; whether the paper supplies either at this scale is open (Josiah
       to say); both are named hypotheses, proved for no operator. Theorem names: `sqrt_lin_prod`,
       `h5b_of_globalLipRows`.
@@ -2105,7 +2107,7 @@ for the Steklov operator; the operator's cutoff data is not defined.
       `sumLittleO_of_dataRows R` and the target at `η / 2` give `cutoffVanish` by the triangle inequality as in
       `pinned_sum_littleO` (`abs_le`, `linarith`), then `pinned_iff_dataRows_core`). Theorem names:
       `cutoffVanish_of_target`, `pinned_iff_target_of_dataRows`. F table text: once the data rows hold, the remaining
-      row carries exactly the content of (7.29); all non-trivial content of the pinned form is in the data rows and
+      row carries exactly the content of [(7.29)]; all non-trivial content of the pinned form is in the data rows and
       in the choice of `D₀` (the paper's cutoff data, which is open).
 - [x] G111. `SteklovAudit/H5PinnedPtsLip.lean` (imports `SteklovAudit.H5PinnedDataRows`): the Lipschitz row weakened to
       the pinned spectral points. `structure H5bPinnedPtsRows (nA nB D₀ F₀)` = `H5bPinnedDataRows` with `lip`
@@ -2133,7 +2135,7 @@ PASS, 1121 of 1121 theorems with standard axioms only, including every declarati
 Foundations declarations named in G118. G119 landed with different theorem names than specified (`boundary_mass`,
 `green_pair`, `residual_orthogonal`, `residual_energy`, `cutoff_tail_moment`, scaled by 12); same identities. Module
 layout differs from the spec where noted in each file (G113/G114 bundle the certificates in `Cert`). Open: estimates
-(i) and (ii) of G116, Parseval for the probes, and gaps (7.2), (7.29), (7.38)/(7.45), (9.1).
+(i) and (ii) of G116, Parseval for the probes, and gaps [(7.2)], [(7.29)], [(7.38)]/[(7.45)], [(9.1)].
 
 Items G113–G117 added by Josiah's interactive session on 2026-11-22. They take the
 finite-sum certificate of `docs/affine-dtn-cutoff.md` §3 (the centered cutoff estimate) to a countable eigenbasis, then
@@ -2217,7 +2219,7 @@ theorems, so the doc needs no edit). Next unchecked A–G item: G109.
       (i) `Lip(F_L)·E_L/(L − μ*(L)) = o(L)`, where `E_L` is the summed squared defect of the edge family;
       (ii) the remaining geometric question: how closely the truncated probe trace `Sle_L L` approximates the
       localized tetrahedron–wedge discrepancy `E − E_mod` (needed: to `o(L)`).
-      Docstring must say that this proves neither, and does not close (7.29) or H5.
+      Docstring must say that this proves neither, and does not close [(7.29)] or H5.
 - [x] G117. `SteklovAudit/H5CutoffAffineInstance.lean` (imports `SteklovAudit.AffineCutoffTail`,
       `SteklovAudit.H5CutoffInterface`): the affine calculation as an exact test case of estimate (i). For a constant
       family (`mu`, `w`, `F` independent of `L`, `E L = 16/a²`, `muStar L = μaff`, `Lip L = Lf`), take the Parseval
@@ -2285,7 +2287,7 @@ theorems, so the doc needs no edit). Next unchecked A–G item: G109.
       sums with boundary integrals. Both are paper arguments, not proved here. The DtN operator is not defined.
       After this compiles, check that the doc's "Verification and provenance" paragraph matches the theorem names; edit
       the doc only if it names theorems the file lacks.
-- [x] G120. Strengthen `SteklovAudit/CumulativeBudget.lean` before anything cites it for (7.29); do this right after G118.
+- [x] G120. Strengthen `SteklovAudit/CumulativeBudget.lean` before anything cites it for [(7.29)]; do this right after G118.
       The current `tail_over_M_is_o` proves only `(C / L) * L → C`, which is not an `o(L)` statement. Add, in the same
       file:
       `tail_littleO_of_cutoff_bound (r : ℝ → ℝ) (C : ℝ) (hC : 0 ≤ C)
@@ -2302,7 +2304,7 @@ theorems, so the doc needs no edit). Next unchecked A–G item: G109.
       docstring may claim more than that. Keep all three old names, since other files may import them.
       Theorem names: `tail_littleO_of_cutoff_bound`, `tail_eta_form`, `order_of_limits_matters`.
       F table text: an error bounded by `C·L/M` for every fixed `M`, with `C` uniform in `M`, is `o(L)`. This is the
-      abstract step from the fixed-`M` (7.29) bound. The operator estimate giving `|r L| ≤ C L / M` remains open.
+      abstract step from the fixed-`M` [(7.29)] bound. The operator estimate giving `|r L| ≤ C L / M` remains open.
 
 Items G122–G127 added on 2026-11-22 from Josiah's review package `SteklovNextProofs` (interactive session). The review's point: G109–G112 tidy the pinned-row interfaces but would not establish any DtN data,
 while these items replace assumed spectral sums by derivations and expose a missing condition in the H5 cutoff route.
@@ -2383,7 +2385,7 @@ theorems are verified, and if one failed, fix it minimally from the compiler mes
 
 Items G128–G132 written by the formalize task on 2026-11-22 (requested by Josiah in an interactive session), after
 G122–G127. They split the "later directions" below into one-run steps and attack the open row (iii) of G122. None of
-them constructs the DtN operator or proves H1–H6, (7.29) or Theorem 1.3 / 11.1.
+them constructs the DtN operator or proves H1–H6, [(7.29)] or [Theorem 1.3] / [11.1].
 
 - [x] G128. `SteklovAudit/H5CutoffSplitTerminal.lean` (imports `SteklovAudit.H5CutoffTerminal`,
       `SteklovAudit.CumulativeBudgetSplit`): replace row (iii) `FullTraceSmall` by the split input. Named hypothesis
@@ -2436,14 +2438,14 @@ them constructs the DtN operator or proves H1–H6, (7.29) or Theorem 1.3 / 11.1
       (zero weights are allowed), `S_zero`, `fullTraceSmall_zero`, `ratio_small`, `not_littleO_idD`, `traceMatches_fails`,
       `fullTraceSmall_not_target`.
 - [x] G133. `SteklovAudit/CumulativeBudgetQuantifiers.lean` (imports `SteklovAudit.CumulativeBudget`,
-      `SteklovAudit.CumulativeBudgetSplit`): close the remaining quantifier / order-of-limits forms of the (7.29) budget
+      `SteklovAudit.CumulativeBudgetSplit`): close the remaining quantifier / order-of-limits forms of the [(7.29)] budget
       (table row "Abstract cumulative budget refinement"). Theorems: `littleO_of_approx`, `approx_of_littleO`,
       `approx_iff` (`r = o(L)` iff every `δ > 0` has an `o(L)` approximant `m` with `|r − m| ≤ δ L` eventually);
       `littleO_of_split_rate` (tail `c(M) L` with `c(M) → 0` suffices; `C/M` uniform is a special case);
       `littleO_of_split_nat` (integer cutoffs `M ≥ 1` suffice); `littleO_of_window_defect`,
       `littleO_of_window_defect'` (for every window `T > 0`, `|r L| ≤ C L / T + K T L ε(1/L)` with `C, K ≥ 0` uniform
       and `ε(h) → 0` gives `o(L)`: the shape after G129/G130); `window_needs_vanishing` (`ε ≡ 1`, `r = id`: the
-      vanishing of `ε` cannot be dropped). F table text: every order-of-limits step of (7.29) is closed at the scalar
+      vanishing of `ε` cannot be dropped). F table text: every order-of-limits step of [(7.29)] is closed at the scalar
       level; the uniform tails `C L / M`, `C L / T` and the HS defect `ε(h) → 0` for the actual operator stay open.
       Written by an interactive session 2026-11-22 (commit d4f634b, uncompiled at push; Josiah said "go ahead" on this row).
       Next run: tick if STATUS shows its 8 theorems verified; if it failed, fix it minimally from the compiler messages.
@@ -2451,7 +2453,7 @@ them constructs the DtN operator or proves H1–H6, (7.29) or Theorem 1.3 / 11.1
 
 Items G134–G137 written by the formalize task on 2026-11-22 (requested by Josiah in an interactive session). They connect
 G129/G130 to G133 and restate rows (i) and (iii) of the H5 cutoff route as weaker named inputs. None of them constructs
-the DtN operator or proves H1–H6, (7.29) or Theorem 1.3 / 11.1.
+the DtN operator or proves H1–H6, [(7.29)] or [Theorem 1.3] / [11.1].
 
 - [x] G134. `SteklovAudit/DuhamelWindow.lean` (imports `SteklovAudit.DuhamelSpectral`, `SteklovAudit.FourierOneOverT`):
       chain G129 into G130 for finite spectral data `J lam mu`. Define `hsDiff t := √(∑ i j, ‖J i j‖² ‖e^{−itλ_i} −
@@ -2462,7 +2464,7 @@ the DtN operator or proves H1–H6, (7.29) or Theorem 1.3 / 11.1.
       Written by the formalize task 2026-11-22 (uncompiled at push): `hsDiff`, `hsDefect`, `hsDiff_nonneg`,
       `hsDefect_nonneg`, `hsDiff_le`, `window_hsDiff_le`, `hsDiff_zero`, `hsDiff_eq_zero_of_defect`, `hsDefect_example`.
       Next run: tick if STATUS shows it compiled. Note: the earlier commit 5f07cf2 labelled "G134" added
-      `SteklovAudit/ModelEdgeLawReduction.lean` (scalar reductions behind (7.38)/(7.45)); it is not this item. It compiled
+      `SteklovAudit/ModelEdgeLawReduction.lean` (scalar reductions behind [(7.38)]/[(7.45)]); it is not this item. It compiled
       after the fixes 49864a0/59e06b5 (CI run #531: 1249/1249 verified at 59e06b5).
       Ticked 2026-11-22: all 7 `DuhamelWindow` theorems verified at ec4e551 (1256/1256) after the fix that passes
       `|hsDiff t| ≤ |t| hsDefect` (via `hsDiff_nonneg`) to `fourier_cancel_inv`.
@@ -2508,7 +2510,7 @@ below.
 Items G138–G142 added by Josiah's interactive session on 2026-11-23. They split the "later directions" above into
 one-run steps. Everything stays finite-dimensional: the operators are matrices given with their diagonalizations,
 and the Steklov / DtN operator, its domain and its eigenbasis remain named hypotheses. Each file states in its
-docstring what it does NOT prove, and none claims (7.29), H5 or Theorem 1.3 / 11.1.
+docstring what it does NOT prove, and none claims [(7.29)], H5 or [Theorem 1.3] / [11.1].
 
 - [x] G138. `SteklovAudit/HSBasisIndependence.lean` (imports Mathlib only): the HS norm does not depend on the
       orthonormal basis. For `M : Matrix (Fin m) (Fin n) ℂ` put `hsSq M := ∑ i, ∑ j, ‖M i j‖ ^ 2`. Theorems:
@@ -2594,8 +2596,8 @@ Items G143–G145 written by the formalize task on 2026-11-23 (no unchecked A–
 items below belong to the separate foundations task). Rows served, from Josiah's priority table: G143 and G144 serve
 row 2 (affine Parseval discharge: the spectral-theorem passage and a non-vacuity check of `BoundaryIdentification`);
 G145 serves row 3 (abstract cumulative budget refinement) as a one-run reduction toward row 5 (localized HS defect).
-Everything is finite-dimensional or scalar. None of them constructs the DtN operator or proves H1–H6, (7.29) or
-Theorem 1.3 / 11.1.
+Everything is finite-dimensional or scalar. None of them constructs the DtN operator or proves H1–H6, [(7.29)] or
+[Theorem 1.3] / [11.1].
 
 - [x] G143. `SteklovAudit/AffineSpectralPassageFin.lean` (imports `SteklovAudit.AffineParsevalDischarge`): the
       finite-dimensional spectral-theorem passage for `AffineOperatorPre` (row 2). For a finite-dimensional real
@@ -2655,9 +2657,9 @@ Theorem 1.3 / 11.1.
 Items G146–G149 written by the formalize task on 2026-11-23 (no unchecked A–G item was left after G145; the F3.1–F5.3
 items below belong to the separate foundations task). Rows served, from Josiah's priority table: G146 and G147 serve
 row 3 (abstract cumulative budget refinement; one-run reductions toward row 5); G148 and G149 serve row 4 (model edge
-law reductions for (7.38)/(7.45), scalar form, no continuum operator). Everything is scalar or finite-dimensional, every
-analytic input is a named hypothesis, and none of them proves Lemma 7.1′, (7.29), (7.38)/(7.45), H1–H6 or
-Theorem 1.3 / 11.1 for the actual operator.
+law reductions for [(7.38)]/[(7.45)], scalar form, no continuum operator). Everything is scalar or finite-dimensional, every
+analytic input is a named hypothesis, and none of them proves Lemma 7.1′, [(7.29)], [(7.38)]/[(7.45)], H1–H6 or
+[Theorem 1.3] / [11.1] for the actual operator.
 
 - [x] G146. `SteklovAudit/WindowLocalMassBounded.lean` (imports `SteklovAudit.CumulativeBudgetQuantifiers`): with
       `O(h⁻¹)` local mass, the window route needs only a BOUNDED HS defect (row 3, a strictly weaker input than the
@@ -2697,7 +2699,7 @@ Theorem 1.3 / 11.1 for the actual operator.
       Ticked 2026-11-23 by the formalize task: STATUS PASS 1346/1346 at 69d22ed lists all 13 theorems of
       `GrowthInputsWitness` as verified (standard axioms only).
 - [x] G148. `SteklovAudit/ModelEdgeLawGammaFamily.lean` (imports `SteklovAudit.CumulativeBudgetQuantifiers`): the
-      `γ`-order of limits behind (11.3)/(7.38) (row 4). Theorems: `edge_law_of_gamma_family` (`N main : ℝ → ℝ`,
+      `γ`-order of limits behind [(11.3)]/[(7.38)] (row 4). Theorems: `edge_law_of_gamma_family` (`N main : ℝ → ℝ`,
       `0 ≤ C`; if for every `γ > 0` there is `r` with `r = o(L)` in `η`-form and eventually
       `|N L - main L - r L| ≤ C * γ * L`, then `N - main = o(L)` in `η`-form; via `littleO_of_split_rate` with
       `c M := C / M` and `γ := 1 / M`, `Tendsto (fun M => C / M) atTop (nhds 0)` from
@@ -2713,7 +2715,7 @@ Theorem 1.3 / 11.1 for the actual operator.
       Ticked 2026-11-23 by the formalize task: STATUS PASS 1350/1350 at 5107d3c lists all 4 theorems of
       `ModelEdgeLawGammaFamily` as verified (standard axioms only).
 - [x] G149. `SteklovAudit/ModelEdgeLawSixEdges.lean` (imports Mathlib only): the passage from the per-edge law to
-      the tetrahedron count in (7.45) (row 4), scalar form. Theorems: `finset_sum_littleO` (a `Finset` sum of
+      the tetrahedron count in [(7.45)] (row 4), scalar form. Theorems: `finset_sum_littleO` (a `Finset` sum of
       `η`-form `o(L)` functions is `o(L)`; induction on the finset with `Finset.sum_insert`, splitting `η` as
       `η / (s.card + 1)` or by `Filter.eventually_all_finset`), `six_edge_law` (for `e : Fin 6`, if each
       `N e L - (A e * L ^ 2 + c e * L)` is `o(L)`, then `∑ e, N e L - ((∑ e, A e) * L ^ 2 + (∑ e, c e) * L)` is `o(L)`;
@@ -2729,11 +2731,11 @@ Theorem 1.3 / 11.1 for the actual operator.
 
 Items G150–G153 written by the formalize task on 2026-11-23 (no unchecked A–G item was left after G149; the F3.1–F5.3
 items below belong to the separate foundations task). Rows served, from Josiah's priority table: G150 serves row 3
-(abstract cumulative budget: the quantifier order of (7.29)); G151–G153 serve row 4 (model edge law reductions: the
-tetrahedron assembly of (7.45) with the collar overlap and the `γ`-cutoff as named hypotheses, and a non-vacuity
+(abstract cumulative budget: the quantifier order of [(7.29)]); G151–G153 serve row 4 (model edge law reductions: the
+tetrahedron assembly of [(7.45)] with the collar overlap and the `γ`-cutoff as named hypotheses, and a non-vacuity
 check). Rows 1 and 2 have no open one-run items (G122–G127 and G143/G144 are ticked). Everything is scalar, every
-analytic input is a named hypothesis, and none of them proves Lemma 7.1′, (7.29), (7.38)/(7.45), H1–H6 or
-Theorem 1.3 / 11.1 for the actual operator.
+analytic input is a named hypothesis, and none of them proves Lemma 7.1′, [(7.29)], [(7.38)]/[(7.45)], H1–H6 or
+[Theorem 1.3] / [11.1] for the actual operator.
 
 - [x] G150. `SteklovAudit/H5bQuantifierOrder.lean` (imports `SteklovAudit.H5Compare`): `H5bTarget` is NOT uniform in
       `γ`, so the `γ → 0` limit must go through an explicit `C γ L` cutoff bound (G148), not through `H5bTarget` alone
@@ -2753,7 +2755,7 @@ Theorem 1.3 / 11.1 for the actual operator.
       `H5bQuantifierOrder` as verified (standard axioms only).
 - [x] G151. `SteklovAudit/TetraEdgeLawOverlap.lean` (imports `SteklovAudit.ModelEdgeLawSixEdges`,
       `SteklovAudit.ModelEdgeLawGammaFamily`): the tetrahedron edge law from six edge laws plus a collar-overlap error
-      that shrinks with the collar parameter (row 4, (7.45)). Theorems: `tetra_edge_law_of_overlap` (`N face : ℝ → ℝ`,
+      that shrinks with the collar parameter (row 4, [(7.45)]). Theorems: `tetra_edge_law_of_overlap` (`N face : ℝ → ℝ`,
       `A c : Fin 6 → ℝ`, `0 ≤ C`; if for every `ε > 0` there are `Ne : Fin 6 → ℝ → ℝ` satisfying the six per-edge laws of
       `six_edge_law` with these `A c` and eventually `|N L - face L - ∑ e, Ne e L| ≤ C * ε * L`, then
       `N L - face L - ((∑ e, A e) * L ^ 2 + (∑ e, c e) * L)` is `o(L)` in `η`-form; proof: `six_edge_law` gives
@@ -2769,7 +2771,7 @@ Theorem 1.3 / 11.1 for the actual operator.
       Ticked 2026-11-24 by the formalize task: STATUS PASS 1359/1359 at 9630a3f lists both theorems of
       `TetraEdgeLawOverlap` as verified (standard axioms only).
 - [x] G152. `SteklovAudit/ModelEdgeLawGammaFree.lean` (imports `SteklovAudit.ModelEdgeLawReduction`,
-      `SteklovAudit.ModelEdgeLawGammaFamily`): remove `γ` from the (7.38) assembly (row 4). Read the exact statement of
+      `SteklovAudit.ModelEdgeLawGammaFamily`): remove `γ` from the [(7.38)] assembly (row 4). Read the exact statement of
       `ModelEdgeLawReduction.model_law_of_decomposition` first. Theorem `model_law_gamma_free`: if for every `γ > 0`
       the hypotheses of `model_law_of_decomposition` hold with main term `mγ` (the `θ_γ` integral, a parameter) and
       eventually `|mγ L - main L| ≤ C' * γ * L` with `C' ≥ 0` uniform in `γ`, then the wedge count minus `main` is
@@ -2811,11 +2813,11 @@ items below belong to the separate foundations task). Rows served, from Josiah's
 (model edge law reductions: the weighted-to-unweighted passage recorded as a finding in G152, and the face term added
 to the G151 assembly, each with the analytic input as a named hypothesis, plus a non-vacuity check); G157 serves row 3
 (definition check of G146's bounded-defect window route). Rows 1 and 2 have no open one-run items. Everything is
-scalar, every analytic input is a named hypothesis, and none of them proves Lemma 7.1′, (7.29), (7.38)/(7.45), H1–H6
-or Theorem 1.3 / 11.1 for the actual operator.
+scalar, every analytic input is a named hypothesis, and none of them proves Lemma 7.1′, [(7.29)], [(7.38)]/[(7.45)], H1–H6
+or [Theorem 1.3] / [11.1] for the actual operator.
 
 - [x] G154. `SteklovAudit/WeightedToUnweighted.lean` (imports `SteklovAudit.ModelEdgeLawGammaFamily`): the G152
-      finding as a named input (row 4, (7.38)). Theorems: `main_terms_agree` (if `N - m₁` and `N - m₂` are both
+      finding as a named input (row 4, [(7.38)]). Theorems: `main_terms_agree` (if `N - m₁` and `N - m₂` are both
       `o(L)` in `η`-form, then `m₁ - m₂` is `o(L)`; split `η / 2`, `filter_upwards`, `abs_sub_le`-style triangle
       inequality), and `unweighted_of_weighted` (`N main : ℝ → ℝ`, `0 ≤ C`, `0 ≤ C'`; if for every `γ > 0` there are
       `Nγ mγ` with `Nγ - mγ` `o(L)` in `η`-form, eventually `|N L - Nγ L| ≤ C * γ * L` (the named weighted-to-unweighted
@@ -2831,14 +2833,14 @@ or Theorem 1.3 / 11.1 for the actual operator.
       Ticked 2026-11-25 by the formalize task: STATUS PASS 1372/1372 at 165c063 lists all 3 theorems of
       `WeightedToUnweighted` as verified (standard axioms only).
 - [x] G155. `SteklovAudit/TetraAssemblyFace.lean` (imports `SteklovAudit.TetraEdgeLawOverlap`): add the face term to
-      the G151 assembly (row 4, (7.45) with the H6 shape as a named hypothesis). Theorem `tetra_law_of_face_and_edges`
+      the G151 assembly (row 4, [(7.45)] with the H6 shape as a named hypothesis). Theorem `tetra_law_of_face_and_edges`
       (`N face : ℝ → ℝ`, `Af Bf : ℝ`, `A c : Fin 6 → ℝ`; if `face L - (Af * L ^ 2 + Bf * L)` is `o(L)` in `η`-form (named
       face input) and `N L - face L - ((∑ e, A e) * L ^ 2 + (∑ e, c e) * L)` is `o(L)` (the conclusion shape of
       `tetra_edge_law_of_overlap`), then `N L - ((Af + ∑ e, A e) * L ^ 2 + (Bf + ∑ e, c e) * L)` is `o(L)`; split
       `η / 2`), `tetra_law_of_overlap_and_face` (the same conclusion directly from the hypotheses of
       `tetra_edge_law_of_overlap` plus the face input; read that theorem's exact statement first), and
       `tetra_law_equal_edges` (equal edges: coefficients `Af + 6 * A`, `Bf + 6 * c`; `Finset.sum_const`,
-      `Finset.card_fin`, `simp`). Docstring: the face law (Lemma 7.4 / §10.2, H6), the vertex term H4 and the overlap
+      `Finset.card_fin`, `simp`). Docstring: the face law ([Lemma 7.4] / [§10.2], H6), the vertex term H4 and the overlap
       bound are NOT proved. F table text: face plus six edges plus an `O(ε L)` overlap gives the tetrahedron two-term law.
       Written by the formalize task 2026-11-25 at 13f68ba (new file; did not exist before, uncompiled at push):
       `tetra_law_of_face_and_edges`, `tetra_law_of_overlap_and_face` (G151 composed with the face input),
@@ -2876,7 +2878,7 @@ row 3 (abstract cumulative budget: the window route with the F-table row "Locali
 strictly weaker input "local mass `o(L²)`", and a check that the weakening is strict and non-vacuous); G160 and G161
 serve row 4 (model edge law reductions: the vertex term added to the G155 assembly as a named H4-shaped input, and a
 non-vacuity check of G155). Rows 1 and 2 have no open one-run items. Everything is scalar, every analytic input is a
-named hypothesis, and none of them proves Lemma 7.1′, (2.2), (7.29), (7.38)/(7.45), (7.49), H1–H6 or Theorem 1.3 / 11.1
+named hypothesis, and none of them proves Lemma 7.1′, [(2.2)], [(7.29)], [(7.38)]/[(7.45)], [(7.49)], H1–H6 or [Theorem 1.3] / [11.1]
 for the actual operator.
 
 - [x] G158. `SteklovAudit/WindowLittleOMass.lean` (imports `SteklovAudit.WindowLocalMassBounded`; new file, checked
@@ -2912,14 +2914,14 @@ for the actual operator.
       Ticked 2026-11-25 by the formalize task: STATUS PASS 1390/1390 at a78cb51 lists all 5 theorems of
       `WindowLittleOMassWitness` as verified (standard axioms only).
 - [x] G160. `SteklovAudit/TetraAssemblyVertex.lean` (imports `SteklovAudit.TetraAssemblyFace`; new file, checked absent
-      on main 2026-11-25): add the vertex term to the G155 assembly (row 4, (7.45) with the H4 / (7.49) shape as a named
+      on main 2026-11-25): add the vertex term to the G155 assembly (row 4, [(7.45)] with the H4 / [(7.49)] shape as a named
       hypothesis). Theorems: `tetra_law_of_vertex_face_edges` (`N face vert : ℝ → ℝ`, `Af Bf : ℝ`, `A c : Fin 6 → ℝ`;
       named vertex input `hvert : ∀ η > 0, ∀ᶠ L in atTop, |vert L| ≤ η * L`; if `N - vert` satisfies the conclusion of
       `tetra_law_of_face_and_edges` then so does `N`; split `η / 2` as in G155), `tetra_law_of_overlap_face_vertex`
       (apply `TetraAssemblyFace.tetra_law_of_overlap_and_face` to `fun L => N L - vert L`; read its exact statement
       first), and `vertex_must_be_littleO` (`N = vert = fun L => L`, `face = 0`, all coefficients `0`: the edge-part
       hypothesis for `N - vert = 0` holds, but `N` does not satisfy the law, so the `o(L)` vertex input cannot be
-      dropped). Docstring: (7.49), H4, the face law H6 and the overlap bound are NOT proved. F table text: face, six
+      dropped). Docstring: [(7.49)], H4, the face law H6 and the overlap bound are NOT proved. F table text: face, six
       edges, an `O(ε L)` overlap and an `o(L)` vertex term give the tetrahedron two-term law.
       Written by the formalize task 2026-11-25 at 1b6c3cc (new file; did not exist before, uncompiled at push):
       `tetra_law_of_vertex_face_edges` (takes `N vert` only; the unused `face` argument was dropped),
@@ -2950,11 +2952,11 @@ items below belong to the separate foundations task). Rows served, from Josiah's
 G154, a non-vacuity check of that with a nonzero weighting gap, and a non-vacuity check of the G160 vertex assembly);
 G165 serves row 3 (definition check: the `o(L²)` local-mass input of G158 cannot be weakened to `O(L²)`). Rows 1 and 2
 have no open one-run items. Everything is scalar, every analytic input is a named hypothesis, and none of them proves
-Lemma 7.1′, (2.2), (7.29), (7.38)/(7.45), (7.49), H1–H6 or Theorem 1.3 / 11.1 for the actual operator.
+Lemma 7.1′, [(2.2)], [(7.29)], [(7.38)]/[(7.45)], [(7.49)], H1–H6 or [Theorem 1.3] / [11.1] for the actual operator.
 
 - [x] G162. `SteklovAudit/WeightedModelLaw.lean` (imports `SteklovAudit.ModelEdgeLawGammaFree`,
       `SteklovAudit.WeightedToUnweighted`; new file, checked absent on main 2026-11-26): the unweighted wedge law from
-      per-`γ` decompositions (7.44) of the `γ`-weighted counts (row 4, (7.38); closes the G152 finding). Theorems:
+      per-`γ` decompositions [(7.44)] of the `γ`-weighted counts (row 4, [(7.38)]; closes the G152 finding). Theorems:
       `weighted_law_of_decomp` (`ι`, `Nγ main : ℝ → ℝ`, `C' γ : ℝ`; from `GammaDecomp ι Nγ main C' γ` obtain `s Nf P G A c Q I`
       and conclude `∃ mγ : ℝ → ℝ, (∀ η > 0, ∀ᶠ L in atTop, |Nγ L - mγ L| ≤ η * L) ∧ ∀ᶠ L in atTop, |mγ L - main L| ≤ C' * γ * L`
       with `mγ L := L ^ 2 / (4 * Real.pi) * I + c * Q * L`; proof: `ModelEdgeLawReduction.model_law_of_decomposition`
@@ -2962,8 +2964,8 @@ Lemma 7.1′, (2.2), (7.29), (7.38)/(7.45), (7.49), H1–H6 or Theorem 1.3 / 11.
       `h : ∀ γ > 0, ∃ Nγ : ℝ → ℝ, GammaDecomp ι Nγ main C' γ ∧ ∀ᶠ L in atTop, |N L - Nγ L| ≤ C * γ * L`; conclusion
       `∀ η > 0, ∀ᶠ L in atTop, |N L - main L| ≤ η * L`; proof: `WeightedToUnweighted.unweighted_of_weighted` with the
       `mγ` from `weighted_law_of_decomp`). Read the exact statements of `GammaDecomp`, `model_law_of_decomposition`
-      and `unweighted_of_weighted` first. Docstring: the weighting error `|N − Nγ| ≤ C γ L`, the hypotheses of (7.44)
-      for the actual wedge operator and (7.38) are NOT proved. F table text: per-`γ` decompositions of the weighted
+      and `unweighted_of_weighted` first. Docstring: the weighting error `|N − Nγ| ≤ C γ L`, the hypotheses of [(7.44)]
+      for the actual wedge operator and [(7.38)] are NOT proved. F table text: per-`γ` decompositions of the weighted
       counts plus an `O(γ L)` weighting error give the unweighted edge law.
       Written by the formalize task 2026-11-26 at 9940d20 (new file; did not exist before, uncompiled at push):
       `weighted_law_of_decomp`, `unweighted_model_law` (both take `ι : Type*` explicitly). Next run: tick if STATUS
@@ -3039,20 +3041,20 @@ gets items once K4–K5 fix the local identification it depends on.
       shows it compiled.
 ### K-a. Ledger inputs H1–H3 from an explicit tetrahedral partition (Josiah's construction, 2026-11-26)
 
-Order set by Josiah 2026-11-26 17:20 UTC: K10b, K11b, K12, K13, then K14 (Lemma 2.1, the quadratic spectral mass
-bound (2.2)). K11 is kept directly before K12 because K12 imports `SteklovAudit.PartitionPointwise`.
+Order set by Josiah 2026-11-26 17:20 UTC: K10b, K11b, K12, K13, then K14 ([Lemma 2.1], the quadratic spectral mass
+bound [(2.2)]). K11 is kept directly before K12 because K12 imports `SteklovAudit.PartitionPointwise`.
 
 Added by the formalize task on 2026-11-26 at Josiah's request; these items come BEFORE K2–K5. H1 (trace splitting),
 H2 (area additivity) and H3 (edge length) of `MainConditional.lean` depend only on the partition and on orthonormality,
 not on propagation, so they can be proved for the actual tetrahedral geometry. Josiah's partition: a smooth profile `β`
 (`0` for `t ≤ 1`, `π/2` for `t ≥ 2`, `β t + β (3 − t) = π/2`), `c = cos β`, `s = sin β`; vertex weights
-`ζ_v = c(R_v/ε)` with the adapted radius `R_v` of (7.48); `Q_ε = ∏_v s(R_v/ε)`; along an edge `0 ≤ z ≤ a`,
+`ζ_v = c(R_v/ε)` with the adapted radius `R_v` of [(7.48)]; `Q_ε = ∏_v s(R_v/ε)`; along an edge `0 ≤ z ≤ a`,
 `q_ε(z) = s(z/ε) s((a − z)/ε)`; transverse cutoff `θ_γ(r) = c(|r|/γ)`; edge cutoff `χ_e = q_ε θ_γ` on the two incident
 faces; face cutoff `Q_ε` times the sine complements of its three edge cutoffs. Claimed (checked numerically on
 2026-11-26 for `a = 1`, `ε = 0.05`, `γ = 0.004`): `∫₀² c² = 3/2`, kept length `ℓ_kept(ε) = 6a − 18ε`, edge area
 `A_edge(ε, γ) = 18γ(a − 3ε)/(4π)`, and the pointwise identity `∑_v ζ_v² + ∑_e χ_e² + ∑_f χ_f² = 1` for `ε` and `γ/ε` small.
 Goal of the subsection: a constructor of `Thm111Inputs` whose H1–H3 fields are PROVED for this partition, leaving
-H4–H6 as the only named hypotheses (ledger 6 → 3). Nothing here touches H4–H6 or Theorem 1.3 / 11.1.
+H4–H6 as the only named hypotheses (ledger 6 → 3). Nothing here touches H4–H6 or [Theorem 1.3] / [11.1].
 
 - [x] K6. `SteklovAudit/PartitionProfile.lean` (new file, checked absent on main 2026-11-26): the profile. Def `IsProfile`;
       theorems `cos_sq_add_sin_sq_profile`, `cos_sq_reflect`, `integral_cos_sq` (`∫₀² cos(β t)² = 3/2` for continuous
@@ -3126,7 +3128,7 @@ H4–H6 as the only named hypotheses (ledger 6 → 3). Nothing here touches H4�
       `surface_area_four_faces`, `area_field_of_faces` (named hypothesis `hfaces : μ(∂T) = 4 · area(eqTriangle a)`,
       since Lean has no surface measure on `∂T`; namespace `SteklovAudit.PartitionSurfaceArea`). Next run: tick if
       STATUS shows it compiled.
-- [ ] K11b. `SteklovAudit/PartitionAdaptedRadius.lean` (imports `SteklovAudit.PartitionProfile`; new file) (the radius of (7.48)):
+- [ ] K11b. `SteklovAudit/PartitionAdaptedRadius.lean` (imports `SteklovAudit.PartitionProfile`; new file) (the radius of [(7.48)]):
       the edge cutoff is exactly `q_ε(z) θ_γ(r)` only if the vertex radius equals the longitudinal coordinate `z` on the
       edge strips; the Euclidean distance `√(z² + r²)` does not. Theorems: structure `AdaptedRadius` (on a face, in
       edge coordinates `(z, r)`: `R = z` on the strip `|r| ≤ 2γ`, `0 ≤ z ≤ 2ε`, and `c |x − v| ≤ R` elsewhere, `c > 0`);
@@ -3146,17 +3148,17 @@ H4–H6 as the only named hypotheses (ledger 6 → 3). Nothing here touches H4�
       whose `splitting`, `area` and `length` fields are filled by K9, K10 and K7 for this partition, taking only the
       H4–H6 inputs as arguments. Report the ledger as 3 named hypotheses for this partition. Do not change
       `MainConditional.lean` or the audit script.
-- [-] K14. Lemma 2.1 (local cumulative spectral mass), the paper's (2.2): `Tr(1_F 1_[0,L](Λ_a) 1_F) ≤ C(1+L)²|F|` for
+- [-] K14. [Lemma 2.1] (local cumulative spectral mass), the paper's [(2.2)]: `Tr(1_F 1_[0,L](Λ_a) 1_F) ≤ C(1+L)²|F|` for
       every measurable boundary set `F` (split 2026-11-26 into K14a–K14c; tick those, not this line). This is the
-      quadratic mass route that matches the fixed relative band `Z_h = ψ(hB)χ` of (7.29), on which the localized mass is
+      quadratic mass route that matches the fixed relative band `Z_h = ψ(hB)χ` of [(7.29)], on which the localized mass is
       genuinely `Θ(L²)` (Josiah, 2026-11-26); it is NOT an `o(L²)`, `O(L)`, fixed-width-window or shrinking-collar
-      route. Paper proof (§2): the trace Sobolev and boundary Poincaré inequalities give the Nash inequality
+      route. Paper proof ([§2]): the trace Sobolev and boundary Poincaré inequalities give the Nash inequality
       `‖f‖₂³ ≤ C‖f‖₁(𝔞[f] + ‖f‖₂²)`; the form is Markovian; the Nash differential inequality gives
       `‖e^{-t(Λ+1)}‖_{1→2} ≤ C t⁻¹`, duality and composition give `‖·‖_{1→∞} ≤ C t⁻²`, so the heat diagonal is
       `≤ C t⁻²` for `0 < t ≤ 1`; then `1_[0,L](Λ) ≤ e·e^{-Λ/L}` for `L ≥ 1` and integration over `F`. The trace
       Sobolev inequality on the Lipschitz boundary and the Markov property of the form stay named hypotheses
-      (see "Not attempted here"); no item below proves (2.2) for the actual operator, which Lean does not have.
-- [ ] K14a. `SteklovAudit/SpectralMassHeat.lean` (new file; check absent on main) (Lemma 2.1, last step: heat
+      (see "Not attempted here"); no item below proves [(2.2)] for the actual operator, which Lean does not have.
+- [ ] K14a. `SteklovAudit/SpectralMassHeat.lean` (new file; check absent on main) ([Lemma 2.1], last step: heat
       diagonal to quadratic mass, for ANY spectral data). Data: a measure space `(X, μ)`, `s : Finset ι`, eigenvalues
       `lam : ι → ℝ` with `0 ≤ lam k`, real eigenfunctions `φ : ι → X → ℝ`. Theorems: `one_le_exp_heat` (`0 ≤ λ ≤ L`,
       `0 < L` give `1 ≤ exp 1 * exp (-λ / L)`); `spectral_diag_le_heat` (pointwise
@@ -3167,15 +3169,15 @@ H4–H6 as the only named hypotheses (ledger 6 → 3). Nothing here touches H4�
       `∑ k ∈ s.filter (lam · ≤ L), ∫ x in F, φ k x ^ 2 ∂μ ≤ exp 1 * C * L ^ 2 * (μ F).toReal`, with `t = 1/L`); and
       `spectral_mass_quadratic` (for all `L ≥ 0`: `≤ exp 1 * C * (1 + L) ^ 2 * (μ F).toReal`, using `L = 1` and
       monotonicity of the filter for `L < 1`). The bound is uniform in `s`, so it applies to every finite truncation
-      of an eigenbasis. Docstring: the heat-diagonal bound is a named hypothesis; (2.2) for the actual operator is not
+      of an eigenbasis. Docstring: the heat-diagonal bound is a named hypothesis; [(2.2)] for the actual operator is not
       proved.
-- [ ] K14b. `SteklovAudit/NashHeatDecay.lean` (new file; check absent on main) (Lemma 2.1, Nash step, finite spectral
+- [ ] K14b. `SteklovAudit/NashHeatDecay.lean` (new file; check absent on main) ([Lemma 2.1], Nash step, finite spectral
       data): for `f = ∑ c_k φ_k` with `u(t) = ∑ e^{-2tλ_k} c_k²`, the Nash inequality for the evolved functions as a
       named hypothesis (`u ^ (3/2) ≤ C · ‖e^{-tΛ}f‖₁ · (-u'/2 + u)`, with `‖e^{-tΛ}f‖₁ ≤ ‖f‖₁` from the Markov property,
       also named) gives `u(t) ≤ C' t⁻² ‖f‖₁²` for `0 < t ≤ 1` (the Nash differential inequality: compare
       `d/dt u^{-1/2}` and integrate). Prove the scalar ODE comparison first (a real function `u > 0`, differentiable,
       with `u ^ (3/2) ≤ A · (-u' + 2u)` on `(0, 1]` satisfies `u t ≤ C(A) / t ^ 2`); split K14b1/K14b2 if needed.
-- [ ] K14c. `SteklovAudit/HeatDiagonalDuality.lean` (new file; check absent on main) (Lemma 2.1, duality step): from
+- [ ] K14c. `SteklovAudit/HeatDiagonalDuality.lean` (new file; check absent on main) ([Lemma 2.1], duality step): from
       an `L¹ → L²` bound `‖e^{-tΛ}f‖₂ ≤ B(t)‖f‖₁` (named, the output of K14b) derive the `HeatDiagonalBound` of K14a
       with `C = B(t/2)² · t²`, via `∑ e^{-2tλ_k} φ_k(x)² = ‖∑ e^{-tλ_k} φ_k(x) φ_k‖₂²` (orthonormality) and the
       `L² → L^∞` dual bound. If the pointwise (a.e. `x`) step needs approximate identities that do not fit one run,
@@ -3228,6 +3230,7 @@ Mathlib, whose docstring states exactly what is proved and what is not. These ar
 finite-dimensional models, not the paper's operator: none of them proves the main theorem or any of `[H1]`–`[H6]`.
 
 - [x] F1.1 1D trace inequality: |f(0)|² ≤ 2∫₀¹(|f|²+|f'|²) for f ∈ C¹[0,1] — file SteklovAudit/Foundations/Trace1D.lean
+      Paper: trace Sobolev step in the proof of [Lemma 2.1], [(2.3)].
       Attempted twice 2026-11-21 (9891351, 47f99e7); both failed at the FTC derivative step (`ring` on an
       unreduced `(fun y => y - 1) x` from `HasDerivAt.mul`). Reverted to a docstring-only stub (f28800a), which
       records the diagnosis and the suggested fix `congr_deriv (by beta_reduce; ring)`.
@@ -3239,12 +3242,14 @@ finite-dimensional models, not the paper's operator: none of them proves the mai
       `SteklovAudit.Foundations.Trace1D` with no errors (only unused-fallback warnings, removed in b216ed1).
       STATUS does not list it because `axiom_audit.py` scans only top-level `SteklovAudit/*.lean` (see G118).
 - [x] F1.2 half-line trace with constant 1: |f(0)|² ≤ ∫₀^∞(|f|²+|f'|²) for suitable decaying f — file SteklovAudit/Foundations/TraceHalfLine.lean
+      Paper: trace Sobolev step in the proof of [Lemma 2.1], [(2.3)].
       Written by an interactive session 2026-11-22 at b216ed1 (uncompiled at push): theorems `cross_abs_le`,
       `trace_halfLine` (hypotheses: `f` C¹ on ℝ, `f → 0` at ∞, `f²`, `f'²` integrable on (0, ∞)). Next run:
       tick if the CI build log shows `SteklovAudit.Foundations.TraceHalfLine` built without errors.
       Ticked 2026-11-22 by an interactive session: STATUS PASS 1121/1121 at bbcf097 (CI run 45052545358), all of
       this file's theorems verified (standard axioms only).
 - [x] F2.1 disk Steklov eigenfunctions: r^n cos(nθ), r^n sin(nθ) are harmonic, with normal derivative n·value on the unit circle — file SteklovAudit/Foundations/DiskSteklov.lean
+      Paper: Steklov problem [(1.1)].
       Written by an interactive session 2026-11-22 at 51d2a38 (uncompiled at push), for real exponent α (α = n gives the
       disk): `hasDerivAt_u_r`, `hasDerivAt_u_rr`, `hasDerivAt_u_θ`, `hasDerivAt_u_θθ` (and `v` versions), `lap_core`,
       `laplacian_polar_u`, `laplacian_polar_v`, `steklov_u`, `steklov_v`. Harmonicity is in polar form
@@ -3253,28 +3258,98 @@ finite-dimensional models, not the paper's operator: none of them proves the mai
       Ticked 2026-11-22 by an interactive session: STATUS PASS 1121/1121 at bbcf097 (CI run 45052545358), all of
       this file's theorems verified (standard axioms only).
 - [x] F2.2 half-plane DtN symbol: e^{ikx−|k|y} is harmonic and −∂_y equals |k|·value at y = 0 — file SteklovAudit/Foundations/HalfPlaneDtN.lean
+      Paper: flat reference operator in [§1.1].
       Written by an interactive session 2026-11-22 at bbcf097, in real form u = cos(kx + φ)·e^{−|k|y}:
       `hasDerivAt_u_x`, `hasDerivAt_u_xx`, `hasDerivAt_u_y`, `hasDerivAt_u_yy`, `laplacian_u`, `dtn_symbol`,
       `tendsto_u_atTop`. Not proved: uniqueness of the bounded extension, the L² Fourier-multiplier statement.
       Ticked 2026-11-22 by an interactive session: STATUS PASS 1121/1121 at bbcf097 (CI run 45052545358), all of
       this file's theorems verified (standard axioms only).
 - [x] F3.1 K_{iν}(r) = ∫₀^∞ e^{−r cosh t} cos(νt) dt: integrand integrable for r > 0, value real, |K_{iν}(r)| ≤ K_0(r) — file SteklovAudit/Foundations/KIntegral.lean
+      Paper: `k_v = K_{iv}` in [§3.1], transform [(3.1)].
       Written by the foundations task 2026-12-08 at c6a98c9: `cosh_ge_half`, `exp_cosh_le`, `integrableOn_exp_cosh`,
       `norm_integrand_le`, `integrableOn_integrand`, `K_zero`, `K_zero_nonneg`, `abs_K_le_K_zero` (K defined as the
       real integral over `Ioi 0`; "real" is by construction). Not proved: agreement with any other definition of
       K_{iν}, F3.2/F3.3 properties. Ticked: STATUS PASS 1475/1475 at c6a98c9, all eight theorems verified.
 - [x] F3.2 K_{iν}(r) even in ν and continuous in r on (0, ∞) — file SteklovAudit/Foundations/KContinuity.lean
+      Paper: `k_v = K_{iv}` in [§3.1], transform [(3.1)].
       Written by the foundations task 2026-12-08 at ecee1c7 (imports KIntegral): `K_neg`, `K_even`,
       `norm_integrand_le_of_le`, `continuousAt_K` (dominated convergence with majorant exp(−(r₀/2) cosh t) for
       r > r₀/2), `continuousOn_K`. Not proved: continuity in ν, joint continuity, differentiability in r.
       Ticked: STATUS PASS 1480/1480 at ecee1c7, all five theorems verified.
 - [ ] F3.3 K_{iν} satisfies the modified Bessel ODE r²K'' + rK' − (r² − ν²)K = 0 — file SteklovAudit/Foundations/KBesselODE.lean
+      Paper: operator diagonalized by [(3.1)].
 - [ ] F4.1 finite-dimensional spectral shift: for symmetric matrices, ξ(λ) = N_B(λ) − N_A(λ) and Tr(f(B) − f(A)) = −∫ f' ξ for C¹ f (sign corrected 2026-11-22: for A = 0, B = 1, f(x) = x the trace difference is 1 and ∫ f' ξ = −1; equivalently use ξ = N_A − N_B without the minus) — file SteklovAudit/Foundations/SpectralShiftFin.lean
+      Paper: trace-class spectral shift [(3.10)].
 - [ ] F5.1 virial theorem for matrices: ⟨v, [H, A] v⟩ = 0 for an eigenvector v of a symmetric H — file SteklovAudit/Foundations/VirialMatrix.lean
+      Paper: point spectrum discussion in [§6.2].
 - [ ] F5.2 finite-dimensional Mourre-type bound: if 1_I(H) i[H, A] 1_I(H) ≥ c·1_I(H), c > 0, then no eigenvalue of H lies in I — file SteklovAudit/Foundations/MourreFin.lean
+      Paper: Mourre estimate [(6.5)].
 - [ ] F5.3 d'Alembert's formula for the 1D wave equation and finite speed of propagation — file SteklovAudit/Foundations/DAlembert.lean
+      Paper: finite upper speed input in [§9.1].
 
 ## Not attempted here
 
 Constructing the Dirichlet-to-Neumann operator, Sobolev traces on Lipschitz domains, and the
-PDE estimates (2.2), (5.5), (7.1), (7.15), propagation (9.1). These stay named hypotheses.
+PDE estimates [(2.2)], [(5.5)], [(7.1)], [(7.15)], propagation [(9.1)]. These stay named hypotheses.
+
+<!-- Preprint link targets (arXiv 2611.02733v1) -->
+[(1.1)]: https://arxiv.org/pdf/2611.02733v1#equation.1.1 "Preprint p. 1"
+[(1.4)]: https://arxiv.org/pdf/2611.02733v1#equation.1.4 "Preprint p. 2"
+[(1.5)]: https://arxiv.org/pdf/2611.02733v1#equation.1.5 "Preprint p. 2"
+[(1.9)]: https://arxiv.org/pdf/2611.02733v1#equation.1.9 "Preprint p. 2"
+[(2.2)]: https://arxiv.org/pdf/2611.02733v1#equation.2.2 "Preprint p. 3"
+[(2.3)]: https://arxiv.org/pdf/2611.02733v1#equation.2.3 "Preprint p. 3"
+[(3.1)]: https://arxiv.org/pdf/2611.02733v1#equation.3.1 "Preprint p. 3"
+[(3.2)]: https://arxiv.org/pdf/2611.02733v1#equation.3.2 "Preprint p. 4"
+[(3.4)]: https://arxiv.org/pdf/2611.02733v1#equation.3.4 "Preprint p. 4"
+[(3.6)]: https://arxiv.org/pdf/2611.02733v1#equation.3.6 "Preprint p. 4"
+[(3.8)]: https://arxiv.org/pdf/2611.02733v1#equation.3.8 "Preprint p. 4"
+[(3.9)]: https://arxiv.org/pdf/2611.02733v1#equation.3.9 "Preprint p. 4"
+[(3.10)]: https://arxiv.org/pdf/2611.02733v1#equation.3.10 "Preprint p. 5"
+[(3.12)]: https://arxiv.org/pdf/2611.02733v1#equation.3.12 "Preprint p. 5"
+[(3.13)]: https://arxiv.org/pdf/2611.02733v1#equation.3.13 "Preprint p. 5"
+[(4.5)]: https://arxiv.org/pdf/2611.02733v1#equation.4.5 "Preprint p. 6"
+[(4.7)]: https://arxiv.org/pdf/2611.02733v1#equation.4.7 "Preprint p. 6"
+[(4.9)]: https://arxiv.org/pdf/2611.02733v1#equation.4.9 "Preprint p. 6"
+[(4.10)]: https://arxiv.org/pdf/2611.02733v1#equation.4.10 "Preprint p. 6"
+[(4.11)]: https://arxiv.org/pdf/2611.02733v1#equation.4.11 "Preprint p. 6"
+[(5.2)]: https://arxiv.org/pdf/2611.02733v1#equation.5.2 "Preprint p. 7"
+[(5.5)]: https://arxiv.org/pdf/2611.02733v1#equation.5.5 "Preprint p. 8"
+[(5.9)]: https://arxiv.org/pdf/2611.02733v1#equation.5.9 "Preprint p. 8"
+[(5.10)]: https://arxiv.org/pdf/2611.02733v1#equation.5.10 "Preprint p. 8"
+[(6.5)]: https://arxiv.org/pdf/2611.02733v1#equation.6.5 "Preprint p. 9"
+[(7.1)]: https://arxiv.org/pdf/2611.02733v1#equation.7.1 "Preprint p. 11"
+[(7.2)]: https://arxiv.org/pdf/2611.02733v1#equation.7.2 "Preprint p. 11"
+[(7.15)]: https://arxiv.org/pdf/2611.02733v1#equation.7.15 "Preprint p. 13"
+[(7.29)]: https://arxiv.org/pdf/2611.02733v1#equation.7.29 "Preprint p. 15"
+[(7.38)]: https://arxiv.org/pdf/2611.02733v1#equation.7.38 "Preprint p. 17"
+[(7.44)]: https://arxiv.org/pdf/2611.02733v1#equation.7.44 "Preprint p. 18"
+[(7.45)]: https://arxiv.org/pdf/2611.02733v1#equation.7.45 "Preprint p. 18"
+[(7.48)]: https://arxiv.org/pdf/2611.02733v1#equation.7.48 "Preprint p. 19"
+[(7.49)]: https://arxiv.org/pdf/2611.02733v1#equation.7.49 "Preprint p. 19"
+[(8.1)]: https://arxiv.org/pdf/2611.02733v1#equation.8.1 "Preprint p. 20"
+[(8.4)]: https://arxiv.org/pdf/2611.02733v1#equation.8.4 "Preprint p. 20"
+[(9.1)]: https://arxiv.org/pdf/2611.02733v1#equation.9.1 "Preprint p. 20"
+[(11.3)]: https://arxiv.org/pdf/2611.02733v1#equation.11.3 "Preprint p. 25"
+[(11.4)]: https://arxiv.org/pdf/2611.02733v1#equation.11.4 "Preprint p. 25"
+[§2]: https://arxiv.org/pdf/2611.02733v1#section.2 "Preprint p. 3"
+[§4]: https://arxiv.org/pdf/2611.02733v1#section.4 "Preprint p. 5"
+[§5]: https://arxiv.org/pdf/2611.02733v1#section.5 "Preprint p. 7"
+[§7]: https://arxiv.org/pdf/2611.02733v1#section.7 "Preprint p. 11"
+[§8]: https://arxiv.org/pdf/2611.02733v1#section.8 "Preprint p. 20"
+[§9]: https://arxiv.org/pdf/2611.02733v1#section.9 "Preprint p. 20"
+[§1.1]: https://arxiv.org/pdf/2611.02733v1#subsection.1.1 "Preprint p. 2"
+[§3.1]: https://arxiv.org/pdf/2611.02733v1#subsection.3.1 "Preprint p. 3"
+[3.2]: https://arxiv.org/pdf/2611.02733v1#subsection.3.2 "Preprint p. 4"
+[§3.3]: https://arxiv.org/pdf/2611.02733v1#subsection.3.3 "Preprint p. 5"
+[§6.2]: https://arxiv.org/pdf/2611.02733v1#subsection.6.2 "Preprint p. 9"
+[§9.1]: https://arxiv.org/pdf/2611.02733v1#subsection.9.1 "Preprint p. 20"
+[§10.2]: https://arxiv.org/pdf/2611.02733v1#subsection.10.2 "Preprint p. 24"
+[§11.2]: https://arxiv.org/pdf/2611.02733v1#subsection.11.2 "Preprint p. 25"
+[Theorem 1.3]: https://arxiv.org/pdf/2611.02733v1#theorem.1.3 "Preprint p. 2"
+[Lemma 2.1]: https://arxiv.org/pdf/2611.02733v1#theorem.2.1 "Preprint p. 3"
+[Lemma 4.1]: https://arxiv.org/pdf/2611.02733v1#theorem.4.1 "Preprint p. 6"
+[Lemma 5.1]: https://arxiv.org/pdf/2611.02733v1#theorem.5.1 "Preprint p. 8"
+[Lemma 7.4]: https://arxiv.org/pdf/2611.02733v1#theorem.7.4 "Preprint p. 16"
+[11.1]: https://arxiv.org/pdf/2611.02733v1#theorem.11.1 "Preprint p. 25"
+[Theorem 11.1]: https://arxiv.org/pdf/2611.02733v1#theorem.11.1 "Preprint p. 25"
