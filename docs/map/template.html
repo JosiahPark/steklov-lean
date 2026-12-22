@@ -88,7 +88,8 @@ aside a,.jump{color:var(--accent)}
 .jump{border:0;background:none;cursor:pointer;padding:2px;font:12px var(--mono);overflow-wrap:anywhere}
 .jump:hover,.btn:hover{text-decoration:underline}
 .hnode,.thm{cursor:pointer}
-#failure{color:var(--open);font-weight:500;margin-top:5px;overflow-wrap:anywhere}
+#failure{margin:3px 0;max-width:72ch;overflow-wrap:anywhere}
+#audit-label.bad{color:var(--open)}#audit-label.ok{color:var(--paper)}
 @media(max-width:760px){
 header{padding-block:8px;gap:6px}h1{font-size:20px}.sub,.stats .stat:not(:first-child):not(:last-child){display:none}
 .audit-view{font-size:12px}.stats .stat b{font-size:15px}
@@ -105,11 +106,11 @@ aside{flex:0 1 38%;min-height:0}#wrap{min-height:100px}
   <div>
     <h1>Steklov proof roadmap</h1>
     <div class="sub">Explore the Lean modules behind Theorem 11.1. Select a module to trace its dependencies or an open input to see what remains.</div>
-    <div class="audit-view"><strong id="audit-label"></strong> · <span id="built"></span><br><a id="audit-switch"></a> · <a href="https://github.com/JosiahPark/steklov-lean/blob/main/verification/STATUS.md">Current CI report</a><div id="failure" hidden></div></div>
+    <div class="audit-view"><strong id="audit-label"></strong> · checked <span id="built"></span><div id="failure" hidden></div><div><a id="audit-switch"></a> · <a href="https://github.com/JosiahPark/steklov-lean/blob/main/verification/STATUS.md">Current CI report</a></div></div>
   </div>
   <div class="stats" id="stats"></div>
 </header>
-<div class="priority-strip"><strong>Critical path:</strong> restore Lean build → (9.1) continuum propagation → H5 edge / H6 face estimates → Theorem 11.1. H1–H4 also require concrete operator proofs. <a href="?view=snapshot">Last passing audit</a></div>
+<div class="priority-strip"><strong>Critical path:</strong> restore Lean build → (9.1) continuum propagation → H5 edge / H6 face estimates → Theorem 11.1. H1–H4 also require concrete operator proofs. <a href="?view=snapshot">Saved passing map</a></div>
 <div class="controls">
   <button class="chip" data-f="paper" aria-pressed="true"><span class="dot" style="background:var(--paper)"></span>Paper step, proved outright</button>
   <button class="chip" data-f="cond" aria-pressed="true"><span class="dot" style="background:var(--cond)"></span>Paper step, from named hypotheses</button>
@@ -130,20 +131,25 @@ const snapshot = __SNAPSHOT__;
 const view = new URLSearchParams(location.search).get("view");
 const showSnapshot = view === "snapshot";
 const DATA = showSnapshot ? snapshot : latest;
-document.getElementById("audit-label").textContent = showSnapshot ? "December 14 passing audit" : "Latest mapped audit";
+const failing = !!latest.error || latest.ver < latest.total;
+const num = n => n.toLocaleString("en-US");
+const day = s => new Date(s.slice(0, 10) + "T00:00Z").toLocaleDateString("en-US", {month: "long", day: "numeric", timeZone: "UTC"});
+const auditLabel = document.getElementById("audit-label");
+auditLabel.textContent = showSnapshot ? `Passing build of ${day(snapshot.build)}` : failing ? "Build failing" : "Build passing";
+auditLabel.className = !showSnapshot && failing ? "bad" : "ok";
 const switchLink = document.getElementById("audit-switch");
 switchLink.href = showSnapshot ? "?view=latest" : "?view=snapshot";
 switchLink.textContent = showSnapshot
-  ? `View latest mapped audit (${latest.ver}/${latest.total} verified)`
-  : "View December 14 passing audit (1537/1537)";
+  ? `Back to the current map (build ${failing ? "failing" : "passing"})`
+  : `View the ${day(snapshot.build)} passing map (${num(snapshot.ver)} of ${num(snapshot.total)} verified)`;
 const repo = "https://github.com/JosiahPark/steklov-lean";
-if (!showSnapshot && latest.error) {
+if (!showSnapshot && failing) {
   const failure = document.getElementById("failure");
   failure.hidden = false;
   const b = latest.basis;
   failure.textContent = b
-    ? `Build failing · colours show the last passing build (${b.commit.slice(0, 7)}, ${b.checked_at}); theorems added since then are pending.`
-    : "Build blocked · Unchecked declarations are pending.";
+    ? `Colours come from the last passing build (${b.commit.slice(0, 7)}, ${day(b.checked_at)}). Theorems added or renamed since then are marked pending.`
+    : "Theorems that this build could not check are marked pending.";
 }
 const L = DATA.layout, NS = "http://www.w3.org/2000/svg";
 const svg = document.getElementById("map");
