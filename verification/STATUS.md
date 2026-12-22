@@ -1,6 +1,6 @@
 # Lean verification status: FAIL
 
-Checked 2026-12-22 13:25 UTC at commit `c38411b72d4a`. Last passing commit: `19c9e2cfe00b`.
+Checked 2026-12-22 14:41 UTC at commit `865ced5a228d`. Last passing commit: `19c9e2cfe00b`.
 
 Library declarations checked: 0 of 1641 theorems compile with only Lean's standard axioms.
 
@@ -19,7 +19,7 @@ Named hypotheses behind the conditional main theorem (`MainConditional.lean`): 6
 - H5 edge: (11.3), fed by (7.29), (7.38)/(7.45), (9.1).
 - H6 face: Lemma 7.4 with Section 10.2.
 
-Modules audited: 286 files; files declaring theorems but with 0 audited declarations: 284 FOUND
+Modules audited: 286 files; files declaring theorems but with 0 audited declarations: 285 FOUND
   - SteklovAudit.lean
   - AbstractHSDefect.lean
   - AbstractHSDefectClosed.lean
@@ -46,6 +46,7 @@ Modules audited: 286 files; files declaring theorems but with 0 audited declarat
   - CuspBarrierSupport.lean
   - DihedralBounds.lean
   - DihedralBracket.lean
+  - DihedralEventualMono.lean
   - DihedralIntegrable.lean
   - DihedralPartialSumRate.lean
   - DihedralSanity.lean
@@ -1958,7 +1959,6 @@ Tautologies (proof is one of the theorem's own hypotheses): none
 ## Build errors
 
 ```
-error: SteklovAudit/DihedralEventualMono.lean:1:0: unexpected identifier; expected command
 error: SteklovAudit/IntegralPartialSumComparison.lean:57:4: Type mismatch
   hle
 has type
