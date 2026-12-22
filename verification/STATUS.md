@@ -1,6 +1,6 @@
 # Lean verification status: FAIL
 
-Checked 2026-12-22 16:55 UTC at commit `034adec954c6`. Last passing commit: `19c9e2cfe00b`.
+Checked 2026-12-22 17:04 UTC at commit `cd1745f88c48`. Last passing commit: `19c9e2cfe00b`.
 
 Library declarations checked: 0 of 1643 theorems compile with only Lean's standard axioms.
 
@@ -1984,14 +1984,7 @@ hc : cosh t ^ 2 - sinh t ^ 2 = 1
 ⊢ -(ν * rexp (-r * cosh t) * r * sinh t * sin (ν * t)) +
       ν * sin (ν * t) * ((fun y => r * sinh y) * fun x => rexp (-r * cosh x)) t =
     0
-error: SteklovAudit/IntegralPartialSumComparison.lean:57:4: Type mismatch
-  hle
-has type
-  Real.sinh (b * ↑(↑k + 1)) / (Real.cosh ((a + b) * ↑(↑k + 1)) * Real.sinh (a * ↑(↑k + 1))) ≤
-    4 * b / a * Real.exp (-a * ↑(↑k + 1))
-but is expected to have type
-  sampledIntegrand N α h0 hπ k ≤ C * Real.exp (-a * ↑(↑k + 1))
-error: SteklovAudit/IntegralPartialSumComparison.lean:64:6: Tactic `rfl` failed: The left-hand side
+error: SteklovAudit/IntegralPartialSumComparison.lean:65:6: Tactic `rfl` failed: The left-hand side
   ∑ i ∈ Finset.range N, if h : i < N then C * Real.exp (-a * ↑(↑⟨i, h⟩ + 1)) else 0
 is not definitionally equal to the right-hand side
   ∑ m ∈ Finset.range N, C * Real.exp (-a * ↑(m + 1))
@@ -2010,10 +2003,10 @@ hr : 0 < Real.exp (-a) ∧ Real.exp (-a) < 1
 hbound : ∀ (k : Fin N), sampledIntegrand N α h0 hπ k ≤ C * Real.exp (-a * ↑(↑k + 1))
 ⊢ (∑ i ∈ Finset.range N, if h : i < N then C * Real.exp (-a * ↑(↑⟨i, h⟩ + 1)) else 0) =
     ∑ m ∈ Finset.range N, C * Real.exp (-a * ↑(m + 1))
-error: SteklovAudit/IntegralPartialSumComparison.lean:72:12: No goals to be solved
-error: SteklovAudit/IntegralPartialSumComparison.lean:78:12: Unknown identifier `tsum_geometric_succ_of_lt_one`
-error: SteklovAudit/IntegralPartialSumComparison.lean:82:16: Unknown constant `Finset.sum_le_tsum`
-error: SteklovAudit/IntegralPartialSumComparison.lean:95:22: linarith failed to find a contradiction
+error: SteklovAudit/IntegralPartialSumComparison.lean:73:12: No goals to be solved
+error: SteklovAudit/IntegralPartialSumComparison.lean:79:12: Unknown identifier `tsum_geometric_succ_of_lt_one`
+error: SteklovAudit/IntegralPartialSumComparison.lean:83:16: Unknown constant `Finset.sum_le_tsum`
+error: SteklovAudit/IntegralPartialSumComparison.lean:96:22: linarith failed to find a contradiction
 N : ℕ
 α : ℝ
 h0 : 0 < α
