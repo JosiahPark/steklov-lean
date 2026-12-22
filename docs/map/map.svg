@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1558 3166" width="1558" height="3166" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">
 <style>.bg{fill:#f6f7f4}.band{fill:#e9ebe5}.lbl{font-size:12px;font-weight:600;letter-spacing:.07em;fill:#5d6675}.box{fill:#fff;stroke:#d0d4cc}.main{stroke:#2b4a7a;stroke-width:2}.nm{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10.5px;fill:#1d2430}.ct{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10px;fill:#5d6675}.edge{fill:none;stroke:#7b8698;opacity:.45}.hot{fill:none;stroke:#2b4a7a;stroke-width:2}.hedge{fill:none;stroke:#c48413;stroke-dasharray:4 3;stroke-width:1.2;opacity:.6}.hedge.op{stroke:#8b93a1}.hbox{fill:#f7e6c2;stroke:#c48413;stroke-width:1.5}.hbox.op{fill:#e3e6ea;stroke:#8b93a1;stroke-dasharray:4 3}.htx{font-size:11.5px;fill:#1d2430}.sm{font-size:11px;fill:#5d6675}.thm{fill:#d7eedf;stroke:#2e8a57;stroke-width:2}.tt{font-size:14px;font-weight:600;fill:#1d2430}.g{fill:#2e8a57}.a{fill:#c48413}.s{fill:#8b93a1}@media (prefers-color-scheme: dark){.bg{fill:#14181f}.band{fill:#1a1f27}.lbl,.ct,.sm{fill:#9aa3b2}.box{fill:#1b2029;stroke:#2e3542}.nm,.htx,.tt{fill:#e4e7ec}.main{stroke:#8fb0e6}.hot{stroke:#8fb0e6}.hbox{fill:#3d3018;stroke:#e6a93c}.hedge{stroke:#e6a93c}.hbox.op{fill:#262c36;stroke:#8e97a6}.hedge.op{stroke:#8e97a6}.thm{fill:#1e3a2b;stroke:#5cc08a}.g{fill:#5cc08a}.a{fill:#e6a93c}.s{fill:#8e97a6}}</style>
 <rect class="bg" x="0" y="0" width="1558" height="3166"/>
-<text x="24" y="26" class="tt">Steklov Lean map · build 2026-12-22 14:41 UTC · 0/1641 theorems pass · build failing: colours from last passing build 19c9e2c (2026-12-20 05:42 UTC)</text>
-<text x="24" y="44" class="sm">286 paper steps proved outright (green) · 69 proved from named hypotheses (amber) · 1266 supporting lemmas (grey) · 20 awaiting verification · inputs of Theorem 11.1, none proved: amber if partly reduced in Lean, grey dashed if not</text>
+<text x="24" y="26" class="tt">Steklov Lean map · build 2026-12-22 16:55 UTC · 0/1643 theorems pass · build failing: colours from last passing build 19c9e2c (2026-12-20 05:42 UTC)</text>
+<text x="24" y="44" class="sm">286 paper steps proved outright (green) · 69 proved from named hypotheses (amber) · 1261 supporting lemmas (grey) · 27 awaiting verification · inputs of Theorem 11.1, none proved: amber if partly reduced in Lean, grey dashed if not</text>
 <rect class="band" x="8" y="56" width="1314" height="146" rx="6"/>
 <text class="lbl" x="24" y="75">§1–3 DIHEDRAL INVARIANT &amp; SECTOR TRACE</text>
 <text class="lbl" x="24" y="231">§4 HEAT FIBERS</text>
@@ -51,7 +51,7 @@
 <path class="edge" stroke-width="3.0" d="M108,1424 C199,1424 199,1424 290,1424"/>
 <path class="edge" stroke-width="2.0" d="M472,1478 C381,1478 381,1424 290,1424"/>
 <path class="edge" stroke-width="1.0" d="M290,1850 C654,1850 654,1850 1018,1850"/>
-<path class="edge" stroke-width="1.0" d="M836,2876 C927,2876 927,842 1018,842"/>
+<path class="edge" stroke-width="1.0" d="M108,2930 C563,2930 563,842 1018,842"/>
 <path class="edge" stroke-width="1.0" d="M290,1850 C745,1850 745,572 1200,572"/>
 <path class="edge" stroke-width="2.6" d="M472,104 C290,104 290,104 108,104"/>
 <path class="edge" stroke-width="3.0" d="M108,1688 C108,1688 108,104 108,104"/>
@@ -94,7 +94,8 @@
 <path class="edge" stroke-width="3.0" d="M290,1742 C199,1742 199,1742 108,1742"/>
 <path class="edge" stroke-width="2.6" d="M290,1688 C199,1688 199,1742 108,1742"/>
 <path class="edge" stroke-width="2.0" d="M290,1688 C290,1688 290,1742 290,1742"/>
-<path class="edge" stroke-width="3.0" d="M1200,2876 C1109,2876 1109,2876 1018,2876"/>
+<path class="edge" stroke-width="1.0" d="M290,2876 C381,2876 381,2876 472,2876"/>
+<path class="edge" stroke-width="3.0" d="M290,2876 C472,2876 472,2876 654,2876"/>
 <path class="edge" stroke-width="2.6" d="M654,2660 C927,2660 927,2660 1200,2660"/>
 <path class="edge" stroke-width="2.0" d="M108,2714 C654,2714 654,2660 1200,2660"/>
 <path class="edge" stroke-width="1.0" d="M472,104 C563,104 563,2768 654,2768"/>
@@ -244,7 +245,7 @@
 <path class="edge" stroke-width="1.0" d="M108,2066 C108,2066 108,2228 108,2228"/>
 <path class="edge" stroke-width="1.0" d="M836,2066 C472,2066 472,2228 108,2228"/>
 <path class="edge" stroke-width="1.0" d="M836,2174 C472,2174 472,2228 108,2228"/>
-<path class="edge" stroke-width="3.0" d="M108,362 C199,362 199,2876 290,2876"/>
+<path class="edge" stroke-width="3.0" d="M108,362 C472,362 472,2876 836,2876"/>
 <path class="edge" stroke-width="3.0" d="M108,362 C472,362 472,1958 836,1958"/>
 <path class="edge" stroke-width="1.0" d="M290,362 C563,362 563,1958 836,1958"/>
 <path class="edge" stroke-width="2.0" d="M108,518 C472,518 472,1958 836,1958"/>
@@ -347,7 +348,7 @@
 <path class="edge" stroke-width="1.0" d="M108,518 C654,518 654,2552 1200,2552"/>
 <path class="edge" stroke-width="3.0" d="M108,2606 C654,2606 654,2552 1200,2552"/>
 <path class="edge" stroke-width="2.0" d="M1018,2552 C1109,2552 1109,2552 1200,2552"/>
-<path class="edge" stroke-width="2.0" d="M108,518 C108,518 108,2930 108,2930"/>
+<path class="edge" stroke-width="2.0" d="M108,518 C199,518 199,2930 290,2930"/>
 <path class="edge" stroke-width="1.0" d="M108,362 C472,362 472,2552 836,2552"/>
 <path class="edge" stroke-width="3.0" d="M108,518 C472,518 472,2552 836,2552"/>
 <path class="edge" stroke-width="3.0" d="M1018,2552 C927,2552 927,2552 836,2552"/>
@@ -379,7 +380,7 @@
 <path class="edge" stroke-width="2.6" d="M108,518 C563,518 563,2228 1018,2228"/>
 <path class="edge" stroke-width="2.0" d="M836,2228 C927,2228 927,2228 1018,2228"/>
 <path class="edge" stroke-width="1.0" d="M108,2012 C563,2012 563,2228 1018,2228"/>
-<path class="edge" stroke-width="3.0" d="M290,2876 C381,2876 381,2876 472,2876"/>
+<path class="edge" stroke-width="3.0" d="M836,2876 C927,2876 927,2876 1018,2876"/>
 <path class="edge" stroke-width="3.0" d="M108,362 C108,362 108,2012 108,2012"/>
 <path class="edge" stroke-width="3.0" d="M290,362 C199,362 199,2012 108,2012"/>
 <path class="edge" stroke-width="3.0" d="M108,518 C108,518 108,2012 108,2012"/>
@@ -616,7 +617,7 @@
 <path class="edge" stroke-width="1.0" d="M836,626 C745,626 745,626 654,626"/>
 <path class="edge" stroke-width="1.0" d="M654,626 C836,626 836,626 1018,626"/>
 <path class="edge" stroke-width="1.0" d="M472,680 C745,680 745,626 1018,626"/>
-<path class="edge" stroke-width="3.0" d="M108,1424 C199,1424 199,2930 290,2930"/>
+<path class="edge" stroke-width="3.0" d="M108,1424 C290,1424 290,2930 472,2930"/>
 <path class="edge" stroke-width="3.0" d="M108,1424 C108,1424 108,2660 108,2660"/>
 <path class="edge" stroke-width="1.0" d="M472,1478 C290,1478 290,2660 108,2660"/>
 <path class="edge" stroke-width="2.0" d="M654,1478 C381,1478 381,2660 108,2660"/>
@@ -706,15 +707,15 @@
 <path class="edge" stroke-width="1.0" d="M654,788 C836,788 836,788 1018,788"/>
 <path class="edge" stroke-width="2.6" d="M108,788 C290,788 290,788 472,788"/>
 <path class="edge" stroke-width="2.0" d="M1200,734 C836,734 836,788 472,788"/>
-<path class="edge" stroke-width="1.0" d="M1018,104 C745,104 745,2930 472,2930"/>
+<path class="edge" stroke-width="1.0" d="M1018,104 C836,104 836,2930 654,2930"/>
 <path class="edge" stroke-width="2.0" d="M290,1688 C199,1688 199,1850 108,1850"/>
 <path class="edge" stroke-width="2.6" d="M836,1688 C563,1688 563,1850 290,1850"/>
 <path class="edge" stroke-width="1.0" d="M108,1688 C199,1688 199,1850 290,1850"/>
 <path class="edge" stroke-width="3.0" d="M472,626 C381,626 381,1850 290,1850"/>
 <path class="edge" stroke-width="1.0" d="M290,1688 C290,1688 290,1850 290,1850"/>
-<path class="edge" stroke-width="3.0" d="M1200,104 C927,104 927,2930 654,2930"/>
-<path class="edge" stroke-width="1.0" d="M1200,572 C927,572 927,2876 654,2876"/>
-<path class="edge" stroke-width="3.0" d="M290,626 C472,626 472,2876 654,2876"/>
+<path class="edge" stroke-width="3.0" d="M1200,104 C1018,104 1018,2930 836,2930"/>
+<path class="edge" stroke-width="1.0" d="M1200,572 C1200,572 1200,2876 1200,2876"/>
+<path class="edge" stroke-width="3.0" d="M290,626 C745,626 745,2876 1200,2876"/>
 <path class="edge" stroke-width="2.6" d="M1018,626 C836,626 836,680 654,680"/>
 <path class="edge" stroke-width="1.0" d="M472,680 C563,680 563,680 654,680"/>
 <path class="edge" stroke-width="1.0" d="M108,680 C381,680 381,680 654,680"/>
@@ -834,8 +835,8 @@
 <g><title>Cumulative729Support: 0 outright, 0 conditional, 1 supporting, 0 awaiting verification</title><rect class="box" x="934" y="1830" width="168" height="40" rx="5"/><text class="nm" x="942" y="1846">Cumulative729Support</text><text class="ct" x="1094" y="1846" text-anchor="end">1</text>
 <rect class="s" x="942.0" y="1856" width="152.0" height="6"/>
 </g>
-<g><title>CumulativeBudget: 0 outright, 0 conditional, 6 supporting, 0 awaiting verification</title><rect class="box" x="752" y="2856" width="168" height="40" rx="5"/><text class="nm" x="760" y="2872">CumulativeBudget</text><text class="ct" x="912" y="2872" text-anchor="end">6</text>
-<rect class="s" x="760.0" y="2882" width="152.0" height="6"/>
+<g><title>CumulativeBudget: 0 outright, 0 conditional, 6 supporting, 0 awaiting verification</title><rect class="box" x="24" y="2910" width="168" height="40" rx="5"/><text class="nm" x="32" y="2926">CumulativeBudget</text><text class="ct" x="184" y="2926" text-anchor="end">6</text>
+<rect class="s" x="32.0" y="2936" width="152.0" height="6"/>
 </g>
 <g><title>CumulativeBudgetQuantifiers: 1 outright, 0 conditional, 7 supporting, 0 awaiting verification</title><rect class="box" x="752" y="606" width="168" height="40" rx="5"/><text class="nm" x="760" y="622">CumulativeBudgetQuant…</text><text class="ct" x="912" y="622" text-anchor="end">8</text>
 <rect class="g" x="760.0" y="632" width="19.0" height="6"/>
@@ -848,8 +849,8 @@
 <g><title>CumulativeTransferAbstract: 0 outright, 0 conditional, 3 supporting, 0 awaiting verification</title><rect class="box" x="1116" y="552" width="168" height="40" rx="5"/><text class="nm" x="1124" y="568">CumulativeTransferAbs…</text><text class="ct" x="1276" y="568" text-anchor="end">3</text>
 <rect class="s" x="1124.0" y="578" width="152.0" height="6"/>
 </g>
-<g><title>CuspBarrierSupport: 0 outright, 0 conditional, 3 supporting, 0 awaiting verification</title><rect class="box" x="752" y="2910" width="168" height="40" rx="5"/><text class="nm" x="760" y="2926">CuspBarrierSupport</text><text class="ct" x="912" y="2926" text-anchor="end">3</text>
-<rect class="s" x="760.0" y="2936" width="152.0" height="6"/>
+<g><title>CuspBarrierSupport: 0 outright, 0 conditional, 3 supporting, 0 awaiting verification</title><rect class="box" x="934" y="2910" width="168" height="40" rx="5"/><text class="nm" x="942" y="2926">CuspBarrierSupport</text><text class="ct" x="1094" y="2926" text-anchor="end">3</text>
+<rect class="s" x="942.0" y="2936" width="152.0" height="6"/>
 </g>
 <g><title>DihedralBounds: 6 outright, 0 conditional, 0 supporting, 0 awaiting verification</title><rect class="box" x="24" y="84" width="168" height="40" rx="5"/><text class="nm" x="32" y="100">DihedralBounds</text><text class="ct" x="184" y="100" text-anchor="end">6</text>
 <rect class="g" x="32.0" y="110" width="152.0" height="6"/>
@@ -940,21 +941,20 @@
 <g><title>Foundations.AffineHarmonic3D: 0 outright, 0 conditional, 10 supporting, 0 awaiting verification</title><rect class="box" x="388" y="930" width="168" height="40" rx="5"/><text class="nm" x="396" y="946">Foundations.AffineHar…</text><text class="ct" x="548" y="946" text-anchor="end">10</text>
 <rect class="s" x="396.0" y="956" width="152.0" height="6"/>
 </g>
-<g><title>Foundations.DiskSteklov: 0 outright, 0 conditional, 13 supporting, 0 awaiting verification</title><rect class="box" x="934" y="2910" width="168" height="40" rx="5"/><text class="nm" x="942" y="2926">Foundations.DiskStekl…</text><text class="ct" x="1094" y="2926" text-anchor="end">13</text>
-<rect class="s" x="942.0" y="2936" width="152.0" height="6"/>
-</g>
-<g><title>Foundations.HalfPlaneDtN: 0 outright, 0 conditional, 7 supporting, 0 awaiting verification</title><rect class="box" x="1116" y="2910" width="168" height="40" rx="5"/><text class="nm" x="1124" y="2926">Foundations.HalfPlane…</text><text class="ct" x="1276" y="2926" text-anchor="end">7</text>
+<g><title>Foundations.DiskSteklov: 0 outright, 0 conditional, 13 supporting, 0 awaiting verification</title><rect class="box" x="1116" y="2910" width="168" height="40" rx="5"/><text class="nm" x="1124" y="2926">Foundations.DiskStekl…</text><text class="ct" x="1276" y="2926" text-anchor="end">13</text>
 <rect class="s" x="1124.0" y="2936" width="152.0" height="6"/>
 </g>
-<g><title>Foundations.KBesselIntegrand: 0 outright, 0 conditional, 5 supporting, 0 awaiting verification</title><rect class="box" x="24" y="2964" width="168" height="40" rx="5"/><text class="nm" x="32" y="2980">Foundations.KBesselIn…</text><text class="ct" x="184" y="2980" text-anchor="end">5</text>
+<g><title>Foundations.HalfPlaneDtN: 0 outright, 0 conditional, 7 supporting, 0 awaiting verification</title><rect class="box" x="24" y="2964" width="168" height="40" rx="5"/><text class="nm" x="32" y="2980">Foundations.HalfPlane…</text><text class="ct" x="184" y="2980" text-anchor="end">7</text>
 <rect class="s" x="32.0" y="2990" width="152.0" height="6"/>
 </g>
-<g><title>Foundations.KContinuity: 0 outright, 0 conditional, 5 supporting, 0 awaiting verification</title><rect class="box" x="934" y="2856" width="168" height="40" rx="5"/><text class="nm" x="942" y="2872">Foundations.KContinui…</text><text class="ct" x="1094" y="2872" text-anchor="end">5</text>
-<rect class="s" x="942.0" y="2882" width="152.0" height="6"/>
+<g><title>Foundations.KBesselIntegrand: 0 outright, 0 conditional, 0 supporting, 7 awaiting verification</title><rect class="box" x="388" y="2856" width="168" height="40" rx="5"/><text class="nm" x="396" y="2872">Foundations.KBesselIn…</text><text class="ct" x="548" y="2872" text-anchor="end">7</text>
 </g>
-<g><title>Foundations.KIntegral: 1 outright, 0 conditional, 7 supporting, 0 awaiting verification</title><rect class="box" x="1116" y="2856" width="168" height="40" rx="5"/><text class="nm" x="1124" y="2872">Foundations.KIntegral</text><text class="ct" x="1276" y="2872" text-anchor="end">8</text>
-<rect class="g" x="1124.0" y="2882" width="19.0" height="6"/>
-<rect class="s" x="1143.0" y="2882" width="133.0" height="6"/>
+<g><title>Foundations.KContinuity: 0 outright, 0 conditional, 5 supporting, 0 awaiting verification</title><rect class="box" x="570" y="2856" width="168" height="40" rx="5"/><text class="nm" x="578" y="2872">Foundations.KContinui…</text><text class="ct" x="730" y="2872" text-anchor="end">5</text>
+<rect class="s" x="578.0" y="2882" width="152.0" height="6"/>
+</g>
+<g><title>Foundations.KIntegral: 1 outright, 0 conditional, 7 supporting, 0 awaiting verification</title><rect class="box" x="206" y="2856" width="168" height="40" rx="5"/><text class="nm" x="214" y="2872">Foundations.KIntegral</text><text class="ct" x="366" y="2872" text-anchor="end">8</text>
+<rect class="g" x="214.0" y="2882" width="19.0" height="6"/>
+<rect class="s" x="233.0" y="2882" width="133.0" height="6"/>
 </g>
 <g><title>Foundations.Trace1D: 0 outright, 0 conditional, 2 supporting, 0 awaiting verification</title><rect class="box" x="206" y="2964" width="168" height="40" rx="5"/><text class="nm" x="214" y="2980">Foundations.Trace1D</text><text class="ct" x="366" y="2980" text-anchor="end">2</text>
 <rect class="s" x="214.0" y="2990" width="152.0" height="6"/>
@@ -1067,8 +1067,8 @@
 <g><title>H5EvGrowWitness: 0 outright, 0 conditional, 10 supporting, 0 awaiting verification</title><rect class="box" x="24" y="2208" width="168" height="40" rx="5"/><text class="nm" x="32" y="2224">H5EvGrowWitness</text><text class="ct" x="184" y="2224" text-anchor="end">10</text>
 <rect class="s" x="32.0" y="2234" width="152.0" height="6"/>
 </g>
-<g><title>H5EvLowCountIndep: 0 outright, 0 conditional, 9 supporting, 0 awaiting verification</title><rect class="box" x="206" y="2856" width="168" height="40" rx="5"/><text class="nm" x="214" y="2872">H5EvLowCountIndep</text><text class="ct" x="366" y="2872" text-anchor="end">9</text>
-<rect class="s" x="214.0" y="2882" width="152.0" height="6"/>
+<g><title>H5EvLowCountIndep: 0 outright, 0 conditional, 9 supporting, 0 awaiting verification</title><rect class="box" x="752" y="2856" width="168" height="40" rx="5"/><text class="nm" x="760" y="2872">H5EvLowCountIndep</text><text class="ct" x="912" y="2872" text-anchor="end">9</text>
+<rect class="s" x="760.0" y="2882" width="152.0" height="6"/>
 </g>
 <g><title>H5EvPaperScale: 0 outright, 0 conditional, 5 supporting, 0 awaiting verification</title><rect class="box" x="752" y="1938" width="168" height="40" rx="5"/><text class="nm" x="760" y="1954">H5EvPaperScale</text><text class="ct" x="912" y="1954" text-anchor="end">5</text>
 <rect class="s" x="760.0" y="1964" width="152.0" height="6"/>
@@ -1145,8 +1145,8 @@
 <g><title>H5JointAudit: 0 outright, 0 conditional, 3 supporting, 0 awaiting verification</title><rect class="box" x="1116" y="2532" width="168" height="40" rx="5"/><text class="nm" x="1124" y="2548">H5JointAudit</text><text class="ct" x="1276" y="2548" text-anchor="end">3</text>
 <rect class="s" x="1124.0" y="2558" width="152.0" height="6"/>
 </g>
-<g><title>H5JointCutoffNeeded: 0 outright, 0 conditional, 3 supporting, 0 awaiting verification</title><rect class="box" x="24" y="2910" width="168" height="40" rx="5"/><text class="nm" x="32" y="2926">H5JointCutoffNeeded</text><text class="ct" x="184" y="2926" text-anchor="end">3</text>
-<rect class="s" x="32.0" y="2936" width="152.0" height="6"/>
+<g><title>H5JointCutoffNeeded: 0 outright, 0 conditional, 3 supporting, 0 awaiting verification</title><rect class="box" x="206" y="2910" width="168" height="40" rx="5"/><text class="nm" x="214" y="2926">H5JointCutoffNeeded</text><text class="ct" x="366" y="2926" text-anchor="end">3</text>
+<rect class="s" x="214.0" y="2936" width="152.0" height="6"/>
 </g>
 <g><title>H5JointIff: 0 outright, 0 conditional, 2 supporting, 0 awaiting verification</title><rect class="box" x="752" y="2532" width="168" height="40" rx="5"/><text class="nm" x="760" y="2548">H5JointIff</text><text class="ct" x="912" y="2548" text-anchor="end">2</text>
 <rect class="s" x="760.0" y="2558" width="152.0" height="6"/>
@@ -1181,8 +1181,8 @@
 <g><title>H5LowLinearRows: 0 outright, 0 conditional, 5 supporting, 0 awaiting verification</title><rect class="box" x="934" y="2208" width="168" height="40" rx="5"/><text class="nm" x="942" y="2224">H5LowLinearRows</text><text class="ct" x="1094" y="2224" text-anchor="end">5</text>
 <rect class="s" x="942.0" y="2234" width="152.0" height="6"/>
 </g>
-<g><title>H5LowLinearStrict: 0 outright, 0 conditional, 5 supporting, 0 awaiting verification</title><rect class="box" x="388" y="2856" width="168" height="40" rx="5"/><text class="nm" x="396" y="2872">H5LowLinearStrict</text><text class="ct" x="548" y="2872" text-anchor="end">5</text>
-<rect class="s" x="396.0" y="2882" width="152.0" height="6"/>
+<g><title>H5LowLinearStrict: 0 outright, 0 conditional, 5 supporting, 0 awaiting verification</title><rect class="box" x="934" y="2856" width="168" height="40" rx="5"/><text class="nm" x="942" y="2872">H5LowLinearStrict</text><text class="ct" x="1094" y="2872" text-anchor="end">5</text>
+<rect class="s" x="942.0" y="2882" width="152.0" height="6"/>
 </g>
 <g><title>H5LowMass: 0 outright, 0 conditional, 16 supporting, 0 awaiting verification</title><rect class="box" x="24" y="1992" width="168" height="40" rx="5"/><text class="nm" x="32" y="2008">H5LowMass</text><text class="ct" x="184" y="2008" text-anchor="end">16</text>
 <rect class="s" x="32.0" y="2018" width="152.0" height="6"/>
@@ -1390,8 +1390,8 @@
 <g><title>ModelEdgeLawSixEdges: 0 outright, 0 conditional, 3 supporting, 0 awaiting verification</title><rect class="box" x="934" y="660" width="168" height="40" rx="5"/><text class="nm" x="942" y="676">ModelEdgeLawSixEdges</text><text class="ct" x="1094" y="676" text-anchor="end">3</text>
 <rect class="s" x="942.0" y="686" width="152.0" height="6"/>
 </g>
-<g><title>MourreGrowthFinite: 0 outright, 0 conditional, 3 supporting, 0 awaiting verification</title><rect class="box" x="206" y="2910" width="168" height="40" rx="5"/><text class="nm" x="214" y="2926">MourreGrowthFinite</text><text class="ct" x="366" y="2926" text-anchor="end">3</text>
-<rect class="s" x="214.0" y="2936" width="152.0" height="6"/>
+<g><title>MourreGrowthFinite: 0 outright, 0 conditional, 3 supporting, 0 awaiting verification</title><rect class="box" x="388" y="2910" width="168" height="40" rx="5"/><text class="nm" x="396" y="2926">MourreGrowthFinite</text><text class="ct" x="548" y="2926" text-anchor="end">3</text>
+<rect class="s" x="396.0" y="2936" width="152.0" height="6"/>
 </g>
 <g><title>MourreLightConeFinite: 0 outright, 0 conditional, 5 supporting, 0 awaiting verification</title><rect class="box" x="24" y="2640" width="168" height="40" rx="5"/><text class="nm" x="32" y="2656">MourreLightConeFinite</text><text class="ct" x="184" y="2656" text-anchor="end">5</text>
 <rect class="s" x="32.0" y="2666" width="152.0" height="6"/>
@@ -1747,8 +1747,8 @@
 <g><title>TriangleQuadrature: 0 outright, 0 conditional, 6 supporting, 0 awaiting verification</title><rect class="box" x="1116" y="1146" width="168" height="40" rx="5"/><text class="nm" x="1124" y="1162">TriangleQuadrature</text><text class="ct" x="1276" y="1162" text-anchor="end">6</text>
 <rect class="s" x="1124.0" y="1172" width="152.0" height="6"/>
 </g>
-<g><title>TruncatedDihedralRemainder: 0 outright, 0 conditional, 1 supporting, 0 awaiting verification</title><rect class="box" x="388" y="2910" width="168" height="40" rx="5"/><text class="nm" x="396" y="2926">TruncatedDihedralRema…</text><text class="ct" x="548" y="2926" text-anchor="end">1</text>
-<rect class="s" x="396.0" y="2936" width="152.0" height="6"/>
+<g><title>TruncatedDihedralRemainder: 0 outright, 0 conditional, 1 supporting, 0 awaiting verification</title><rect class="box" x="570" y="2910" width="168" height="40" rx="5"/><text class="nm" x="578" y="2926">TruncatedDihedralRema…</text><text class="ct" x="730" y="2926" text-anchor="end">1</text>
+<rect class="s" x="578.0" y="2936" width="152.0" height="6"/>
 </g>
 <g><title>TwoParameterSmoothing: 0 outright, 0 conditional, 2 supporting, 0 awaiting verification</title><rect class="box" x="24" y="1830" width="168" height="40" rx="5"/><text class="nm" x="32" y="1846">TwoParameterSmoothing</text><text class="ct" x="184" y="1846" text-anchor="end">2</text>
 <rect class="s" x="32.0" y="1856" width="152.0" height="6"/>
@@ -1760,11 +1760,11 @@
 <g><title>VertexLog: 0 outright, 3 conditional, 0 supporting, 0 awaiting verification</title><rect class="box" x="206" y="1830" width="168" height="40" rx="5"/><text class="nm" x="214" y="1846">VertexLog</text><text class="ct" x="366" y="1846" text-anchor="end">3</text>
 <rect class="a" x="214.0" y="1856" width="152.0" height="6"/>
 </g>
-<g><title>WedgeChannel: 0 outright, 0 conditional, 15 supporting, 0 awaiting verification</title><rect class="box" x="570" y="2910" width="168" height="40" rx="5"/><text class="nm" x="578" y="2926">WedgeChannel</text><text class="ct" x="730" y="2926" text-anchor="end">15</text>
-<rect class="s" x="578.0" y="2936" width="152.0" height="6"/>
+<g><title>WedgeChannel: 0 outright, 0 conditional, 15 supporting, 0 awaiting verification</title><rect class="box" x="752" y="2910" width="168" height="40" rx="5"/><text class="nm" x="760" y="2926">WedgeChannel</text><text class="ct" x="912" y="2926" text-anchor="end">15</text>
+<rect class="s" x="760.0" y="2936" width="152.0" height="6"/>
 </g>
-<g><title>WedgeCoeffComparison: 0 outright, 0 conditional, 5 supporting, 0 awaiting verification</title><rect class="box" x="570" y="2856" width="168" height="40" rx="5"/><text class="nm" x="578" y="2872">WedgeCoeffComparison</text><text class="ct" x="730" y="2872" text-anchor="end">5</text>
-<rect class="s" x="578.0" y="2882" width="152.0" height="6"/>
+<g><title>WedgeCoeffComparison: 0 outright, 0 conditional, 5 supporting, 0 awaiting verification</title><rect class="box" x="1116" y="2856" width="168" height="40" rx="5"/><text class="nm" x="1124" y="2872">WedgeCoeffComparison</text><text class="ct" x="1276" y="2872" text-anchor="end">5</text>
+<rect class="s" x="1124.0" y="2882" width="152.0" height="6"/>
 </g>
 <g><title>WeightedModelLaw: 0 outright, 1 conditional, 1 supporting, 0 awaiting verification</title><rect class="box" x="570" y="660" width="168" height="40" rx="5"/><text class="nm" x="578" y="676">WeightedModelLaw</text><text class="ct" x="730" y="676" text-anchor="end">2</text>
 <rect class="a" x="578.0" y="686" width="76.0" height="6"/>
