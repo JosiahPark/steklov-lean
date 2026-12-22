@@ -1,6 +1,6 @@
 # Lean verification status: FAIL
 
-Checked 2026-12-22 17:04 UTC at commit `cd1745f88c48`. Last passing commit: `19c9e2cfe00b`.
+Checked 2026-12-22 17:14 UTC at commit `9cc23dd92cb2`. Last passing commit: `19c9e2cfe00b`.
 
 Library declarations checked: 0 of 1643 theorems compile with only Lean's standard axioms.
 
@@ -1961,29 +1961,6 @@ Tautologies (proof is one of the theorem's own hypotheses): none
 ## Build errors
 
 ```
-error: SteklovAudit/Foundations/KBesselIntegrand.lean:49:83: unsolved goals
-ν r t : ℝ
-⊢ -(cosh t * rexp ((-fun x => x) r * cosh t) * cos (ν * t)) = -(cosh t * cos (ν * t) * rexp (-(cosh t * r)))
-error: SteklovAudit/Foundations/KBesselIntegrand.lean:55:86: unsolved goals
-ν r t : ℝ
-⊢ cosh t ^ 2 * rexp (cosh t * (-fun x => x) r) * cos (ν * t) = cosh t ^ 2 * cos (ν * t) * rexp (-(cosh t * r))
-error: SteklovAudit/Foundations/KBesselIntegrand.lean:76:2: ring failed, ring expressions not equal
-ν r t : ℝ
-hE : HasDerivAt (fun x => rexp (-r * cosh x)) (rexp (-r * cosh t) * (-r * sinh t)) t
-hS : HasDerivAt (fun x => sin (ν * x)) (cos (ν * t) * (ν * 1)) t
-hC : HasDerivAt (fun x => cos (ν * x)) (-sin (ν * t) * (ν * 1)) t
-hA :
-  HasDerivAt ((fun y => ν * rexp (-r * cosh y)) * fun x => sin (ν * x))
-    (ν * (rexp (-r * cosh t) * (-r * sinh t)) * sin (ν * t) + ν * rexp (-r * cosh t) * (cos (ν * t) * (ν * 1))) t
-hB :
-  HasDerivAt (((fun y => r * sinh y) * fun x => rexp (-r * cosh x)) * fun x => cos (ν * x))
-    ((r * cosh t * rexp (-r * cosh t) + r * sinh t * (rexp (-r * cosh t) * (-r * sinh t))) * cos (ν * t) +
-      ((fun y => r * sinh y) * fun x => rexp (-r * cosh x)) t * (-sin (ν * t) * (ν * 1)))
-    t
-hc : cosh t ^ 2 - sinh t ^ 2 = 1
-⊢ -(ν * rexp (-r * cosh t) * r * sinh t * sin (ν * t)) +
-      ν * sin (ν * t) * ((fun y => r * sinh y) * fun x => rexp (-r * cosh x)) t =
-    0
 error: SteklovAudit/IntegralPartialSumComparison.lean:65:6: Tactic `rfl` failed: The left-hand side
   ∑ i ∈ Finset.range N, if h : i < N then C * Real.exp (-a * ↑(↑⟨i, h⟩ + 1)) else 0
 is not definitionally equal to the right-hand side
