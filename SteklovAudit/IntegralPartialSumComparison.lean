@@ -53,7 +53,8 @@ theorem partial_sum_le_geometric
     have hv : 0 < ((k.val + 1 : ℕ) : ℝ) := by
       norm_cast
       exact Nat.succ_pos k.val
-    obtain ⟨_, hle⟩ := integrand_bound a b ((k.val + 1 : ℕ) : ℝ) ha hb hv
+    have hle := (integrand_bound α (Real.pi - α) ((k.val + 1 : ℕ) : ℝ) ha hb hv).2
+    rw [show α + (Real.pi - α) = Real.pi by ring] at hle
     exact hle
   calc
     ∑ k : Fin N, sampledIntegrand N α h0 hπ k ≤
