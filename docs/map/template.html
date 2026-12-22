@@ -140,7 +140,10 @@ const repo = "https://github.com/JosiahPark/steklov-lean";
 if (!showSnapshot && latest.error) {
   const failure = document.getElementById("failure");
   failure.hidden = false;
-  failure.textContent = "Build blocked · Unchecked declarations are pending.";
+  const b = latest.basis;
+  failure.textContent = b
+    ? `Build failing · colours show the last passing build (${b.commit.slice(0, 7)}, ${b.checked_at}); theorems added since then are pending.`
+    : "Build blocked · Unchecked declarations are pending.";
 }
 const L = DATA.layout, NS = "http://www.w3.org/2000/svg";
 const svg = document.getElementById("map");
@@ -163,6 +166,7 @@ document.getElementById("stats").innerHTML =
   `<div class="stat"><b>${DATA.total}</b><span>theorems and lemmas</span></div>` +
   `<div class="stat"><b>${DATA.mods.length}</b><span>modules</span></div>` +
   `<div class="stat"><b>${DATA.ver}/${DATA.total}</b><span>verified in this audit</span></div>` +
+  (DATA.basis ? `<div class="stat"><b>${DATA.basis.count}</b><span>coloured from ${DATA.basis.commit.slice(0, 7)}</span></div>` : "") +
   `<div class="stat"><b>${snapshot.ver}</b><span>passing snapshot</span></div>` +
   `<div class="stat"><b style="color:var(--paper)">${tot.paper}</b><span>paper, outright</span></div>` +
   `<div class="stat"><b style="color:var(--cond)">${tot.cond}</b><span>paper, conditional</span></div>` +
