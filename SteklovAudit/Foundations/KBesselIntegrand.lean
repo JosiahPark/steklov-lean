@@ -48,14 +48,14 @@ theorem K_eq_integral_g (ν r : ℝ) : K ν r = ∫ t in Ioi (0 : ℝ), g ν r t
 
 theorem hasDerivAt_g_r (ν r t : ℝ) : HasDerivAt (fun s => g ν s t) (gr ν r t) r := by
   refine ((((hasDerivAt_id' r).neg.mul_const (cosh t)).exp).mul_const (cos (ν * t))).congr_deriv ?_
-  beta_reduce
+  try simp only [Pi.neg_apply, Pi.mul_apply]
   unfold gr
   ring
 
 theorem hasDerivAt_gr_r (ν r t : ℝ) : HasDerivAt (fun s => gr ν s t) (grr ν r t) r := by
   refine ((((hasDerivAt_id' r).neg.mul_const (cosh t)).exp.const_mul (-cosh t)).mul_const
     (cos (ν * t))).congr_deriv ?_
-  beta_reduce
+  try simp only [Pi.neg_apply, Pi.mul_apply]
   unfold grr
   ring
 
@@ -70,7 +70,7 @@ theorem hasDerivAt_flux (ν r t : ℝ) :
   have hA := (hE.const_mul ν).mul hS
   have hB := (((Real.hasDerivAt_sinh t).const_mul r).mul hE).mul hC
   refine (hA.sub hB).congr_deriv ?_
-  beta_reduce
+  try simp only [Pi.neg_apply, Pi.mul_apply]
   unfold grr gr g
   have hc := Real.cosh_sq_sub_sinh_sq t
   linear_combination (-(r ^ 2) * exp (-r * cosh t) * cos (ν * t)) * hc
