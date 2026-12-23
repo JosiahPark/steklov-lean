@@ -1,13 +1,15 @@
 {
-  "checked_at": "2026-12-22 23:39 UTC",
+  "checked_at": "2026-12-23 01:13 UTC",
   "lean_exit_code": 1,
-  "commit": "34d9390aee13ad6b5876270c4be7eddb04c210a2",
+  "commit": "d82827e23f66f95b475af2fd9aa74eaa3bfc093b",
   "last_passing_commit": "19c9e2cfe00b84fa35b3137f65a8811382df16b2",
   "library_declarations_checked": 0,
-  "library_declarations": 1646,
+  "library_declarations": 1641,
   "ledger_inputs_proved_for_operator": 0,
   "ledger_inputs": 6,
   "build_errors": [
+    "error: SteklovAudit/DihedralEventualMono.lean:1:0: unexpected identifier; expected command",
+    "error: SteklovAudit/FiniteDimLocalizedHSTail.lean:1:0: unexpected identifier; expected command",
     "error: SteklovAudit/DiscreteMultiScalePropagation.lean:32:2: No goals to be solved",
     "error: SteklovAudit/IntegralPartialSumComparison.lean:65:6: Tactic `rfl` failed: The left-hand side",
     "error: SteklovAudit/IntegralPartialSumComparison.lean:73:12: No goals to be solved",
@@ -18,7 +20,7 @@
     "error: SteklovAudit/SquaredPartialSumMono.lean:43:25: Application type mismatch: The argument",
     "error: build failed"
   ],
-  "theorems": 1646,
+  "theorems": 1641,
   "verified": 0,
   "problems": [
     "SteklovAudit.tetra_face_count",
@@ -295,11 +297,6 @@
     "SteklovAudit.DihedralBracket.bound_le_of_ge",
     "SteklovAudit.DihedralBracket.dihedralCoeff_tetra_le_bracket",
     "SteklovAudit.DihedralBracket.dihedralCoeff_tetra_bracket",
-    "SteklovAudit.DihedralEventualMono.sinh_div_id_strictMonoOn",
-    "SteklovAudit.DihedralEventualMono.t_div_sinh_strictAnti",
-    "SteklovAudit.DihedralEventualMono.one_add_f_eq_tanh_ratio",
-    "SteklovAudit.DihedralEventualMono.log_ratio_deriv_neg",
-    "SteklovAudit.DihedralEventualMono.continuousIntegrand_eventually_strictAnti",
     "SteklovAudit.DihedralIntegrable.sinh_le_mul_exp",
     "SteklovAudit.DihedralIntegrable.half_le_sinh",
     "SteklovAudit.DihedralIntegrable.exp_half_le_cosh",
@@ -1693,7 +1690,6 @@
     "module with theorems but 0 audited declarations: CuspBarrierSupport.lean",
     "module with theorems but 0 audited declarations: DihedralBounds.lean",
     "module with theorems but 0 audited declarations: DihedralBracket.lean",
-    "module with theorems but 0 audited declarations: DihedralEventualMono.lean",
     "module with theorems but 0 audited declarations: DihedralIntegrable.lean",
     "module with theorems but 0 audited declarations: DihedralPartialSumRate.lean",
     "module with theorems but 0 audited declarations: DihedralSanity.lean",
@@ -2087,7 +2083,7 @@
     },
     {
       "file": "DihedralEventualMono.lean",
-      "declared": 5,
+      "declared": 0,
       "audited": 0
     },
     {
@@ -2163,6 +2159,11 @@
     {
       "file": "FiniteDimGoodFamilyCutoff.lean",
       "declared": 5,
+      "audited": 0
+    },
+    {
+      "file": "FiniteDimLocalizedHSTail.lean",
+      "declared": 0,
       "audited": 0
     },
     {
@@ -3418,7 +3419,6 @@
     "CuspBarrierSupport.lean",
     "DihedralBounds.lean",
     "DihedralBracket.lean",
-    "DihedralEventualMono.lean",
     "DihedralIntegrable.lean",
     "DihedralPartialSumRate.lean",
     "DihedralSanity.lean",
@@ -3680,10 +3680,7 @@
     "WindowMassSharp.lean"
   ],
   "all_verified": false,
-  "escape_hatches": [
-    "DihedralEventualMono.lean: `sorry`",
-    "DihedralEventualMono.lean: `sorry`"
-  ],
+  "escape_hatches": [],
   "tautologies": [],
   "named_hypotheses": 6,
   "hypothesis_ledger": [
@@ -5336,36 +5333,6 @@
     {
       "file": "DihedralBracket.lean",
       "theorem": "SteklovAudit.DihedralBracket.dihedralCoeff_tetra_bracket",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
-    },
-    {
-      "file": "DihedralEventualMono.lean",
-      "theorem": "SteklovAudit.DihedralEventualMono.sinh_div_id_strictMonoOn",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
-    },
-    {
-      "file": "DihedralEventualMono.lean",
-      "theorem": "SteklovAudit.DihedralEventualMono.t_div_sinh_strictAnti",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
-    },
-    {
-      "file": "DihedralEventualMono.lean",
-      "theorem": "SteklovAudit.DihedralEventualMono.one_add_f_eq_tanh_ratio",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
-    },
-    {
-      "file": "DihedralEventualMono.lean",
-      "theorem": "SteklovAudit.DihedralEventualMono.log_ratio_deriv_neg",
-      "axioms": null,
-      "status": "NOT CHECKED (name not found by Lean)"
-    },
-    {
-      "file": "DihedralEventualMono.lean",
-      "theorem": "SteklovAudit.DihedralEventualMono.continuousIntegrand_eventually_strictAnti",
       "axioms": null,
       "status": "NOT CHECKED (name not found by Lean)"
     },
