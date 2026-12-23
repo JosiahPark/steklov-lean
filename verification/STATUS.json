@@ -1,16 +1,23 @@
 {
-  "checked_at": "2026-12-23 06:37 UTC",
+  "checked_at": "2026-12-23 08:14 UTC",
   "lean_exit_code": 1,
-  "commit": "af276e78406a814606a95a61e3492205b9609813",
+  "commit": "bb94610c00750cc1b06d6241c542f55dc462297e",
   "last_passing_commit": "19c9e2cfe00b84fa35b3137f65a8811382df16b2",
   "library_declarations_checked": 0,
-  "library_declarations": 1641,
+  "library_declarations": 1643,
   "ledger_inputs_proved_for_operator": 0,
   "ledger_inputs": 6,
   "build_errors": [
     "error: SteklovAudit/DihedralEventualMono.lean:1:0: unexpected identifier; expected command",
     "error: SteklovAudit/FiniteDimLocalizedHSTail.lean:1:0: unexpected identifier; expected command",
     "error: SteklovAudit/DiscreteMultiScalePropagation.lean:32:2: No goals to be solved",
+    "error: SteklovAudit/FiniteDimCumulativeTransfer.lean:33:27: Function expected at",
+    "error: SteklovAudit/FiniteDimCumulativeTransfer.lean:42:20: Function expected at",
+    "error: SteklovAudit/FiniteDimCumulativeTransfer.lean:42:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.decidableLE', which is 'noncomputable'",
+    "error: SteklovAudit/FiniteDimCumulativeTransfer.lean:46:20: Function expected at",
+    "error: SteklovAudit/FiniteDimCumulativeTransfer.lean:46:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.decidableLE', which is 'noncomputable'",
+    "error: SteklovAudit/FiniteDimCumulativeTransfer.lean:51:9: Function expected at",
+    "error: SteklovAudit/FiniteDimCumulativeTransfer.lean:65:11: Function expected at",
     "error: SteklovAudit/IntegralPartialSumComparison.lean:65:6: Tactic `rfl` failed: The left-hand side",
     "error: SteklovAudit/IntegralPartialSumComparison.lean:73:12: No goals to be solved",
     "error: SteklovAudit/IntegralPartialSumComparison.lean:79:12: Unknown identifier `tsum_geometric_succ_of_lt_one`",
@@ -20,7 +27,7 @@
     "error: SteklovAudit/SquaredPartialSumMono.lean:43:25: Application type mismatch: The argument",
     "error: build failed"
   ],
-  "theorems": 1641,
+  "theorems": 1643,
   "verified": 0,
   "problems": [
     "SteklovAudit.tetra_face_count",
@@ -378,6 +385,8 @@
     "SteklovAudit.EdgeMomentum.kernel_integrable",
     "SteklovAudit.EdgeMomentum.edge_momentum",
     "SteklovAudit.EdgeMomentum.formula_3_13",
+    "SteklovAudit.FiniteDimCumulativeTransfer.finite_dim_cumulative_transfer",
+    "SteklovAudit.FiniteDimCumulativeTransfer.cumulative_transfer_nonvacuous",
     "SteklovAudit.FiniteDimGoodFamilyCutoff.good_cutoff_preserves_hs_bound",
     "SteklovAudit.FiniteDimGoodFamilyCutoff.mourre_rate_independent_of_cutoff",
     "SteklovAudit.FiniteDimGoodFamilyCutoff.first_axis_contracts",
@@ -1704,6 +1713,7 @@
     "module with theorems but 0 audited declarations: EdgeFromModel.lean",
     "module with theorems but 0 audited declarations: EdgeLength.lean",
     "module with theorems but 0 audited declarations: EdgeMomentum.lean",
+    "module with theorems but 0 audited declarations: FiniteDimCumulativeTransfer.lean",
     "module with theorems but 0 audited declarations: FiniteDimGoodFamilyCutoff.lean",
     "module with theorems but 0 audited declarations: FiniteDomainPropagationAbstract.lean",
     "module with theorems but 0 audited declarations: FixedScaleTauberian.lean",
@@ -2154,6 +2164,11 @@
     {
       "file": "EdgeMomentum.lean",
       "declared": 8,
+      "audited": 0
+    },
+    {
+      "file": "FiniteDimCumulativeTransfer.lean",
+      "declared": 2,
       "audited": 0
     },
     {
@@ -3433,6 +3448,7 @@
     "EdgeFromModel.lean",
     "EdgeLength.lean",
     "EdgeMomentum.lean",
+    "FiniteDimCumulativeTransfer.lean",
     "FiniteDimGoodFamilyCutoff.lean",
     "FiniteDomainPropagationAbstract.lean",
     "FixedScaleTauberian.lean",
@@ -3680,7 +3696,10 @@
     "WindowMassSharp.lean"
   ],
   "all_verified": false,
-  "escape_hatches": [],
+  "escape_hatches": [
+    "FiniteDimCumulativeTransfer.lean: `sorry`",
+    "FiniteDimCumulativeTransfer.lean: `sorry`"
+  ],
   "tautologies": [],
   "named_hypotheses": 6,
   "hypothesis_ledger": [
@@ -5819,6 +5838,18 @@
     {
       "file": "EdgeMomentum.lean",
       "theorem": "SteklovAudit.EdgeMomentum.formula_3_13",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "FiniteDimCumulativeTransfer.lean",
+      "theorem": "SteklovAudit.FiniteDimCumulativeTransfer.finite_dim_cumulative_transfer",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "FiniteDimCumulativeTransfer.lean",
+      "theorem": "SteklovAudit.FiniteDimCumulativeTransfer.cumulative_transfer_nonvacuous",
       "axioms": null,
       "status": "NOT CHECKED (name not found by Lean)"
     },

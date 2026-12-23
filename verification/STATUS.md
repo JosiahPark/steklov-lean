@@ -1,8 +1,8 @@
 # Lean verification status: FAIL
 
-Checked 2026-12-23 06:37 UTC at commit `af276e78406a`. Last passing commit: `19c9e2cfe00b`.
+Checked 2026-12-23 08:14 UTC at commit `bb94610c0075`. Last passing commit: `19c9e2cfe00b`.
 
-Library declarations checked: 0 of 1641 theorems compile with only Lean's standard axioms.
+Library declarations checked: 0 of 1643 theorems compile with only Lean's standard axioms.
 
 Ledger inputs proved for the actual operator: 0 of 6. The other inputs are named hypotheses; the two counts are separate.
 
@@ -19,7 +19,7 @@ Named hypotheses behind the conditional main theorem (`MainConditional.lean`): 6
 - H5 edge: (11.3), fed by (7.29), (7.38)/(7.45), (9.1).
 - H6 face: Lemma 7.4 with Section 10.2.
 
-Modules audited: 288 files; files declaring theorems but with 0 audited declarations: 285 FOUND
+Modules audited: 289 files; files declaring theorems but with 0 audited declarations: 286 FOUND
   - SteklovAudit.lean
   - AbstractHSDefect.lean
   - AbstractHSDefectClosed.lean
@@ -60,6 +60,7 @@ Modules audited: 288 files; files declaring theorems but with 0 audited declarat
   - EdgeFromModel.lean
   - EdgeLength.lean
   - EdgeMomentum.lean
+  - FiniteDimCumulativeTransfer.lean
   - FiniteDimGoodFamilyCutoff.lean
   - FiniteDomainPropagationAbstract.lean
   - FixedScaleTauberian.lean
@@ -306,7 +307,9 @@ Modules audited: 288 files; files declaring theorems but with 0 audited declarat
   - WindowLocalMassBounded.lean
   - WindowMassSharp.lean
 
-Escape hatches (sorry, admit, axiom, maxHeartbeats, native_decide, unsafe, opaque): none
+Escape hatches (sorry, admit, axiom, maxHeartbeats, native_decide, unsafe, opaque): 2 FOUND
+  - FiniteDimCumulativeTransfer.lean: `sorry`
+  - FiniteDimCumulativeTransfer.lean: `sorry`
 
 Tautologies (proof is one of the theorem's own hypotheses): none
 
@@ -667,6 +670,8 @@ Tautologies (proof is one of the theorem's own hypotheses): none
 | EdgeMomentum.lean | `SteklovAudit.EdgeMomentum.kernel_integrable` | NOT CHECKED (name not found by Lean) |
 | EdgeMomentum.lean | `SteklovAudit.EdgeMomentum.edge_momentum` | NOT CHECKED (name not found by Lean) |
 | EdgeMomentum.lean | `SteklovAudit.EdgeMomentum.formula_3_13` | NOT CHECKED (name not found by Lean) |
+| FiniteDimCumulativeTransfer.lean | `SteklovAudit.FiniteDimCumulativeTransfer.finite_dim_cumulative_transfer` | NOT CHECKED (name not found by Lean) |
+| FiniteDimCumulativeTransfer.lean | `SteklovAudit.FiniteDimCumulativeTransfer.cumulative_transfer_nonvacuous` | NOT CHECKED (name not found by Lean) |
 | FiniteDimGoodFamilyCutoff.lean | `SteklovAudit.FiniteDimGoodFamilyCutoff.good_cutoff_preserves_hs_bound` | NOT CHECKED (name not found by Lean) |
 | FiniteDimGoodFamilyCutoff.lean | `SteklovAudit.FiniteDimGoodFamilyCutoff.mourre_rate_independent_of_cutoff` | NOT CHECKED (name not found by Lean) |
 | FiniteDimGoodFamilyCutoff.lean | `SteklovAudit.FiniteDimGoodFamilyCutoff.first_axis_contracts` | NOT CHECKED (name not found by Lean) |
@@ -1960,6 +1965,43 @@ Tautologies (proof is one of the theorem's own hypotheses): none
 error: SteklovAudit/DihedralEventualMono.lean:1:0: unexpected identifier; expected command
 error: SteklovAudit/FiniteDimLocalizedHSTail.lean:1:0: unexpected identifier; expected command
 error: SteklovAudit/DiscreteMultiScalePropagation.lean:32:2: No goals to be solved
+error: SteklovAudit/FiniteDimCumulativeTransfer.lean:33:27: Function expected at
+  FiniteSpectralData
+but this term has type
+  Type (max ?u.13 ?u.12)
+
+Note: Expected a function because this term is being applied to the argument
+  n
+error: SteklovAudit/FiniteDimCumulativeTransfer.lean:42:20: Function expected at
+  FiniteSpectralData
+but this term has type
+  Type (max ?u.13 ?u.12)
+
+Note: Expected a function because this term is being applied to the argument
+  n
+error: SteklovAudit/FiniteDimCumulativeTransfer.lean:42:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.decidableLE', which is 'noncomputable'
+error: SteklovAudit/FiniteDimCumulativeTransfer.lean:46:20: Function expected at
+  FiniteSpectralData
+but this term has type
+  Type (max ?u.13 ?u.12)
+
+Note: Expected a function because this term is being applied to the argument
+  n
+error: SteklovAudit/FiniteDimCumulativeTransfer.lean:46:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.decidableLE', which is 'noncomputable'
+error: SteklovAudit/FiniteDimCumulativeTransfer.lean:51:9: Function expected at
+  FiniteSpectralData
+but this term has type
+  Type (max ?u.13 ?u.12)
+
+Note: Expected a function because this term is being applied to the argument
+  n
+error: SteklovAudit/FiniteDimCumulativeTransfer.lean:65:11: Function expected at
+  FiniteSpectralData
+but this term has type
+  Type (max ?u.15 ?u.14)
+
+Note: Expected a function because this term is being applied to the argument
+  (Fin 0)
 error: SteklovAudit/IntegralPartialSumComparison.lean:65:6: Tactic `rfl` failed: The left-hand side
   ∑ i ∈ Finset.range N, if h : i < N then C * Real.exp (-a * ↑(↑⟨i, h⟩ + 1)) else 0
 is not definitionally equal to the right-hand side
