@@ -1,8 +1,8 @@
 # Lean verification status: FAIL
 
-Checked 2026-12-24 06:47 UTC at commit `0babaea2238d`. Last passing commit: `19c9e2cfe00b`.
+Checked 2026-12-24 11:13 UTC at commit `117b690a2352`. Last passing commit: `19c9e2cfe00b`.
 
-Library declarations checked: 0 of 1644 theorems compile with only Lean's standard axioms.
+Library declarations checked: 0 of 1648 theorems compile with only Lean's standard axioms.
 
 Ledger inputs proved for the actual operator: 0 of 6. The other inputs are named hypotheses; the two counts are separate.
 
@@ -19,7 +19,7 @@ Named hypotheses behind the conditional main theorem (`MainConditional.lean`): 6
 - H5 edge: (11.3), fed by (7.29), (7.38)/(7.45), (9.1).
 - H6 face: Lemma 7.4 with Section 10.2.
 
-Modules audited: 289 files; files declaring theorems but with 0 audited declarations: 286 FOUND
+Modules audited: 289 files; files declaring theorems but with 0 audited declarations: 287 FOUND
   - SteklovAudit.lean
   - AbstractHSDefect.lean
   - AbstractHSDefectClosed.lean
@@ -62,6 +62,7 @@ Modules audited: 289 files; files declaring theorems but with 0 audited declarat
   - EdgeMomentum.lean
   - FiniteDimCumulativeTransfer.lean
   - FiniteDimGoodFamilyCutoff.lean
+  - FiniteDimLocalizedHSTail.lean
   - FiniteDomainPropagationAbstract.lean
   - FixedScaleTauberian.lean
   - FixedTimeCollarIndependent.lean
@@ -678,6 +679,10 @@ Tautologies (proof is one of the theorem's own hypotheses): none
 | FiniteDimGoodFamilyCutoff.lean | `SteklovAudit.FiniteDimGoodFamilyCutoff.first_axis_contracts` | NOT CHECKED (name not found by Lean) |
 | FiniteDimGoodFamilyCutoff.lean | `SteklovAudit.FiniteDimGoodFamilyCutoff.concrete_cutoff_preserves_bound` | NOT CHECKED (name not found by Lean) |
 | FiniteDimGoodFamilyCutoff.lean | `SteklovAudit.FiniteDimGoodFamilyCutoff.first_axis_witness` | NOT CHECKED (name not found by Lean) |
+| FiniteDimLocalizedHSTail.lean | `SteklovAudit.FiniteDimLocalizedHSTail.high_energy_defect_vanishes_beyond_spectrum` | NOT CHECKED (name not found by Lean) |
+| FiniteDimLocalizedHSTail.lean | `SteklovAudit.FiniteDimLocalizedHSTail.high_energy_HS_vanishes_beyond_spectrum` | NOT CHECKED (name not found by Lean) |
+| FiniteDimLocalizedHSTail.lean | `SteklovAudit.FiniteDimLocalizedHSTail.high_energy_HS_le_full` | NOT CHECKED (name not found by Lean) |
+| FiniteDimLocalizedHSTail.lean | `SteklovAudit.FiniteDimLocalizedHSTail.uniform_localized_HS_tail_finite` | NOT CHECKED (name not found by Lean) |
 | FiniteDomainPropagationAbstract.lean | `SteklovAudit.FiniteDomainPropagationAbstract.multi_scale_error_bounded` | NOT CHECKED (name not found by Lean) |
 | FiniteDomainPropagationAbstract.lean | `SteklovAudit.FiniteDomainPropagationAbstract.multi_scale_error_remainder` | NOT CHECKED (name not found by Lean) |
 | FiniteDomainPropagationAbstract.lean | `SteklovAudit.FiniteDomainPropagationAbstract.abstract_propagation_error_bound` | NOT CHECKED (name not found by Lean) |
@@ -1964,7 +1969,6 @@ Tautologies (proof is one of the theorem's own hypotheses): none
 
 ```
 error: SteklovAudit/DihedralEventualMono.lean:1:0: unexpected identifier; expected command
-error: SteklovAudit/FiniteDimLocalizedHSTail.lean:1:0: unexpected identifier; expected command
 error: SteklovAudit/DiscreteMultiScalePropagation.lean:32:2: No goals to be solved
 error: SteklovAudit/FiniteDimCumulativeTransfer.lean:33:27: Function expected at
   FiniteSpectralData
