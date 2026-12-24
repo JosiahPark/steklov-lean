@@ -1,8 +1,8 @@
 # Lean verification status: FAIL
 
-Checked 2026-12-24 22:11 UTC at commit `888d7368d742`. Last passing commit: `19c9e2cfe00b`.
+Checked 2026-12-24 22:20 UTC at commit `175c163e4530`. Last passing commit: `19c9e2cfe00b`.
 
-Library declarations checked: 0 of 1650 theorems compile with only Lean's standard axioms.
+Library declarations checked: 0 of 1657 theorems compile with only Lean's standard axioms.
 
 Ledger inputs proved for the actual operator: 0 of 6. The other inputs are named hypotheses; the two counts are separate.
 
@@ -19,7 +19,7 @@ Named hypotheses behind the conditional main theorem (`MainConditional.lean`): 6
 - H5 edge: (11.3), fed by (7.29), (7.38)/(7.45), (9.1).
 - H6 face: Lemma 7.4 with Section 10.2.
 
-Modules audited: 290 files; files declaring theorems but with 0 audited declarations: 288 FOUND
+Modules audited: 292 files; files declaring theorems but with 0 audited declarations: 290 FOUND
   - SteklovAudit.lean
   - AbstractHSDefect.lean
   - AbstractHSDefectClosed.lean
@@ -51,6 +51,7 @@ Modules audited: 290 files; files declaring theorems but with 0 audited declarat
   - DihedralSanity.lean
   - DihedralThird.lean
   - DiscreteHSCumulative.lean
+  - DiscreteInwardFlux.lean
   - DiscreteMultiScalePropagation.lean
   - DiscretePropagationModel.lean
   - DuhamelLocalized.lean
@@ -203,6 +204,7 @@ Modules audited: 290 files; files declaring theorems but with 0 audited declarat
   - HSBasisIndependence.lean
   - HSBasisIndependenceReal.lean
   - HSNoTrace.lean
+  - HSTailPermutationCombined.lean
   - HeatFiber.lean
   - IdentificationBudget.lean
   - IdentificationBudgetData.lean
@@ -622,6 +624,10 @@ Tautologies (proof is one of the theorem's own hypotheses): none
 | DiscreteHSCumulative.lean | `SteklovAudit.DiscreteHSCumulative.rankOne_linear_growth` | NOT CHECKED (name not found by Lean) |
 | DiscreteHSCumulative.lean | `SteklovAudit.DiscreteHSCumulative.expTail_vanishes` | NOT CHECKED (name not found by Lean) |
 | DiscreteHSCumulative.lean | `SteklovAudit.DiscreteHSCumulative.discrete_cumulative_oL` | NOT CHECKED (name not found by Lean) |
+| DiscreteInwardFlux.lean | `SteklovAudit.DiscreteInwardFlux.exteriorMass_nonneg` | NOT CHECKED (name not found by Lean) |
+| DiscreteInwardFlux.lean | `SteklovAudit.DiscreteInwardFlux.inwardFlux_nonneg` | NOT CHECKED (name not found by Lean) |
+| DiscreteInwardFlux.lean | `SteklovAudit.DiscreteInwardFlux.flux_vanishes_inside_cone` | NOT CHECKED (name not found by Lean) |
+| DiscreteInwardFlux.lean | `SteklovAudit.DiscreteInwardFlux.flux_compatible_with_budget` | NOT CHECKED (name not found by Lean) |
 | DiscreteMultiScalePropagation.lean | `SteklovAudit.DiscreteMultiScalePropagation.discrete_light_cone` | NOT CHECKED (name not found by Lean) |
 | DiscreteMultiScalePropagation.lean | `SteklovAudit.DiscreteMultiScalePropagation.finite_steps_error_bounded` | NOT CHECKED (name not found by Lean) |
 | DiscreteMultiScalePropagation.lean | `SteklovAudit.DiscreteMultiScalePropagation.discrete_endpoint_separation` | NOT CHECKED (name not found by Lean) |
@@ -1413,6 +1419,9 @@ Tautologies (proof is one of the theorem's own hypotheses): none
 | HSNoTrace.lean | `SteklovAudit.HSNoTrace.no_dimension_free_trace_bound` | NOT CHECKED (name not found by Lean) |
 | HSNoTrace.lean | `SteklovAudit.HSNoTrace.rank_amplification_equality` | NOT CHECKED (name not found by Lean) |
 | HSNoTrace.lean | `SteklovAudit.HSNoTrace.sqrt_rank_equality` | NOT CHECKED (name not found by Lean) |
+| HSTailPermutationCombined.lean | `SteklovAudit.HSTailPermutationCombined.perm_high_energy_HS_zero` | NOT CHECKED (name not found by Lean) |
+| HSTailPermutationCombined.lean | `SteklovAudit.HSTailPermutationCombined.combined_exact_transfer` | NOT CHECKED (name not found by Lean) |
+| HSTailPermutationCombined.lean | `SteklovAudit.HSTailPermutationCombined.combined_72_to_729_zero_error` | NOT CHECKED (name not found by Lean) |
 | HeatFiber.lean | `SteklovAudit.HeatFiber.beta_scaling` | NOT CHECKED (name not found by Lean) |
 | HeatFiber.lean | `SteklovAudit.HeatFiber.heat_convolution` | NOT CHECKED (name not found by Lean) |
 | HeatFiber.lean | `SteklovAudit.HeatFiber.time_integral` | NOT CHECKED (name not found by Lean) |

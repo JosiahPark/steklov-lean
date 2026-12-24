@@ -1,10 +1,10 @@
 {
-  "checked_at": "2026-12-24 22:11 UTC",
+  "checked_at": "2026-12-24 22:20 UTC",
   "lean_exit_code": 1,
-  "commit": "888d7368d742915180e53a4c0a32520ebbe45cb8",
+  "commit": "175c163e453041675fa15bcf73b42c5310cf33a8",
   "last_passing_commit": "19c9e2cfe00b84fa35b3137f65a8811382df16b2",
   "library_declarations_checked": 0,
-  "library_declarations": 1650,
+  "library_declarations": 1657,
   "ledger_inputs_proved_for_operator": 0,
   "ledger_inputs": 6,
   "build_errors": [
@@ -29,7 +29,7 @@
     "error: SteklovAudit/SquaredPartialSumMono.lean:43:25: Application type mismatch: The argument",
     "error: build failed"
   ],
-  "theorems": 1650,
+  "theorems": 1657,
   "verified": 0,
   "problems": [
     "SteklovAudit.tetra_face_count",
@@ -337,6 +337,10 @@
     "SteklovAudit.DiscreteHSCumulative.rankOne_linear_growth",
     "SteklovAudit.DiscreteHSCumulative.expTail_vanishes",
     "SteklovAudit.DiscreteHSCumulative.discrete_cumulative_oL",
+    "SteklovAudit.DiscreteInwardFlux.exteriorMass_nonneg",
+    "SteklovAudit.DiscreteInwardFlux.inwardFlux_nonneg",
+    "SteklovAudit.DiscreteInwardFlux.flux_vanishes_inside_cone",
+    "SteklovAudit.DiscreteInwardFlux.flux_compatible_with_budget",
     "SteklovAudit.DiscreteMultiScalePropagation.discrete_light_cone",
     "SteklovAudit.DiscreteMultiScalePropagation.finite_steps_error_bounded",
     "SteklovAudit.DiscreteMultiScalePropagation.discrete_endpoint_separation",
@@ -1128,6 +1132,9 @@
     "SteklovAudit.HSNoTrace.no_dimension_free_trace_bound",
     "SteklovAudit.HSNoTrace.rank_amplification_equality",
     "SteklovAudit.HSNoTrace.sqrt_rank_equality",
+    "SteklovAudit.HSTailPermutationCombined.perm_high_energy_HS_zero",
+    "SteklovAudit.HSTailPermutationCombined.combined_exact_transfer",
+    "SteklovAudit.HSTailPermutationCombined.combined_72_to_729_zero_error",
     "SteklovAudit.HeatFiber.beta_scaling",
     "SteklovAudit.HeatFiber.heat_convolution",
     "SteklovAudit.HeatFiber.time_integral",
@@ -1713,6 +1720,7 @@
     "module with theorems but 0 audited declarations: DihedralSanity.lean",
     "module with theorems but 0 audited declarations: DihedralThird.lean",
     "module with theorems but 0 audited declarations: DiscreteHSCumulative.lean",
+    "module with theorems but 0 audited declarations: DiscreteInwardFlux.lean",
     "module with theorems but 0 audited declarations: DiscreteMultiScalePropagation.lean",
     "module with theorems but 0 audited declarations: DiscretePropagationModel.lean",
     "module with theorems but 0 audited declarations: DuhamelLocalized.lean",
@@ -1865,6 +1873,7 @@
     "module with theorems but 0 audited declarations: HSBasisIndependence.lean",
     "module with theorems but 0 audited declarations: HSBasisIndependenceReal.lean",
     "module with theorems but 0 audited declarations: HSNoTrace.lean",
+    "module with theorems but 0 audited declarations: HSTailPermutationCombined.lean",
     "module with theorems but 0 audited declarations: HeatFiber.lean",
     "module with theorems but 0 audited declarations: IdentificationBudget.lean",
     "module with theorems but 0 audited declarations: IdentificationBudgetData.lean",
@@ -2129,6 +2138,11 @@
     },
     {
       "file": "DiscreteHSCumulative.lean",
+      "declared": 4,
+      "audited": 0
+    },
+    {
+      "file": "DiscreteInwardFlux.lean",
       "declared": 4,
       "audited": 0
     },
@@ -2893,6 +2907,11 @@
       "audited": 0
     },
     {
+      "file": "HSTailPermutationCombined.lean",
+      "declared": 3,
+      "audited": 0
+    },
+    {
       "file": "HeatFiber.lean",
       "declared": 10,
       "audited": 0
@@ -3455,6 +3474,7 @@
     "DihedralSanity.lean",
     "DihedralThird.lean",
     "DiscreteHSCumulative.lean",
+    "DiscreteInwardFlux.lean",
     "DiscreteMultiScalePropagation.lean",
     "DiscretePropagationModel.lean",
     "DuhamelLocalized.lean",
@@ -3607,6 +3627,7 @@
     "HSBasisIndependence.lean",
     "HSBasisIndependenceReal.lean",
     "HSNoTrace.lean",
+    "HSTailPermutationCombined.lean",
     "HeatFiber.lean",
     "IdentificationBudget.lean",
     "IdentificationBudgetData.lean",
@@ -5556,6 +5577,30 @@
     {
       "file": "DiscreteHSCumulative.lean",
       "theorem": "SteklovAudit.DiscreteHSCumulative.discrete_cumulative_oL",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "DiscreteInwardFlux.lean",
+      "theorem": "SteklovAudit.DiscreteInwardFlux.exteriorMass_nonneg",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "DiscreteInwardFlux.lean",
+      "theorem": "SteklovAudit.DiscreteInwardFlux.inwardFlux_nonneg",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "DiscreteInwardFlux.lean",
+      "theorem": "SteklovAudit.DiscreteInwardFlux.flux_vanishes_inside_cone",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "DiscreteInwardFlux.lean",
+      "theorem": "SteklovAudit.DiscreteInwardFlux.flux_compatible_with_budget",
       "axioms": null,
       "status": "NOT CHECKED (name not found by Lean)"
     },
@@ -10302,6 +10347,24 @@
     {
       "file": "HSNoTrace.lean",
       "theorem": "SteklovAudit.HSNoTrace.sqrt_rank_equality",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "HSTailPermutationCombined.lean",
+      "theorem": "SteklovAudit.HSTailPermutationCombined.perm_high_energy_HS_zero",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "HSTailPermutationCombined.lean",
+      "theorem": "SteklovAudit.HSTailPermutationCombined.combined_exact_transfer",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "HSTailPermutationCombined.lean",
+      "theorem": "SteklovAudit.HSTailPermutationCombined.combined_72_to_729_zero_error",
       "axioms": null,
       "status": "NOT CHECKED (name not found by Lean)"
     },
