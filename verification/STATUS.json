@@ -1,10 +1,10 @@
 {
-  "checked_at": "2026-12-23 23:37 UTC",
+  "checked_at": "2026-12-24 05:11 UTC",
   "lean_exit_code": 1,
-  "commit": "8d9df66415dbf16ee00212546d9cb1b7f66e5def",
+  "commit": "68cc001f86ad77c5c51b2db96e6c02ce686e8b91",
   "last_passing_commit": "19c9e2cfe00b84fa35b3137f65a8811382df16b2",
   "library_declarations_checked": 0,
-  "library_declarations": 1643,
+  "library_declarations": 1644,
   "ledger_inputs_proved_for_operator": 0,
   "ledger_inputs": 6,
   "build_errors": [
@@ -16,8 +16,11 @@
     "error: SteklovAudit/FiniteDimCumulativeTransfer.lean:42:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.decidableLE', which is 'noncomputable'",
     "error: SteklovAudit/FiniteDimCumulativeTransfer.lean:46:20: Function expected at",
     "error: SteklovAudit/FiniteDimCumulativeTransfer.lean:46:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.decidableLE', which is 'noncomputable'",
-    "error: SteklovAudit/FiniteDimCumulativeTransfer.lean:51:9: Function expected at",
-    "error: SteklovAudit/FiniteDimCumulativeTransfer.lean:65:11: Function expected at",
+    "error: SteklovAudit/FiniteDimCumulativeTransfer.lean:53:9: Function expected at",
+    "error: SteklovAudit/FiniteDimCumulativeTransfer.lean:67:11: Function expected at",
+    "error: SteklovAudit/FiniteDimCumulativeTransfer.lean:69:10: invalid {...} notation, expected type is not known",
+    "error: SteklovAudit/FiniteDimCumulativeTransfer.lean:69:9: Invalid `\u27e8...\u27e9` notation: The expected type of this term could not be determined",
+    "error: SteklovAudit/FiniteDimCumulativeTransfer.lean:77:9: Function expected at",
     "error: SteklovAudit/IntegralPartialSumComparison.lean:65:6: Tactic `rfl` failed: The left-hand side",
     "error: SteklovAudit/IntegralPartialSumComparison.lean:73:12: No goals to be solved",
     "error: SteklovAudit/IntegralPartialSumComparison.lean:79:12: Unknown identifier `tsum_geometric_succ_of_lt_one`",
@@ -27,7 +30,7 @@
     "error: SteklovAudit/SquaredPartialSumMono.lean:43:25: Application type mismatch: The argument",
     "error: build failed"
   ],
-  "theorems": 1643,
+  "theorems": 1644,
   "verified": 0,
   "problems": [
     "SteklovAudit.tetra_face_count",
@@ -387,6 +390,7 @@
     "SteklovAudit.EdgeMomentum.formula_3_13",
     "SteklovAudit.FiniteDimCumulativeTransfer.finite_dim_cumulative_transfer",
     "SteklovAudit.FiniteDimCumulativeTransfer.cumulative_transfer_nonvacuous",
+    "SteklovAudit.FiniteDimCumulativeTransfer.zero_defect_exact_transfer",
     "SteklovAudit.FiniteDimGoodFamilyCutoff.good_cutoff_preserves_hs_bound",
     "SteklovAudit.FiniteDimGoodFamilyCutoff.mourre_rate_independent_of_cutoff",
     "SteklovAudit.FiniteDimGoodFamilyCutoff.first_axis_contracts",
@@ -2168,7 +2172,7 @@
     },
     {
       "file": "FiniteDimCumulativeTransfer.lean",
-      "declared": 2,
+      "declared": 3,
       "audited": 0
     },
     {
@@ -5850,6 +5854,12 @@
     {
       "file": "FiniteDimCumulativeTransfer.lean",
       "theorem": "SteklovAudit.FiniteDimCumulativeTransfer.cumulative_transfer_nonvacuous",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "FiniteDimCumulativeTransfer.lean",
+      "theorem": "SteklovAudit.FiniteDimCumulativeTransfer.zero_defect_exact_transfer",
       "axioms": null,
       "status": "NOT CHECKED (name not found by Lean)"
     },

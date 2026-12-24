@@ -1,8 +1,8 @@
 # Lean verification status: FAIL
 
-Checked 2026-12-23 23:37 UTC at commit `8d9df66415db`. Last passing commit: `19c9e2cfe00b`.
+Checked 2026-12-24 05:11 UTC at commit `68cc001f86ad`. Last passing commit: `19c9e2cfe00b`.
 
-Library declarations checked: 0 of 1643 theorems compile with only Lean's standard axioms.
+Library declarations checked: 0 of 1644 theorems compile with only Lean's standard axioms.
 
 Ledger inputs proved for the actual operator: 0 of 6. The other inputs are named hypotheses; the two counts are separate.
 
@@ -672,6 +672,7 @@ Tautologies (proof is one of the theorem's own hypotheses): none
 | EdgeMomentum.lean | `SteklovAudit.EdgeMomentum.formula_3_13` | NOT CHECKED (name not found by Lean) |
 | FiniteDimCumulativeTransfer.lean | `SteklovAudit.FiniteDimCumulativeTransfer.finite_dim_cumulative_transfer` | NOT CHECKED (name not found by Lean) |
 | FiniteDimCumulativeTransfer.lean | `SteklovAudit.FiniteDimCumulativeTransfer.cumulative_transfer_nonvacuous` | NOT CHECKED (name not found by Lean) |
+| FiniteDimCumulativeTransfer.lean | `SteklovAudit.FiniteDimCumulativeTransfer.zero_defect_exact_transfer` | NOT CHECKED (name not found by Lean) |
 | FiniteDimGoodFamilyCutoff.lean | `SteklovAudit.FiniteDimGoodFamilyCutoff.good_cutoff_preserves_hs_bound` | NOT CHECKED (name not found by Lean) |
 | FiniteDimGoodFamilyCutoff.lean | `SteklovAudit.FiniteDimGoodFamilyCutoff.mourre_rate_independent_of_cutoff` | NOT CHECKED (name not found by Lean) |
 | FiniteDimGoodFamilyCutoff.lean | `SteklovAudit.FiniteDimGoodFamilyCutoff.first_axis_contracts` | NOT CHECKED (name not found by Lean) |
@@ -1988,20 +1989,29 @@ but this term has type
 Note: Expected a function because this term is being applied to the argument
   n
 error: SteklovAudit/FiniteDimCumulativeTransfer.lean:46:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.decidableLE', which is 'noncomputable'
-error: SteklovAudit/FiniteDimCumulativeTransfer.lean:51:9: Function expected at
+error: SteklovAudit/FiniteDimCumulativeTransfer.lean:53:9: Function expected at
   FiniteSpectralData
 but this term has type
   Type (max ?u.13 ?u.12)
 
 Note: Expected a function because this term is being applied to the argument
   n
-error: SteklovAudit/FiniteDimCumulativeTransfer.lean:65:11: Function expected at
+error: SteklovAudit/FiniteDimCumulativeTransfer.lean:67:11: Function expected at
   FiniteSpectralData
 but this term has type
   Type (max ?u.15 ?u.14)
 
 Note: Expected a function because this term is being applied to the argument
   (Fin 0)
+error: SteklovAudit/FiniteDimCumulativeTransfer.lean:69:10: invalid {...} notation, expected type is not known
+error: SteklovAudit/FiniteDimCumulativeTransfer.lean:69:9: Invalid `⟨...⟩` notation: The expected type of this term could not be determined
+error: SteklovAudit/FiniteDimCumulativeTransfer.lean:77:9: Function expected at
+  FiniteSpectralData
+but this term has type
+  Type (max ?u.13 ?u.12)
+
+Note: Expected a function because this term is being applied to the argument
+  n
 error: SteklovAudit/IntegralPartialSumComparison.lean:65:6: Tactic `rfl` failed: The left-hand side
   ∑ i ∈ Finset.range N, if h : i < N then C * Real.exp (-a * ↑(↑⟨i, h⟩ + 1)) else 0
 is not definitionally equal to the right-hand side
