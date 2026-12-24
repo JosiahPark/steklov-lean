@@ -1,8 +1,8 @@
 # Lean verification status: FAIL
 
-Checked 2026-12-24 11:13 UTC at commit `117b690a2352`. Last passing commit: `19c9e2cfe00b`.
+Checked 2026-12-24 13:15 UTC at commit `161741073fc1`. Last passing commit: `19c9e2cfe00b`.
 
-Library declarations checked: 0 of 1648 theorems compile with only Lean's standard axioms.
+Library declarations checked: 0 of 1650 theorems compile with only Lean's standard axioms.
 
 Ledger inputs proved for the actual operator: 0 of 6. The other inputs are named hypotheses; the two counts are separate.
 
@@ -19,7 +19,7 @@ Named hypotheses behind the conditional main theorem (`MainConditional.lean`): 6
 - H5 edge: (11.3), fed by (7.29), (7.38)/(7.45), (9.1).
 - H6 face: Lemma 7.4 with Section 10.2.
 
-Modules audited: 289 files; files declaring theorems but with 0 audited declarations: 287 FOUND
+Modules audited: 290 files; files declaring theorems but with 0 audited declarations: 288 FOUND
   - SteklovAudit.lean
   - AbstractHSDefect.lean
   - AbstractHSDefectClosed.lean
@@ -235,6 +235,7 @@ Modules audited: 289 files; files declaring theorems but with 0 audited declarat
   - PartitionSurfaceArea.lean
   - PartitionTrace.lean
   - PartitionTraceSplitting.lean
+  - PermutationExactTransfer.lean
   - PowerShiftTransfer.lean
   - ProjectedMourreCutoff.lean
   - PropagatorTrace.lean
@@ -1576,6 +1577,8 @@ Tautologies (proof is one of the theorem's own hypotheses): none
 | PartitionTraceSplitting.lean | `SteklovAudit.PartitionTraceSplitting.count_eq_sum_localized` | NOT CHECKED (name not found by Lean) |
 | PartitionTraceSplitting.lean | `SteklovAudit.PartitionTraceSplitting.splitting_of_partition` | NOT CHECKED (name not found by Lean) |
 | PartitionTraceSplitting.lean | `SteklovAudit.PartitionTraceSplitting.splitting_fun` | NOT CHECKED (name not found by Lean) |
+| PermutationExactTransfer.lean | `SteklovAudit.PermutationExactTransfer.perm_defect_zero` | NOT CHECKED (name not found by Lean) |
+| PermutationExactTransfer.lean | `SteklovAudit.PermutationExactTransfer.permutation_exact_transfer` | NOT CHECKED (name not found by Lean) |
 | PowerShiftTransfer.lean | `SteklovAudit.PowerShiftTransfer.rpow_pos'` | NOT CHECKED (name not found by Lean) |
 | PowerShiftTransfer.lean | `SteklovAudit.PowerShiftTransfer.rpow_neg_le_one` | NOT CHECKED (name not found by Lean) |
 | PowerShiftTransfer.lean | `SteklovAudit.PowerShiftTransfer.eventually_rpow_neg_le` | NOT CHECKED (name not found by Lean) |
