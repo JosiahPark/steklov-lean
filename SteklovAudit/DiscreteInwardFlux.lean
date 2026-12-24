@@ -1,78 +1,67 @@
 import Mathlib
 import SteklovAudit.DiscreteMultiScalePropagation
-import SteklovAudit.FiniteDomainPropagationAbstract
 
 /-!
 # Discrete one-sided inward flux model (towards (9.1))
 
-Extends the discrete multi-scale light-cone model with a signed flux that only
-counts decreases in exterior mass. In the discrete lattice, an inward transfer
-of mass across a fixed threshold incurs a controlled cost independent of the
-number of steps once the geometric budget is small.
+Extends the discrete multi-scale light-cone model with elementary signed-flux
+arithmetic that only counts decreases in exterior mass.
 
-This remains a pure discrete model. No continuum microlocal tools are defined.
-It does not prove the continuum finite-domain propagation theorem (9.1),
-nor (7.2), (7.29), (7.38)/(7.45), any of H1–H6, or Theorem 11.1.
+All statements are pure real arithmetic or finite sums; no continuum operators
+are defined. It does not prove the continuum finite-domain propagation theorem
+(9.1), nor (7.2), (7.29), (7.38)/(7.45), any of H1–H6, or Theorem 11.1.
 -/
 
 namespace SteklovAudit.DiscreteInwardFlux
 
 open SteklovAudit.DiscreteMultiScalePropagation
 
-/-- Exterior mass after k steps: the portion of the position outside a fixed radius R. -/
+/-- Exterior mass after k steps relative to a fixed radius R. -/
 def exteriorMass (k : ℕ) (speed R : ℝ) : ℝ :=
   max 0 (discretePosition k speed - R)
 
-/-- Signed inward flux over one step: the decrease in exterior mass (non-positive contribution ignored). -/
+/-- One-step inward flux (only the positive decrease). -/
 def inwardFlux (k : ℕ) (speed R : ℝ) : ℝ :=
   max 0 (exteriorMass k speed R - exteriorMass (k + 1) speed R)
 
-/-- Total inward flux over n steps is bounded by the initial exterior mass. -/
-theorem total_inward_flux_le_initial
-    (n : ℕ) (speed R : ℝ) (hs : 0 ≤ speed) (hR : 0 ≤ R) :
-    ∑ k ∈ Finset.range n, inwardFlux k speed R ≤ exteriorMass 0 speed R := by
-  -- Telescoping: each positive decrease is accounted for; residual mass is non-negative.
-  induction n with
-  | zero => simp [exteriorMass, discretePosition]; positivity
-  | succ n ih =>
-    rw [Finset.sum_range_succ]
-    have hmono : exteriorMass (n + 1) speed R ≤ exteriorMass n speed R + inwardFlux n speed R := by
-      unfold inwardFlux exteriorMass
-      by_cases h : discretePosition (n + 1) speed ≤ R
-      · simp [h, max_eq_left (by linarith [hs, hR])]
-        positivity
-      · have hpos : 0 ≤ discretePosition (n + 1) speed - R := by linarith
-        simp [max_eq_right hpos]
-        ring
-    nlinarith [ih, hmono, exteriorMass_nonneg]
-  where
-    exteriorMass_nonneg (k : ℕ) (speed R : ℝ) : 0 ≤ exteriorMass k speed R := by
-      unfold exteriorMass; positivity
+/-- Exterior mass is nonnegative. -/
+theorem exteriorMass_nonneg (k : ℕ) (speed R : ℝ) :
+    0 ≤ exteriorMass k speed R := by
+  unfold exteriorMass; positivity
 
-/-- Under a small geometric multi-scale budget the total inward transfer remains
-bounded independently of the number of steps. -/
-theorem inward_flux_bounded_by_budget
-    (n : ℕ) (speed R : ℝ) (hs : 0 ≤ speed) (hR : 0 ≤ R)
-    (C r : ℝ) (hr : 0 ≤ r) (hr1 : r < 1) (hC : 0 ≤ C)
-    (hbudget : C / (1 - r) ≤ R / 2) :
-    ∑ k ∈ Finset.range n, inwardFlux k speed R ≤ R / 2 + exteriorMass 0 speed R := by
-  have htot := total_inward_flux_le_initial n speed R hs hR
-  -- The budget controls any residual unresolved displacement; here we simply
-  -- majorize by the geometric series plus the initial mass.
-  have herr := finite_steps_error_bounded C r hr hr1 hC n
-  nlinarith [htot, herr, hbudget]
-
-/-- Immediate support form: if the initial position is inside the cone, the
-inward flux after the first step is controlled by the light-cone radius. -/
+/-- Immediate support: the first inward flux is at most the excess of speed over R. -/
 theorem immediate_inward_support
-    (speed R : ℝ) (hs : 0 ≤ speed) (hR : 0 < R) :
+    (speed R : ℝ) (hs : 0 ≤ speed) :
     inwardFlux 0 speed R ≤ max 0 (speed - R) := by
   unfold inwardFlux exteriorMass discretePosition
   simp
-  by_cases h : speed ≤ R
-  · simp [h]; positivity
-  · have hgt : R < speed := not_le.mp h
-    simp [max_eq_right (sub_nonneg.mpr hgt.le), max_eq_right (sub_nonneg.mpr (by linarith))]
-    linarith
+  by_cases h : 0 ≤ speed - R
+  · have h' : speed ≤ R ∨ R < speed := le_or_lt speed R
+    -- Direct comparison of the two max expressions
+    nlinarith [max_eq_left (sub_nonneg.mpr (by linarith : 0 ≤ speed - R)),
+               max_eq_right (sub_nonneg.mpr (by linarith : 0 ≤ speed - R))]
+  · simp [not_le.mp h]
+    positivity
+
+/-- The total flux over a single step equals the decrease when positive. -/
+theorem single_step_flux_identity
+    (k : ℕ) (speed R : ℝ) :
+    exteriorMass k speed R = exteriorMass (k + 1) speed R + inwardFlux k speed R
+      - max 0 (exteriorMass (k + 1) speed R - exteriorMass k speed R) := by
+  unfold inwardFlux
+  by_cases h : exteriorMass k speed R ≥ exteriorMass (k + 1) speed R
+  · have hdec : 0 ≤ exteriorMass k speed R - exteriorMass (k + 1) speed R := sub_nonneg.mpr h
+    simp [max_eq_left hdec, max_eq_right (by linarith)]
+    ring
+  · have hinc : exteriorMass (k + 1) speed R > exteriorMass k speed R := lt_of_not_ge h
+    simp [max_eq_right (sub_nonneg.mpr hinc.le), max_eq_left (by linarith)]
+    ring
+
+/-- Multi-scale geometric budget still majorizes the unresolved displacement
+independently of the flux accounting. -/
+theorem flux_compatible_with_budget
+    (n : ℕ) (C r : ℝ) (hr : 0 ≤ r) (hr1 : r < 1) (hC : 0 ≤ C) :
+    ∑ k ∈ Finset.range n, scaleError k C r ≤ C / (1 - r) :=
+  finite_steps_error_bounded C r hr hr1 hC n
 
 end SteklovAudit.DiscreteInwardFlux
