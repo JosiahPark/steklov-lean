@@ -15,17 +15,41 @@ Links such as [(7.29)] open the cited place in the [arXiv v1 PDF](https://arxiv.
 
 ## Toolchain and verification status
 
-### Reading the dependency map during a failed build
+### Main build and dependency map · December 25
 
-The December 22 [scheduled build on main](https://github.com/JosiahPark/steklov-lean/actions/runs/50940074314/job/157254719263) at [`ff6e111`](https://github.com/JosiahPark/steklov-lean/commit/ff6e111d838b8a473e425efda96729c3fe04672e) failed on Lean and Mathlib 4.35.0. The compiler reported errors in `IntegralPartialSumComparison` and `SquaredPartialSumMono`. The [audit](https://github.com/JosiahPark/steklov-lean/blob/29531d65920bc110a1d4cc2567d936f2872113ec/verification/STATUS.json) found no escape hatches and left **all 1,636 declarations unchecked**.
+The [main build](https://github.com/JosiahPark/steklov-lean/actions/runs/51847728312/job/160293082113) failed at [`4a349dd`](https://github.com/JosiahPark/steklov-lean/commit/4a349dd8b7d55e759bf463858f4e62c87c50c9bb) on [Lean](https://github.com/JosiahPark/steklov-lean/blob/4a349dd8b7d55e759bf463858f4e62c87c50c9bb/lean-toolchain) and [Mathlib](https://github.com/JosiahPark/steklov-lean/blob/4a349dd8b7d55e759bf463858f4e62c87c50c9bb/lake-manifest.json) 4.35.0. Lean reported errors in five modules. The [audit](https://github.com/JosiahPark/steklov-lean/blob/10b0d8d195dd1ade2420fd23e19649449b4329a8/verification/STATUS.json) checked **0 of 1,652 declarations** and found two unfinished proofs in `FiniteDimCumulativeTransfer`. **0 of 6** hypotheses H1–H6 are proved for the tetrahedron’s Dirichlet-to-Neumann operator. [Theorem 11.1] remains conditional.
 
 The [last passing build](https://github.com/JosiahPark/steklov-lean/actions/runs/50586550811) verified all **1,621 declarations** at [`19c9e2c`](https://github.com/JosiahPark/steklov-lean/commit/19c9e2cfe00b84fa35b3137f65a8811382df16b2) with standard axioms. [Passing audit](https://github.com/JosiahPark/steklov-lean/blob/66e1cd00ac87982b92c179237fe50942af859dd9/verification/STATUS.json)
 
-The [dependency map](https://github.com/JosiahPark/steklov-lean/tree/ff6e111d838b8a473e425efda96729c3fe04672e/docs/map) now [uses the last passing build for colors](https://github.com/JosiahPark/steklov-lean/blob/ff6e111d838b8a473e425efda96729c3fe04672e/tools/build_map.py#L260-L301) when compilation fails. All 1,621 names in the [saved list](https://github.com/JosiahPark/steklov-lean/blob/ff6e111d838b8a473e425efda96729c3fe04672e/docs/map/last_passing.json) match the passing audit. The map classifies 286 as outright paper steps, 69 as conditional steps and 1,266 as supporting lemmas. The **15 pending** entries are the declarations added since that pass. H1–H6 remain open for the tetrahedron operator, so [Theorem 11.1] remains conditional.
+During a failed build, the [dependency map](https://github.com/JosiahPark/steklov-lean/blob/95b4d045af0658405ccd224e69f5bc234a08fb6c/docs/map/README.md) [matches names](https://github.com/JosiahPark/steklov-lean/blob/4a349dd8b7d55e759bf463858f4e62c87c50c9bb/tools/build_map.py#L260-L301) against the [saved passing list](https://github.com/JosiahPark/steklov-lean/blob/4a349dd8b7d55e759bf463858f4e62c87c50c9bb/docs/map/last_passing.json). The revised Bessel module replaces five old names with seven new ones. That leaves **1,616 matches** (286 outright paper steps, 69 conditional steps and 1,261 supporting lemmas). The colors describe the earlier audit. The **36 pending names** comprise 15 dihedral and finite-sum results, 9 finite-dimensional results, 5 discrete propagation results and 7 Bessel results.
+
+### Finite-dimensional transfer in §7
+
+[`FiniteDimCumulativeTransfer`](https://github.com/JosiahPark/steklov-lean/blob/4a349dd8b7d55e759bf463858f4e62c87c50c9bb/SteklovAudit/FiniteDimCumulativeTransfer.lean#L24-L47) declares the index types of `FiniteSpectralData` implicitly but supplies them explicitly. Lean also rejects the computable definitions of the two counting functions because they compare real numbers.
+
+**The proposed transfer estimates have a counterexample.** The proofs of [`finite_dim_cumulative_transfer` and `zero_defect_exact_transfer`](https://github.com/JosiahPark/steklov-lean/blob/4a349dd8b7d55e759bf463858f4e62c87c50c9bb/SteklovAudit/FiniteDimCumulativeTransfer.lean#L52-L85) both contain proof placeholders. Take one eigenvalue on each side, both zero, with `J = K = 0`, defect bound `C = 0`, cutoff `L = 0` and weights `q = 1`, `r = 0`. Both weight conditions hold because they multiply by `J`. The counts are 1 and 0, while the proposed error bound is 0. This contradicts both conclusions.
+
+[`PermutationExactTransfer`](https://github.com/JosiahPark/steklov-lean/blob/4a349dd8b7d55e759bf463858f4e62c87c50c9bb/SteklovAudit/PermutationExactTransfer.lean#L28-L65) requires a bijection preserving eigenvalues and weights. [`FiniteDimLocalizedHSTail`](https://github.com/JosiahPark/steklov-lean/blob/4a349dd8b7d55e759bf463858f4e62c87c50c9bb/SteklovAudit/FiniteDimLocalizedHSTail.lean#L39-L87) targets a zero tail above the largest eigenvalue of a fixed finite spectrum. Both import the failing transfer module. All nine declarations across the three files await verification. The continuum estimates [(7.2)] and [(7.29)] remain open.
+
+### Discrete moving cutoffs in §9
+
+In [`discrete_light_cone`](https://github.com/JosiahPark/steklov-lean/blob/4a349dd8b7d55e759bf463858f4e62c87c50c9bb/SteklovAudit/DiscreteMultiScalePropagation.lean#L28-L32), the rewrite closes the goal before line 32. This blocks [`DiscreteMovingCutoff`](https://github.com/JosiahPark/steklov-lean/blob/4a349dd8b7d55e759bf463858f4e62c87c50c9bb/SteklovAudit/DiscreteMovingCutoff.lean#L29-L56). Its two statements compare a particle’s position with an expanding radius, first for a faster cutoff and then with a speed margin of at least `C/(1 − r)` for geometric errors. All five declarations in these two files await verification. The continuum propagation estimate [(9.1)] and the edge hypothesis H5 remain open.
+
+### Bessel integrand in F3.3
+
+[CI](https://github.com/JosiahPark/steklov-lean/actions/runs/51847728312/job/160293082113) compiled the revised [`KBesselIntegrand`](https://github.com/JosiahPark/steklov-lean/blob/4a349dd8b7d55e759bf463858f4e62c87c50c9bb/SteklovAudit/Foundations/KBesselIntegrand.lean#L47-L93) module. Its seven declarations include the derivative identity `hasDerivAt_flux` and the finite-interval identity `integral_bessel_integrand`. All seven await the project axiom audit. The full Bessel equation still requires differentiation under the integral and a proof that the boundary term tends to zero.
+
+### Branch results and toolchain compatibility
+
+The [`collocation-2026-12-24-late-combined` branch](https://github.com/JosiahPark/steklov-lean/commit/175c163e453041675fa15bcf73b42c5310cf33a8) includes `DiscreteInwardFlux` and `HSTailPermutationCombined`. Its [build failed](https://github.com/JosiahPark/steklov-lean/actions/runs/51675073305), and its [1,657 unchecked declarations](https://github.com/JosiahPark/steklov-lean/blob/18ea5fe1241cface60fa3a85f006b1afbb1f4b68/verification/STATUS.json) belong to that branch snapshot.
+
+Main pins [Lean](lean-toolchain) and [Mathlib](lake-manifest.json) to 4.35.0. The original [4.36 PR build](https://github.com/JosiahPark/steklov-lean/actions/runs/48664429797) failed. A later build on `codex/verify-lean-4.36` passed on matching 4.36.0 pins at [`8130304`](https://github.com/JosiahPark/steklov-lean/commit/8130304b1f1923e9f68dfc33def527048b269131) and audited all 1,498 declarations in that snapshot. The 1,652 declarations on `main` at [`4a349dd`](https://github.com/JosiahPark/steklov-lean/commit/4a349dd8b7d55e759bf463858f4e62c87c50c9bb) still need a 4.36.0 audit. [Passing 4.36 CI](https://github.com/JosiahPark/steklov-lean/actions/runs/49006505846) · [Branch audit record](https://github.com/JosiahPark/steklov-lean/blob/d5bf9c167bc85a7e1e5798fab47ce88db9329c0c/verification/STATUS.json)
+
+For 4.37.0-rc2, the [PR build](https://github.com/JosiahPark/steklov-lean/actions/runs/48693575721) and the [verification-branch build](https://github.com/JosiahPark/steklov-lean/actions/runs/49006512313) were cancelled. Compatibility at those pins remains unverified.
 
 ### Geometric comparison and finite sums in §7
 
-The 15 pending entries are in `DihedralPartialSumRate` (3), `GeometricFiniteRemainder` (2), `IntegralPartialSumComparison` (3), `IntegralRemainderTwoSided` (4) and `SquaredPartialSumMono` (3). The [December 21 build](https://github.com/JosiahPark/steklov-lean/actions/runs/50887245001/job/157080300421) already showed the same two compiler failures.
+The 15 pending entries in this group are in `DihedralPartialSumRate` (3), `GeometricFiniteRemainder` (2), `IntegralPartialSumComparison` (3), `IntegralRemainderTwoSided` (4) and `SquaredPartialSumMono` (3). The [December 21 build](https://github.com/JosiahPark/steklov-lean/actions/runs/50887245001/job/157080300421) already showed errors in the two partial-sum modules.
 
 #### Which limit do the dihedral samples approach?
 
@@ -39,7 +63,7 @@ A valid target for Lean is convergence to `L = ∑_{k≥1} f(k)`, the sum of the
 
 #### Revised geometric remainder
 
-The [December 21 revision](https://github.com/JosiahPark/steklov-lean/commit/00d6ec0fb18712dd8e9675f41925c3deba3660ac) removed the three proof placeholders from [`IntegralRemainderTwoSided.lean`](https://github.com/JosiahPark/steklov-lean/blob/03a47ffd437d4a499bf06a6606fecbfea1e7fefc/SteklovAudit/IntegralRemainderTwoSided.lean). The audit found no remaining escape hatches. All four declarations in that file still await verification.
+The [December 21 revision](https://github.com/JosiahPark/steklov-lean/commit/00d6ec0fb18712dd8e9675f41925c3deba3660ac) removed the three proof placeholders from [`IntegralRemainderTwoSided.lean`](https://github.com/JosiahPark/steklov-lean/blob/03a47ffd437d4a499bf06a6606fecbfea1e7fefc/SteklovAudit/IntegralRemainderTwoSided.lean). The December 25 audit flags no escape hatches in this file. All four declarations in that file still await verification.
 
 - [`majorant_integral`](https://github.com/JosiahPark/steklov-lean/blob/03a47ffd437d4a499bf06a6606fecbfea1e7fefc/SteklovAudit/IntegralRemainderTwoSided.lean#L30-L38) targets the continuous integral `I = C/α` for `C = 4(π − α)/α` and `0 < α < π`.
 - [`discrete_majorant_partial_to_infinite`](https://github.com/JosiahPark/steklov-lean/blob/03a47ffd437d4a499bf06a6606fecbfea1e7fefc/SteklovAudit/IntegralRemainderTwoSided.lean#L40-L73) compares the partial sum `S = ∑_{k=1}^N Cr^k` with the infinite geometric sum `G = Cr/(1 − r)`, where `r = exp(−α)`. The bound is the geometric tail `T = Cr^(N+1)/(1 − r)`. The draft still references `tsum_geometric_succ_of_lt_one`, the same name that fails to resolve in `IntegralPartialSumComparison`. The finite identity alone gives `G − S = T`.
@@ -58,12 +82,12 @@ A direct argument for the earlier target [`eventual_decreasing_integrand`](https
 
 Indeed, `t/sinh(t)` decreases for `t > 0` because `t cosh(t) − sinh(t)` starts at zero and has positive derivative `t sinh(t)`. This gives the threshold `V = 1` on paper. The Lean proof remains open.
 
-#### Current build blockers
+#### Build blockers for the dihedral estimates
 
-The edits after the [1,624-declaration build](https://github.com/JosiahPark/steklov-lean/actions/runs/50627089972) and the [1,627-declaration build](https://github.com/JosiahPark/steklov-lean/actions/runs/50654826735) fixed the sum notation. The [previous audit](https://github.com/JosiahPark/steklov-lean/blob/1b51fff98458ea5eb1f15311c872fcfb96b9a993/verification/STATUS.json) recorded 1,629 unchecked declarations. Both compiler failures persist after the December 21 revision.
+[`DihedralEventualMono.lean`](https://github.com/JosiahPark/steklov-lean/blob/4a349dd8b7d55e759bf463858f4e62c87c50c9bb/SteklovAudit/DihedralEventualMono.lean#L1) contains only `PLACEHOLDER_WILL_READ`. Lean rejects it at line 1, so there is no declaration for the map to count. The two partial-sum modules also still fail.
 
-- In [`SquaredPartialSumMono.frobenius_sq_mono`](https://github.com/JosiahPark/steklov-lean/blob/26696a02abd09686318e5844f01179a6f55edbae/SteklovAudit/SquaredPartialSumMono.lean#L30-L48), `congr 1` closes the first equality before `funext`. Use `rfl` for that equality and pass `h_inj.injOn` to `Finset.sum_image`. For the sum of squares `S(N)`, `uniform_cutoff_constant` targets `S(N) ≤ K(1 + L)²` for `N ≤ Nmax` and `L ≥ 0`, with `K = max (S(Nmax)) 1`.
-- In [`IntegralPartialSumComparison`](https://github.com/JosiahPark/steklov-lean/blob/26696a02abd09686318e5844f01179a6f55edbae/SteklovAudit/IntegralPartialSumComparison.lean#L37-L95), the pointwise estimate needs `α + (π − α) = π`, and the range conversion leaves a conditional expression. The pinned toolchain cannot resolve `tsum_geometric_succ_of_lt_one` or `Finset.sum_le_tsum`. A finite proof can use `Finset.sum_range` and `geom_sum_mul_neg`. For the squared bound, first use `Finset.sum_sq_le_sq_sum_of_nonneg` to show `∑ fₖ² ≤ (∑ fₖ)²`.
+- In [`SquaredPartialSumMono.frobenius_sq_mono`](https://github.com/JosiahPark/steklov-lean/blob/4a349dd8b7d55e759bf463858f4e62c87c50c9bb/SteklovAudit/SquaredPartialSumMono.lean#L30-L48), `congr 1` closes the first equality before `funext`. Use `rfl` for that equality and pass `h_inj.injOn` to `Finset.sum_image`. For the sum of squares `S(N)`, `uniform_cutoff_constant` targets `S(N) ≤ K(1 + L)²` for `N ≤ Nmax` and `L ≥ 0`, with `K = max (S(Nmax)) 1`.
+- In [`IntegralPartialSumComparison`](https://github.com/JosiahPark/steklov-lean/blob/4a349dd8b7d55e759bf463858f4e62c87c50c9bb/SteklovAudit/IntegralPartialSumComparison.lean#L56-L96), line 57 now rewrites `α + (π − α) = π`. At line 65 the conversion to a range sum still leaves an `if` whose condition follows from range membership. Line 73 runs after the goal has closed. The pinned toolchain cannot resolve `tsum_geometric_succ_of_lt_one` or `Finset.sum_le_tsum`. A finite geometric sum avoids both references. For line 96, first show `∑ fₖ² ≤ (∑ fₖ)²` using nonnegativity, then square the bound on `∑ fₖ`.
 
 #### Pending bounds for the discrete samples
 
@@ -179,10 +203,6 @@ The critical missing step is a construction of $P$, $z$ and $r$ for the actual e
 [PR #8](https://github.com/JosiahPark/steklov-lean/pull/8) merged the propagation and saturation repairs into main. Its [proof commit](https://github.com/JosiahPark/steklov-lean/commit/0aa01589cc90a99c4b60072d766081e6634fb10c) passed `lake build` and the axiom audit on Lean 4.35.0. All 1,491 declarations verified using only standard axioms. See the [passing branch run](https://github.com/JosiahPark/steklov-lean/actions/runs/48904099790), the [merge build on main](https://github.com/JosiahPark/steklov-lean/actions/runs/48905605058), and the [current audit](verification/STATUS.md).
 
 In the [propagation module](SteklovAudit/FiniteDomainPropagationAbstract.lean), `multi_scale_error_remainder` gives the exact unused budget after the first `n` scales as `C * r ^ n / (1 - r)` for real `r < 1`. The weighted finite-sum bound and the [finite-dimensional saturation equalities](SteklovAudit/SaturationExample.lean) also verified. The continuum estimate [(9.1)] and all six hypotheses H1–H6 for the tetrahedron operator remain open. [Theorem 11.1] remains conditional on those hypotheses.
-
-Main pins [Lean](lean-toolchain) and [Mathlib](lake-manifest.json) to 4.35.0. The original [4.36 PR build](https://github.com/JosiahPark/steklov-lean/actions/runs/48664429797) failed. A later build on `codex/verify-lean-4.36` passed on matching 4.36.0 pins at [`8130304`](https://github.com/JosiahPark/steklov-lean/commit/8130304b1f1923e9f68dfc33def527048b269131) and audited all 1,498 declarations in that snapshot. The 1,636 declarations on `main` at `34012b6` still need a 4.36.0 audit. [Passing 4.36 CI](https://github.com/JosiahPark/steklov-lean/actions/runs/49006505846) · [Branch audit record](https://github.com/JosiahPark/steklov-lean/blob/d5bf9c167bc85a7e1e5798fab47ce88db9329c0c/verification/STATUS.json)
-
-For 4.37.0-rc2, the [PR build](https://github.com/JosiahPark/steklov-lean/actions/runs/48693575721) and the [verification-branch build](https://github.com/JosiahPark/steklov-lean/actions/runs/49006512313) were cancelled. Compatibility at those pins remains unverified.
 
 ## A. Checklist for Lemma 7.1' (uniform localized Hilbert–Schmidt bound)
 
