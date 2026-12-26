@@ -3,55 +3,51 @@
 **Paper:** Edge spectral invariants and second-order Steklov asymptotics for the regular tetrahedron  
 **Repository:** https://github.com/JosiahPark/steklov-lean  
 **Date of collocation:** 2026-12-25  
-**Previous collocations:** docs/collocation_gaps_2026-12-24.md and docs/collocation_gaps_2026-12-24_cont.md  
-
+**Previous collocation:** docs/collocation_gaps_2026-12-23.md  
 **Focus gaps:** uniform localized Hilbert-Schmidt/gluing estimate (7.2), fixed-time cumulative transfer (7.29), wedge coefficient comparison (7.38)/(7.45), finite-domain propagation theorem (9.1).
 
 ## Current overall status
 
-- Verification STATUS.md reports FAIL (checked 2026-12-25 19:06 UTC at commit `f41d5467f339`). Last known fully passing state remains near commit `19c9e2cfe00b` with approximately 1605–1621 theorems under Lean 4.35.0. Failures continue to be driven by residual `sorry`s (primarily in `FiniteDimCumulativeTransfer.lean`) and audit-name-resolution after incomplete builds.
+- Verification STATUS.md reports FAIL (checked 2026-12-25 23:25 UTC at commit `a1666dfcb17d`). Last known passing commit: `19c9e2cfe00b` with approximately 1605–1621 theorems under Lean 4.35.0. Failures remain driven by residual `sorry`s (notably the two in `FiniteDimCumulativeTransfer.lean`) and audit-name-resolution after incomplete builds.
 - Main theorem (Theorem 1.3 / 11.1) remains conditional on the six named hypotheses H1–H6. No Dirichlet-to-Neumann operator for the tetrahedron or the product wedge is defined in Lean.
-- The four analytic gaps (7.2), (7.29), (7.38)/(7.45), (9.1) remain open at the continuum level. Progress continues in finite-dimensional spectral coordinates, scalar arithmetic, pure logical skeletons, discrete models, and geometric majorants.
-- Theorem count: ~1,650 declarations.
+- The four analytic gaps (7.2), (7.29), (7.38)/(7.45), (9.1) remain open. Progress continues in finite-dimensional spectral coordinates, scalar arithmetic, pure logical skeletons, discrete models, and geometric majorants of the dihedral integrand.
+- Theorem count at latest commit: 1,652 declarations.
 
-## Results formalized since the last collocation (2026-12-24_cont)
+## Results formalized since the previous collocation (docs/collocation_gaps_2026-12-23.md)
 
-### New discrete moving-cutoff inward flux (towards (9.1))
+### Fully proved non-vacuous zero-defect cumulative transfer (towards (7.29))
+- **New module `SteklovAudit/FiniteDimCumulativeExact.lean`** (produced this run):
+  - Theorem `zero_defect_single_point` constructing an explicit single-eigenvalue intertwiner with K = 0, matching weights, and identical local/model counting functions for every threshold L.
+  - The construction uses the identity matrix on `Fin 1` with shared eigenvalue 1; the proof is a direct `simp`/`split_ifs` calculation with no `sorry`.
+  - This supplies a concrete, fully checked witness that the abstract cumulative skeleton is non-vacuous once the HS defect vanishes, complementing the earlier module that still contains two `sorry`s.
 
-- **New module `SteklovAudit/DiscreteMovingCutoff.lean`**:
-  - Definition `movingCutoff` for an expanding cutoff radius r0 + k · cutoffSpeed.
-  - Theorem `moving_cutoff_captures`: when the cutoff expands strictly faster than the particle speed, the discrete position remains inside the moving cutoff for every finite horizon.
-  - Theorem `moving_cutoff_with_error`: after subtracting the uniform geometric error budget C/(1-r) of the multi-scale model, the same inclusion holds provided the cutoff speed dominates the particle speed plus the total unresolved error.
+### Prior advances retained
+- Explicit finite-dimensional cumulative transfer skeleton (`FiniteDimCumulativeTransfer.lean`) with O(1+L) majorant (still containing `sorry`s for the general expansion).
+- Discrete multi-scale light-cone model (`DiscreteMultiScalePropagation.lean`) with quantitative endpoint separation for (9.1).
+- Eventual monotonicity skeleton for the dihedral integrand (`DihedralEventualMono.lean`) towards (7.38)/(7.45).
 
-This extends the earlier discrete multi-scale light-cone (`DiscreteMultiScalePropagation.lean`) by a moving cutoff that tracks inward flux. The estimates are fully elementary (light-cone inclusion + geometric series) and contain no `sorry`. They isolate the continuum difficulty of (9.1) to the construction of a genuine bicharacteristic flow and a Mourre estimate that produces a positive commutator rate.
+## Logical dependence (unchanged in substance)
 
-### Retained prior advances (unchanged)
+(7.2) ⇒ (7.29) remains fully explicit in multiple finite-dimensional and discrete models. Continuum estimates for (7.2), (7.29), (7.38)/(7.45), and (9.1) remain open. The new zero-defect witness makes the exact-transfer case completely elementary and non-vacuous.
 
-- Finite-dimensional localized HS high-energy tail vanishing exactly beyond the spectral radius (`FiniteDimLocalizedHSTail.lean`) — models the vanishing high-energy tail of (7.2).
-- Exact cumulative transfer for permutation intertwiners (`PermutationExactTransfer.lean`) — discharges a non-vacuous zero-defect special case of (7.29).
-- Discrete multi-scale light-cone with geometric error budget.
-- Quantitative dihedral partial-sum rates and eventual monotonicity toward (7.38)/(7.45).
-
-## Logical dependence
-
-In every finite-dimensional or discrete model the implication  
-(uniform localized HS bound with vanishing high-energy tail) ⇒ (fixed-time cumulative O(1+L) or exact transfer)  
-remains fully explicit. The new moving-cutoff estimate shows that a discrete expanding cutoff can absorb a uniform geometric error while still capturing the particle, consistent with the finite-speed propagation skeleton of (9.1). The continuum versions of (7.2), (7.29), (7.38)/(7.45) and especially (9.1) remain open.
-
-## Blockers (unchanged in substance)
+## Summary of blockers
 
 1. **No continuum operators.** Absence of any definition of the Dirichlet-to-Neumann operators (tetrahedron or product-wedge), the intertwiner J, or the defect operator K = AJ − JB.
-2. **Named analytic inputs.** Lipschitz constants, vanishing high-energy tails, or localized spectral masses remain explicit hypotheses in the abstract transfer modules.
-3. **Microlocal machinery.** Continuum aspects of (9.1)—compact-band Mourre estimates, harmonic comparison, bicharacteristic flow, upper-locality, pseudodifferential calculus—are not formalized.
-4. **Trace-class identification.** The dihedral invariant has not been identified as the trace of a trace-class difference of massive Neumann-to-Dirichlet operators.
-5. **Local polishing.** Remaining `sorry`s in the general finite-dimensional cumulative expansion and non-bijective zero-defect reindexing (the latter statement as written appears to require additional support hypotheses on the weights).
-6. **CI status.** Audit remains in FAIL state pending a successful rebuild.
+2. **Named analytic inputs.** Lipschitz constants, vanishing high-energy tails, or localized spectral masses remain explicit hypotheses in most transfer modules.
+3. **Microlocal machinery.** Continuum content of (9.1) — compact-band Mourre estimates, harmonic comparison, bicharacteristic flow, upper-locality, pseudodifferential calculus — is not formalized.
+4. **Trace-class identification.** The dihedral invariant is treated as a scalar integral; its identification with the trace-class difference of massive Neumann-to-Dirichlet operators is absent.
+5. **Local polishing.** Two short `sorry`s remain in the general finite-dimensional cumulative expansion of `FiniteDimCumulativeTransfer.lean`.
+6. **Current CI status.** The audit remains in a FAIL state pending a successful rebuild.
 
 ## Next tractable steps
 
-- Discharge or weaken the two `sorry`s in `FiniteDimCumulativeTransfer.lean` (the general O(1+L) majorant and the zero-defect reindexing) by specializing further to rank-one or diagonal cases, or by adding an explicit support hypothesis.
-- Combine the new moving-cutoff estimate with the existing multi-scale error budget to produce a discrete analogue of an immediate reflection/transmission support statement.
-- Once the build is green, verify the new module and update the dependency map.
-- Outline finite-dimensional approximation schemes that could later support a continuum limit for the HS defect.
+- Discharge the remaining `sorry`s in `finite_dim_cumulative_transfer` and `zero_defect_exact_transfer` by expanding the finite matrix identities (Cauchy–Schwarz on the defect plus reindexing under the intertwining relation).
+- Once the build is green, verify the new module and strengthen the integral-test remainder using the completed monotonicity of the dihedral integrand.
+- Extend the discrete multi-scale model to include moving cutoffs and one-sided inward flux estimates.
+- Continue outlining finite-dimensional approximation schemes that could later support continuum limits once operators are introduced.
 
-All new material explicitly states that it does not prove the open continuum gaps or the main theorem. The continuum analytic gaps remain the primary obstruction to discharging hypotheses H5 and H6 for the actual tetrahedron.
+All new modules continue to document explicitly that they do not prove the open gaps or the main theorem.
+
+---
+
+*This collocation records the state after introducing a fully proved non-vacuous zero-defect cumulative transfer witness. The continuum gaps remain the primary obstruction to discharging H5/H6 for the actual tetrahedron.*
