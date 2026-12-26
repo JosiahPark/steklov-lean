@@ -1,8 +1,8 @@
 # Lean verification status: FAIL
 
-Checked 2026-12-26 00:12 UTC at commit `6a364c1f803b`. Last passing commit: `19c9e2cfe00b`.
+Checked 2026-12-26 00:22 UTC at commit `b28a6a22177b`. Last passing commit: `19c9e2cfe00b`.
 
-Library declarations checked: 0 of 1652 theorems compile with only Lean's standard axioms.
+Library declarations checked: 0 of 1653 theorems compile with only Lean's standard axioms.
 
 Ledger inputs proved for the actual operator: 0 of 6. The other inputs are named hypotheses; the two counts are separate.
 
@@ -19,7 +19,7 @@ Named hypotheses behind the conditional main theorem (`MainConditional.lean`): 6
 - H5 edge: (11.3), fed by (7.29), (7.38)/(7.45), (9.1).
 - H6 face: Lemma 7.4 with Section 10.2.
 
-Modules audited: 291 files; files declaring theorems but with 0 audited declarations: 289 FOUND
+Modules audited: 292 files; files declaring theorems but with 0 audited declarations: 290 FOUND
   - SteklovAudit.lean
   - AbstractHSDefect.lean
   - AbstractHSDefectClosed.lean
@@ -61,6 +61,7 @@ Modules audited: 291 files; files declaring theorems but with 0 audited declarat
   - EdgeFromModel.lean
   - EdgeLength.lean
   - EdgeMomentum.lean
+  - FiniteDimCumulativeExact.lean
   - FiniteDimCumulativeTransfer.lean
   - FiniteDimGoodFamilyCutoff.lean
   - FiniteDimLocalizedHSTail.lean
@@ -675,6 +676,7 @@ Tautologies (proof is one of the theorem's own hypotheses): none
 | EdgeMomentum.lean | `SteklovAudit.EdgeMomentum.kernel_integrable` | NOT CHECKED (name not found by Lean) |
 | EdgeMomentum.lean | `SteklovAudit.EdgeMomentum.edge_momentum` | NOT CHECKED (name not found by Lean) |
 | EdgeMomentum.lean | `SteklovAudit.EdgeMomentum.formula_3_13` | NOT CHECKED (name not found by Lean) |
+| FiniteDimCumulativeExact.lean | `SteklovAudit.FiniteDimCumulativeExact.zero_defect_single_point` | NOT CHECKED (name not found by Lean) |
 | FiniteDimCumulativeTransfer.lean | `SteklovAudit.FiniteDimCumulativeTransfer.finite_dim_cumulative_transfer` | NOT CHECKED (name not found by Lean) |
 | FiniteDimCumulativeTransfer.lean | `SteklovAudit.FiniteDimCumulativeTransfer.cumulative_transfer_nonvacuous` | NOT CHECKED (name not found by Lean) |
 | FiniteDimCumulativeTransfer.lean | `SteklovAudit.FiniteDimCumulativeTransfer.zero_defect_exact_transfer` | NOT CHECKED (name not found by Lean) |

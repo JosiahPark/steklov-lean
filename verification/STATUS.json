@@ -1,10 +1,10 @@
 {
-  "checked_at": "2026-12-26 00:12 UTC",
+  "checked_at": "2026-12-26 00:22 UTC",
   "lean_exit_code": 1,
-  "commit": "6a364c1f803b3f364938ad5126f0e078201678da",
+  "commit": "b28a6a22177b66aeb9090470f7531ddba9b651f5",
   "last_passing_commit": "19c9e2cfe00b84fa35b3137f65a8811382df16b2",
   "library_declarations_checked": 0,
-  "library_declarations": 1652,
+  "library_declarations": 1653,
   "ledger_inputs_proved_for_operator": 0,
   "ledger_inputs": 6,
   "build_errors": [
@@ -29,7 +29,7 @@
     "error: SteklovAudit/SquaredPartialSumMono.lean:43:25: Application type mismatch: The argument",
     "error: build failed"
   ],
-  "theorems": 1652,
+  "theorems": 1653,
   "verified": 0,
   "problems": [
     "SteklovAudit.tetra_face_count",
@@ -389,6 +389,7 @@
     "SteklovAudit.EdgeMomentum.kernel_integrable",
     "SteklovAudit.EdgeMomentum.edge_momentum",
     "SteklovAudit.EdgeMomentum.formula_3_13",
+    "SteklovAudit.FiniteDimCumulativeExact.zero_defect_single_point",
     "SteklovAudit.FiniteDimCumulativeTransfer.finite_dim_cumulative_transfer",
     "SteklovAudit.FiniteDimCumulativeTransfer.cumulative_transfer_nonvacuous",
     "SteklovAudit.FiniteDimCumulativeTransfer.zero_defect_exact_transfer",
@@ -1725,6 +1726,7 @@
     "module with theorems but 0 audited declarations: EdgeFromModel.lean",
     "module with theorems but 0 audited declarations: EdgeLength.lean",
     "module with theorems but 0 audited declarations: EdgeMomentum.lean",
+    "module with theorems but 0 audited declarations: FiniteDimCumulativeExact.lean",
     "module with theorems but 0 audited declarations: FiniteDimCumulativeTransfer.lean",
     "module with theorems but 0 audited declarations: FiniteDimGoodFamilyCutoff.lean",
     "module with theorems but 0 audited declarations: FiniteDimLocalizedHSTail.lean",
@@ -2183,6 +2185,11 @@
     {
       "file": "EdgeMomentum.lean",
       "declared": 8,
+      "audited": 0
+    },
+    {
+      "file": "FiniteDimCumulativeExact.lean",
+      "declared": 1,
       "audited": 0
     },
     {
@@ -3473,6 +3480,7 @@
     "EdgeFromModel.lean",
     "EdgeLength.lean",
     "EdgeMomentum.lean",
+    "FiniteDimCumulativeExact.lean",
     "FiniteDimCumulativeTransfer.lean",
     "FiniteDimGoodFamilyCutoff.lean",
     "FiniteDimLocalizedHSTail.lean",
@@ -5877,6 +5885,12 @@
     {
       "file": "EdgeMomentum.lean",
       "theorem": "SteklovAudit.EdgeMomentum.formula_3_13",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "FiniteDimCumulativeExact.lean",
+      "theorem": "SteklovAudit.FiniteDimCumulativeExact.zero_defect_single_point",
       "axioms": null,
       "status": "NOT CHECKED (name not found by Lean)"
     },
