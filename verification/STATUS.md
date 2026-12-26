@@ -1,8 +1,8 @@
 # Lean verification status: FAIL
 
-Checked 2026-12-26 02:25 UTC at commit `102066eff671`. Last passing commit: `19c9e2cfe00b`.
+Checked 2026-12-26 04:12 UTC at commit `f458ad24c487`. Last passing commit: `19c9e2cfe00b`.
 
-Library declarations checked: 0 of 1655 theorems compile with only Lean's standard axioms.
+Library declarations checked: 0 of 1657 theorems compile with only Lean's standard axioms.
 
 Ledger inputs proved for the actual operator: 0 of 6. The other inputs are named hypotheses; the two counts are separate.
 
@@ -19,7 +19,7 @@ Named hypotheses behind the conditional main theorem (`MainConditional.lean`): 6
 - H5 edge: (11.3), fed by (7.29), (7.38)/(7.45), (9.1).
 - H6 face: Lemma 7.4 with Section 10.2.
 
-Modules audited: 292 files; files declaring theorems but with 0 audited declarations: 290 FOUND
+Modules audited: 293 files; files declaring theorems but with 0 audited declarations: 291 FOUND
   - SteklovAudit.lean
   - AbstractHSDefect.lean
   - AbstractHSDefectClosed.lean
@@ -55,6 +55,7 @@ Modules audited: 292 files; files declaring theorems but with 0 audited declarat
   - DiscreteMultiScalePropagation.lean
   - DiscretePropagationModel.lean
   - DiscreteReflectionSupport.lean
+  - DiscreteSpectralGapObstruction.lean
   - DuhamelLocalized.lean
   - DuhamelOperatorFin.lean
   - DuhamelSpectral.lean
@@ -635,6 +636,8 @@ Tautologies (proof is one of the theorem's own hypotheses): none
 | DiscreteReflectionSupport.lean | `SteklovAudit.DiscreteReflectionSupport.discrete_immediate_support_reflection` | NOT CHECKED (name not found by Lean) |
 | DiscreteReflectionSupport.lean | `SteklovAudit.DiscreteReflectionSupport.discrete_immediate_support_transmission` | NOT CHECKED (name not found by Lean) |
 | DiscreteReflectionSupport.lean | `SteklovAudit.DiscreteReflectionSupport.discrete_support_with_error_budget` | NOT CHECKED (name not found by Lean) |
+| DiscreteSpectralGapObstruction.lean | `SteklovAudit.DiscreteSpectralGapObstruction.discrete_resonance_ejection` | NOT CHECKED (name not found by Lean) |
+| DiscreteSpectralGapObstruction.lean | `SteklovAudit.DiscreteSpectralGapObstruction.discrete_resonance_captured_when_gap_small` | NOT CHECKED (name not found by Lean) |
 | DuhamelLocalized.lean | `SteklovAudit.DuhamelLocalized.conj_diag_mul` | NOT CHECKED (name not found by Lean) |
 | DuhamelLocalized.lean | `SteklovAudit.DuhamelLocalized.diagonal_mul_comm` | NOT CHECKED (name not found by Lean) |
 | DuhamelLocalized.lean | `SteklovAudit.DuhamelLocalized.conj_diag_comm` | NOT CHECKED (name not found by Lean) |

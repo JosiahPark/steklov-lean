@@ -1,10 +1,10 @@
 {
-  "checked_at": "2026-12-26 02:25 UTC",
+  "checked_at": "2026-12-26 04:12 UTC",
   "lean_exit_code": 1,
-  "commit": "102066eff6715abe9265decea47e7175f3c8922d",
+  "commit": "f458ad24c4879558b7bf2af01599a02bcb44def4",
   "last_passing_commit": "19c9e2cfe00b84fa35b3137f65a8811382df16b2",
   "library_declarations_checked": 0,
-  "library_declarations": 1655,
+  "library_declarations": 1657,
   "ledger_inputs_proved_for_operator": 0,
   "ledger_inputs": 6,
   "build_errors": [
@@ -29,7 +29,7 @@
     "error: SteklovAudit/SquaredPartialSumMono.lean:43:25: Application type mismatch: The argument",
     "error: build failed"
   ],
-  "theorems": 1655,
+  "theorems": 1657,
   "verified": 0,
   "problems": [
     "SteklovAudit.tetra_face_count",
@@ -348,6 +348,8 @@
     "SteklovAudit.DiscreteReflectionSupport.discrete_immediate_support_reflection",
     "SteklovAudit.DiscreteReflectionSupport.discrete_immediate_support_transmission",
     "SteklovAudit.DiscreteReflectionSupport.discrete_support_with_error_budget",
+    "SteklovAudit.DiscreteSpectralGapObstruction.discrete_resonance_ejection",
+    "SteklovAudit.DiscreteSpectralGapObstruction.discrete_resonance_captured_when_gap_small",
     "SteklovAudit.DuhamelLocalized.conj_diag_mul",
     "SteklovAudit.DuhamelLocalized.diagonal_mul_comm",
     "SteklovAudit.DuhamelLocalized.conj_diag_comm",
@@ -1722,6 +1724,7 @@
     "module with theorems but 0 audited declarations: DiscreteMultiScalePropagation.lean",
     "module with theorems but 0 audited declarations: DiscretePropagationModel.lean",
     "module with theorems but 0 audited declarations: DiscreteReflectionSupport.lean",
+    "module with theorems but 0 audited declarations: DiscreteSpectralGapObstruction.lean",
     "module with theorems but 0 audited declarations: DuhamelLocalized.lean",
     "module with theorems but 0 audited declarations: DuhamelOperatorFin.lean",
     "module with theorems but 0 audited declarations: DuhamelSpectral.lean",
@@ -2157,6 +2160,11 @@
     {
       "file": "DiscreteReflectionSupport.lean",
       "declared": 3,
+      "audited": 0
+    },
+    {
+      "file": "DiscreteSpectralGapObstruction.lean",
+      "declared": 2,
       "audited": 0
     },
     {
@@ -3476,6 +3484,7 @@
     "DiscreteMultiScalePropagation.lean",
     "DiscretePropagationModel.lean",
     "DiscreteReflectionSupport.lean",
+    "DiscreteSpectralGapObstruction.lean",
     "DuhamelLocalized.lean",
     "DuhamelOperatorFin.lean",
     "DuhamelSpectral.lean",
@@ -5641,6 +5650,18 @@
     {
       "file": "DiscreteReflectionSupport.lean",
       "theorem": "SteklovAudit.DiscreteReflectionSupport.discrete_support_with_error_budget",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "DiscreteSpectralGapObstruction.lean",
+      "theorem": "SteklovAudit.DiscreteSpectralGapObstruction.discrete_resonance_ejection",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "DiscreteSpectralGapObstruction.lean",
+      "theorem": "SteklovAudit.DiscreteSpectralGapObstruction.discrete_resonance_captured_when_gap_small",
       "axioms": null,
       "status": "NOT CHECKED (name not found by Lean)"
     },
