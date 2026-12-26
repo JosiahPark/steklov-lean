@@ -1,8 +1,8 @@
 # Lean verification status: FAIL
 
-Checked 2026-12-26 00:35 UTC at commit `65301a03ab79`. Last passing commit: `19c9e2cfe00b`.
+Checked 2026-12-26 02:11 UTC at commit `27a7fd447d77`. Last passing commit: `19c9e2cfe00b`.
 
-Library declarations checked: 0 of 1652 theorems compile with only Lean's standard axioms.
+Library declarations checked: 0 of 1655 theorems compile with only Lean's standard axioms.
 
 Ledger inputs proved for the actual operator: 0 of 6. The other inputs are named hypotheses; the two counts are separate.
 
@@ -19,7 +19,7 @@ Named hypotheses behind the conditional main theorem (`MainConditional.lean`): 6
 - H5 edge: (11.3), fed by (7.29), (7.38)/(7.45), (9.1).
 - H6 face: Lemma 7.4 with Section 10.2.
 
-Modules audited: 291 files; files declaring theorems but with 0 audited declarations: 289 FOUND
+Modules audited: 292 files; files declaring theorems but with 0 audited declarations: 290 FOUND
   - SteklovAudit.lean
   - AbstractHSDefect.lean
   - AbstractHSDefectClosed.lean
@@ -54,6 +54,7 @@ Modules audited: 291 files; files declaring theorems but with 0 audited declarat
   - DiscreteMovingCutoff.lean
   - DiscreteMultiScalePropagation.lean
   - DiscretePropagationModel.lean
+  - DiscreteReflectionSupport.lean
   - DuhamelLocalized.lean
   - DuhamelOperatorFin.lean
   - DuhamelSpectral.lean
@@ -631,6 +632,9 @@ Tautologies (proof is one of the theorem's own hypotheses): none
 | DiscretePropagationModel.lean | `SteklovAudit.DiscretePropagationModel.discrete_finite_speed_int` | NOT CHECKED (name not found by Lean) |
 | DiscretePropagationModel.lean | `SteklovAudit.DiscretePropagationModel.discrete_feeds_propagation` | NOT CHECKED (name not found by Lean) |
 | DiscretePropagationModel.lean | `SteklovAudit.DiscretePropagationModel.discrete_remainder` | NOT CHECKED (name not found by Lean) |
+| DiscreteReflectionSupport.lean | `SteklovAudit.DiscreteReflectionSupport.discrete_immediate_support_reflection` | NOT CHECKED (name not found by Lean) |
+| DiscreteReflectionSupport.lean | `SteklovAudit.DiscreteReflectionSupport.discrete_immediate_support_transmission` | NOT CHECKED (name not found by Lean) |
+| DiscreteReflectionSupport.lean | `SteklovAudit.DiscreteReflectionSupport.discrete_support_with_error_budget` | NOT CHECKED (name not found by Lean) |
 | DuhamelLocalized.lean | `SteklovAudit.DuhamelLocalized.conj_diag_mul` | NOT CHECKED (name not found by Lean) |
 | DuhamelLocalized.lean | `SteklovAudit.DuhamelLocalized.diagonal_mul_comm` | NOT CHECKED (name not found by Lean) |
 | DuhamelLocalized.lean | `SteklovAudit.DuhamelLocalized.conj_diag_comm` | NOT CHECKED (name not found by Lean) |
