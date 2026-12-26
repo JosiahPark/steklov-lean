@@ -1,8 +1,8 @@
 # Lean verification status: FAIL
 
-Checked 2026-12-26 06:40 UTC at commit `cc5ed85377cc`. Last passing commit: `19c9e2cfe00b`.
+Checked 2026-12-26 08:15 UTC at commit `19f24aaeb41e`. Last passing commit: `19c9e2cfe00b`.
 
-Library declarations checked: 0 of 1657 theorems compile with only Lean's standard axioms.
+Library declarations checked: 0 of 1660 theorems compile with only Lean's standard axioms.
 
 Ledger inputs proved for the actual operator: 0 of 6. The other inputs are named hypotheses; the two counts are separate.
 
@@ -19,7 +19,7 @@ Named hypotheses behind the conditional main theorem (`MainConditional.lean`): 6
 - H5 edge: (11.3), fed by (7.29), (7.38)/(7.45), (9.1).
 - H6 face: Lemma 7.4 with Section 10.2.
 
-Modules audited: 293 files; files declaring theorems but with 0 audited declarations: 291 FOUND
+Modules audited: 294 files; files declaring theorems but with 0 audited declarations: 292 FOUND
   - SteklovAudit.lean
   - AbstractHSDefect.lean
   - AbstractHSDefectClosed.lean
@@ -242,6 +242,7 @@ Modules audited: 293 files; files declaring theorems but with 0 audited declarat
   - PowerShiftTransfer.lean
   - ProjectedMourreCutoff.lean
   - PropagatorTrace.lean
+  - RankOneCumulativeExplicit.lean
   - RealToIntegerLaw.lean
   - RelativeCommutatorExplicit.lean
   - ResidualLink.lean
@@ -1604,6 +1605,9 @@ Tautologies (proof is one of the theorem's own hypotheses): none
 | PropagatorTrace.lean | `SteklovAudit.PropagatorTrace.propagator_trace_sq` | NOT CHECKED (name not found by Lean) |
 | PropagatorTrace.lean | `SteklovAudit.PropagatorTrace.propagator_trace` | NOT CHECKED (name not found by Lean) |
 | PropagatorTrace.lean | `SteklovAudit.PropagatorTrace.propagator_trace_of_inputs` | NOT CHECKED (name not found by Lean) |
+| RankOneCumulativeExplicit.lean | `SteklovAudit.RankOneCumulativeExplicit.loc_scalar` | NOT CHECKED (name not found by Lean) |
+| RankOneCumulativeExplicit.lean | `SteklovAudit.RankOneCumulativeExplicit.rank_one_cumulative_difference_bounded` | NOT CHECKED (name not found by Lean) |
+| RankOneCumulativeExplicit.lean | `SteklovAudit.RankOneCumulativeExplicit.rank_one_nonvacuous` | NOT CHECKED (name not found by Lean) |
 | RealToIntegerLaw.lean | `SteklovAudit.RealToIntegerLaw.twoTerm_eq_real` | NOT CHECKED (name not found by Lean) |
 | RealToIntegerLaw.lean | `SteklovAudit.RealToIntegerLaw.integer_law_of_real_law` | NOT CHECKED (name not found by Lean) |
 | RealToIntegerLaw.lean | `SteklovAudit.RealToIntegerLaw.integer_law_of_inputs` | NOT CHECKED (name not found by Lean) |
