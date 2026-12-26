@@ -1,10 +1,10 @@
 {
-  "checked_at": "2026-12-26 12:12 UTC",
+  "checked_at": "2026-12-26 12:22 UTC",
   "lean_exit_code": 1,
-  "commit": "059dc04c1b3c900a8f9babd44508f76e523ce8dc",
+  "commit": "3c6f7aee36f94975015895bb3ee62081933d95a6",
   "last_passing_commit": "19c9e2cfe00b84fa35b3137f65a8811382df16b2",
   "library_declarations_checked": 0,
-  "library_declarations": 1660,
+  "library_declarations": 1662,
   "ledger_inputs_proved_for_operator": 0,
   "ledger_inputs": 6,
   "build_errors": [
@@ -30,7 +30,7 @@
     "error: SteklovAudit/SquaredPartialSumMono.lean:43:25: Application type mismatch: The argument",
     "error: build failed"
   ],
-  "theorems": 1660,
+  "theorems": 1662,
   "verified": 0,
   "problems": [
     "SteklovAudit.tetra_face_count",
@@ -297,6 +297,8 @@
     "SteklovAudit.CuspBarrierSupport.transverse_coeff_neg",
     "SteklovAudit.CuspBarrierSupport.longitudinal_subordinate",
     "SteklovAudit.CuspBarrierSupport.admissible_exponents_nonempty",
+    "SteklovAudit.DiagonalFin2Cumulative.diagonal_fin2_cumulative_difference_bounded",
+    "SteklovAudit.DiagonalFin2Cumulative.diagonal_fin2_nonvacuous",
     "SteklovAudit.DihedralBounds.ioi_integral_exp_neg_mul",
     "SteklovAudit.DihedralBounds.dihedralCoeff_le",
     "SteklovAudit.DihedralBounds.dihedralCoeff_tetra_le",
@@ -1717,6 +1719,7 @@
     "module with theorems but 0 audited declarations: CumulativeBudgetSplit.lean",
     "module with theorems but 0 audited declarations: CumulativeTransferAbstract.lean",
     "module with theorems but 0 audited declarations: CuspBarrierSupport.lean",
+    "module with theorems but 0 audited declarations: DiagonalFin2Cumulative.lean",
     "module with theorems but 0 audited declarations: DihedralBounds.lean",
     "module with theorems but 0 audited declarations: DihedralBracket.lean",
     "module with theorems but 0 audited declarations: DihedralIntegrable.lean",
@@ -2109,7 +2112,7 @@
     },
     {
       "file": "DiagonalFin2Cumulative.lean",
-      "declared": 0,
+      "declared": 2,
       "audited": 0
     },
     {
@@ -3488,6 +3491,7 @@
     "CumulativeBudgetSplit.lean",
     "CumulativeTransferAbstract.lean",
     "CuspBarrierSupport.lean",
+    "DiagonalFin2Cumulative.lean",
     "DihedralBounds.lean",
     "DihedralBracket.lean",
     "DihedralIntegrable.lean",
@@ -5354,6 +5358,18 @@
     {
       "file": "CuspBarrierSupport.lean",
       "theorem": "SteklovAudit.CuspBarrierSupport.admissible_exponents_nonempty",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "DiagonalFin2Cumulative.lean",
+      "theorem": "SteklovAudit.DiagonalFin2Cumulative.diagonal_fin2_cumulative_difference_bounded",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "DiagonalFin2Cumulative.lean",
+      "theorem": "SteklovAudit.DiagonalFin2Cumulative.diagonal_fin2_nonvacuous",
       "axioms": null,
       "status": "NOT CHECKED (name not found by Lean)"
     },

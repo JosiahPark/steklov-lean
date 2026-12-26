@@ -1,8 +1,8 @@
 # Lean verification status: FAIL
 
-Checked 2026-12-26 12:12 UTC at commit `059dc04c1b3c`. Last passing commit: `19c9e2cfe00b`.
+Checked 2026-12-26 12:22 UTC at commit `3c6f7aee36f9`. Last passing commit: `19c9e2cfe00b`.
 
-Library declarations checked: 0 of 1660 theorems compile with only Lean's standard axioms.
+Library declarations checked: 0 of 1662 theorems compile with only Lean's standard axioms.
 
 Ledger inputs proved for the actual operator: 0 of 6. The other inputs are named hypotheses; the two counts are separate.
 
@@ -19,7 +19,7 @@ Named hypotheses behind the conditional main theorem (`MainConditional.lean`): 6
 - H5 edge: (11.3), fed by (7.29), (7.38)/(7.45), (9.1).
 - H6 face: Lemma 7.4 with Section 10.2.
 
-Modules audited: 295 files; files declaring theorems but with 0 audited declarations: 292 FOUND
+Modules audited: 295 files; files declaring theorems but with 0 audited declarations: 293 FOUND
   - SteklovAudit.lean
   - AbstractHSDefect.lean
   - AbstractHSDefectClosed.lean
@@ -44,6 +44,7 @@ Modules audited: 295 files; files declaring theorems but with 0 audited declarat
   - CumulativeBudgetSplit.lean
   - CumulativeTransferAbstract.lean
   - CuspBarrierSupport.lean
+  - DiagonalFin2Cumulative.lean
   - DihedralBounds.lean
   - DihedralBracket.lean
   - DihedralIntegrable.lean
@@ -585,6 +586,8 @@ Tautologies (proof is one of the theorem's own hypotheses): none
 | CuspBarrierSupport.lean | `SteklovAudit.CuspBarrierSupport.transverse_coeff_neg` | NOT CHECKED (name not found by Lean) |
 | CuspBarrierSupport.lean | `SteklovAudit.CuspBarrierSupport.longitudinal_subordinate` | NOT CHECKED (name not found by Lean) |
 | CuspBarrierSupport.lean | `SteklovAudit.CuspBarrierSupport.admissible_exponents_nonempty` | NOT CHECKED (name not found by Lean) |
+| DiagonalFin2Cumulative.lean | `SteklovAudit.DiagonalFin2Cumulative.diagonal_fin2_cumulative_difference_bounded` | NOT CHECKED (name not found by Lean) |
+| DiagonalFin2Cumulative.lean | `SteklovAudit.DiagonalFin2Cumulative.diagonal_fin2_nonvacuous` | NOT CHECKED (name not found by Lean) |
 | DihedralBounds.lean | `SteklovAudit.DihedralBounds.ioi_integral_exp_neg_mul` | NOT CHECKED (name not found by Lean) |
 | DihedralBounds.lean | `SteklovAudit.DihedralBounds.dihedralCoeff_le` | NOT CHECKED (name not found by Lean) |
 | DihedralBounds.lean | `SteklovAudit.DihedralBounds.dihedralCoeff_tetra_le` | NOT CHECKED (name not found by Lean) |
