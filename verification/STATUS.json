@@ -1,13 +1,14 @@
 {
-  "checked_at": "2026-12-26 08:15 UTC",
+  "checked_at": "2026-12-26 12:12 UTC",
   "lean_exit_code": 1,
-  "commit": "19f24aaeb41e4a52225caf94a4cdf0a56609b7ab",
+  "commit": "059dc04c1b3c900a8f9babd44508f76e523ce8dc",
   "last_passing_commit": "19c9e2cfe00b84fa35b3137f65a8811382df16b2",
   "library_declarations_checked": 0,
   "library_declarations": 1660,
   "ledger_inputs_proved_for_operator": 0,
   "ledger_inputs": 6,
   "build_errors": [
+    "error: SteklovAudit/DiagonalFin2Cumulative.lean:1:0: unexpected identifier; expected command",
     "error: SteklovAudit/DihedralEventualMono.lean:1:0: unexpected identifier; expected command",
     "error: SteklovAudit/DiscreteMultiScalePropagation.lean:32:2: No goals to be solved",
     "error: SteklovAudit/FiniteDimCumulativeTransfer.lean:33:27: Function expected at",
@@ -2104,6 +2105,11 @@
     {
       "file": "CuspBarrierSupport.lean",
       "declared": 3,
+      "audited": 0
+    },
+    {
+      "file": "DiagonalFin2Cumulative.lean",
+      "declared": 0,
       "audited": 0
     },
     {

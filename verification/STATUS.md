@@ -1,6 +1,6 @@
 # Lean verification status: FAIL
 
-Checked 2026-12-26 08:15 UTC at commit `19f24aaeb41e`. Last passing commit: `19c9e2cfe00b`.
+Checked 2026-12-26 12:12 UTC at commit `059dc04c1b3c`. Last passing commit: `19c9e2cfe00b`.
 
 Library declarations checked: 0 of 1660 theorems compile with only Lean's standard axioms.
 
@@ -19,7 +19,7 @@ Named hypotheses behind the conditional main theorem (`MainConditional.lean`): 6
 - H5 edge: (11.3), fed by (7.29), (7.38)/(7.45), (9.1).
 - H6 face: Lemma 7.4 with Section 10.2.
 
-Modules audited: 294 files; files declaring theorems but with 0 audited declarations: 292 FOUND
+Modules audited: 295 files; files declaring theorems but with 0 audited declarations: 292 FOUND
   - SteklovAudit.lean
   - AbstractHSDefect.lean
   - AbstractHSDefectClosed.lean
@@ -1985,6 +1985,7 @@ Tautologies (proof is one of the theorem's own hypotheses): none
 ## Build errors
 
 ```
+error: SteklovAudit/DiagonalFin2Cumulative.lean:1:0: unexpected identifier; expected command
 error: SteklovAudit/DihedralEventualMono.lean:1:0: unexpected identifier; expected command
 error: SteklovAudit/DiscreteMultiScalePropagation.lean:32:2: No goals to be solved
 error: SteklovAudit/FiniteDimCumulativeTransfer.lean:33:27: Function expected at
@@ -2080,6 +2081,6 @@ error: build failed
 ## Lean output
 
 ```
-/home/runner/work/steklov-lean/steklov-lean/AxiomAudit.lean:1:0: error: object file '/home/runner/work/steklov-lean/steklov-lean/.lake/build/lib/lean/SteklovAudit/DihedralEventualMono.olean' of module SteklovAudit.DihedralEventualMono does not exist
+/home/runner/work/steklov-lean/steklov-lean/AxiomAudit.lean:1:0: error: object file '/home/runner/work/steklov-lean/steklov-lean/.lake/build/lib/lean/SteklovAudit/DiagonalFin2Cumulative.olean' of module SteklovAudit.DiagonalFin2Cumulative does not exist
 
 ```
