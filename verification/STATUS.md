@@ -1,6 +1,6 @@
 # Lean verification status: FAIL
 
-Checked 2026-12-26 12:22 UTC at commit `3c6f7aee36f9`. Last passing commit: `19c9e2cfe00b`.
+Checked 2026-12-26 13:48 UTC at commit `330ccce89b8c`. Last passing commit: `19c9e2cfe00b`.
 
 Library declarations checked: 0 of 1662 theorems compile with only Lean's standard axioms.
 
@@ -1988,7 +1988,6 @@ Tautologies (proof is one of the theorem's own hypotheses): none
 ## Build errors
 
 ```
-error: SteklovAudit/DiagonalFin2Cumulative.lean:1:0: unexpected identifier; expected command
 error: SteklovAudit/DihedralEventualMono.lean:1:0: unexpected identifier; expected command
 error: SteklovAudit/DiscreteMultiScalePropagation.lean:32:2: No goals to be solved
 error: SteklovAudit/FiniteDimCumulativeTransfer.lean:33:27: Function expected at
