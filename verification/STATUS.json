@@ -1,10 +1,10 @@
 {
-  "checked_at": "2026-12-27 20:43 UTC",
+  "checked_at": "2026-12-27 22:11 UTC",
   "lean_exit_code": 1,
-  "commit": "f65b54c0e52c08652e7bcb32709109e62ca41465",
+  "commit": "94443fdac209ba46050600535fcc6cf1347c0793",
   "last_passing_commit": "19c9e2cfe00b84fa35b3137f65a8811382df16b2",
   "library_declarations_checked": 0,
-  "library_declarations": 1667,
+  "library_declarations": 1669,
   "ledger_inputs_proved_for_operator": 0,
   "ledger_inputs": 6,
   "build_errors": [
@@ -50,7 +50,7 @@
     "error: SteklovAudit/SquaredPartialSumMono.lean:43:25: Application type mismatch: The argument",
     "error: build failed"
   ],
-  "theorems": 1667,
+  "theorems": 1669,
   "verified": 0,
   "problems": [
     "SteklovAudit.tetra_face_count",
@@ -360,6 +360,8 @@
     "SteklovAudit.DiscreteHSCumulative.rankOne_linear_growth",
     "SteklovAudit.DiscreteHSCumulative.expTail_vanishes",
     "SteklovAudit.DiscreteHSCumulative.discrete_cumulative_oL",
+    "SteklovAudit.DiscreteImmediateSupport.discrete_immediate_capture_equal_speed",
+    "SteklovAudit.DiscreteImmediateSupport.discrete_immediate_capture_with_error",
     "SteklovAudit.DiscreteMovingCutoff.moving_cutoff_captures",
     "SteklovAudit.DiscreteMovingCutoff.moving_cutoff_with_error",
     "SteklovAudit.DiscreteMultiScalePropagation.discrete_light_cone",
@@ -1752,6 +1754,7 @@
     "module with theorems but 0 audited declarations: DihedralSanity.lean",
     "module with theorems but 0 audited declarations: DihedralThird.lean",
     "module with theorems but 0 audited declarations: DiscreteHSCumulative.lean",
+    "module with theorems but 0 audited declarations: DiscreteImmediateSupport.lean",
     "module with theorems but 0 audited declarations: DiscreteMovingCutoff.lean",
     "module with theorems but 0 audited declarations: DiscreteMultiScalePropagation.lean",
     "module with theorems but 0 audited declarations: DiscretePropagationModel.lean",
@@ -2179,6 +2182,11 @@
     {
       "file": "DiscreteHSCumulative.lean",
       "declared": 4,
+      "audited": 0
+    },
+    {
+      "file": "DiscreteImmediateSupport.lean",
+      "declared": 2,
       "audited": 0
     },
     {
@@ -3530,6 +3538,7 @@
     "DihedralSanity.lean",
     "DihedralThird.lean",
     "DiscreteHSCumulative.lean",
+    "DiscreteImmediateSupport.lean",
     "DiscreteMovingCutoff.lean",
     "DiscreteMultiScalePropagation.lean",
     "DiscretePropagationModel.lean",
@@ -5648,6 +5657,18 @@
     {
       "file": "DiscreteHSCumulative.lean",
       "theorem": "SteklovAudit.DiscreteHSCumulative.discrete_cumulative_oL",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "DiscreteImmediateSupport.lean",
+      "theorem": "SteklovAudit.DiscreteImmediateSupport.discrete_immediate_capture_equal_speed",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "DiscreteImmediateSupport.lean",
+      "theorem": "SteklovAudit.DiscreteImmediateSupport.discrete_immediate_capture_with_error",
       "axioms": null,
       "status": "NOT CHECKED (name not found by Lean)"
     },
