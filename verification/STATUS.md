@@ -1,8 +1,8 @@
 # Lean verification status: FAIL
 
-Checked 2026-12-27 06:35 UTC at commit `9e4109d02a84`. Last passing commit: `19c9e2cfe00b`.
+Checked 2026-12-27 07:12 UTC at commit `f7a159cd59e1`. Last passing commit: `19c9e2cfe00b`.
 
-Library declarations checked: 0 of 1662 theorems compile with only Lean's standard axioms.
+Library declarations checked: 0 of 1667 theorems compile with only Lean's standard axioms.
 
 Ledger inputs proved for the actual operator: 0 of 6. The other inputs are named hypotheses; the two counts are separate.
 
@@ -19,7 +19,7 @@ Named hypotheses behind the conditional main theorem (`MainConditional.lean`): 6
 - H5 edge: (11.3), fed by (7.29), (7.38)/(7.45), (9.1).
 - H6 face: Lemma 7.4 with Section 10.2.
 
-Modules audited: 295 files; files declaring theorems but with 0 audited declarations: 293 FOUND
+Modules audited: 296 files; files declaring theorems but with 0 audited declarations: 294 FOUND
   - SteklovAudit.lean
   - AbstractHSDefect.lean
   - AbstractHSDefectClosed.lean
@@ -283,6 +283,7 @@ Modules audited: 295 files; files declaring theorems but with 0 audited declarat
   - SharpLawTransfer.lean
   - SharpLawUnique.lean
   - SpectralCounting.lean
+  - SpectralMaxCumulative.lean
   - SquaredPartialSumMono.lean
   - TaylorRemainder.lean
   - TetraAffineFlux.lean
@@ -1824,6 +1825,11 @@ Tautologies (proof is one of the theorem's own hypotheses): none
 | SpectralCounting.lean | `SteklovAudit.AbstractTransfer.counting_two_sided` | NOT CHECKED (name not found by Lean) |
 | SpectralCounting.lean | `SteklovAudit.AbstractTransfer.threshold_instability` | NOT CHECKED (name not found by Lean) |
 | SpectralCounting.lean | `SteklovAudit.AbstractTransfer.trace_rank_amplification` | NOT CHECKED (name not found by Lean) |
+| SpectralMaxCumulative.lean | `SteklovAudit.SpectralMaxCumulative.localCount_stabilizes` | NOT CHECKED (name not found by Lean) |
+| SpectralMaxCumulative.lean | `SteklovAudit.SpectralMaxCumulative.modelCount_stabilizes` | NOT CHECKED (name not found by Lean) |
+| SpectralMaxCumulative.lean | `SteklovAudit.SpectralMaxCumulative.cumulative_difference_constant_beyond_max` | NOT CHECKED (name not found by Lean) |
+| SpectralMaxCumulative.lean | `SteklovAudit.SpectralMaxCumulative.exact_transfer_beyond_spectral_max` | NOT CHECKED (name not found by Lean) |
+| SpectralMaxCumulative.lean | `SteklovAudit.SpectralMaxCumulative.spectral_max_transfer_nonvacuous` | NOT CHECKED (name not found by Lean) |
 | SquaredPartialSumMono.lean | `SteklovAudit.SquaredPartialSumMono.sampledIntegrand_castLE` | NOT CHECKED (name not found by Lean) |
 | SquaredPartialSumMono.lean | `SteklovAudit.SquaredPartialSumMono.frobenius_sq_mono` | NOT CHECKED (name not found by Lean) |
 | SquaredPartialSumMono.lean | `SteklovAudit.SquaredPartialSumMono.uniform_cutoff_constant` | NOT CHECKED (name not found by Lean) |
@@ -1989,6 +1995,152 @@ Tautologies (proof is one of the theorem's own hypotheses): none
 
 ```
 error: SteklovAudit/DihedralEventualMono.lean:1:0: unexpected identifier; expected command
+error: SteklovAudit/SpectralMaxCumulative.lean:35:20: Function expected at
+  FiniteSpectralData
+but this term has type
+  Type (max ?u.13 ?u.12)
+
+Note: Expected a function because this term is being applied to the argument
+  n
+error: SteklovAudit/SpectralMaxCumulative.lean:35:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.decidableLE', which is 'noncomputable'
+error: SteklovAudit/SpectralMaxCumulative.lean:39:20: Function expected at
+  FiniteSpectralData
+but this term has type
+  Type (max ?u.13 ?u.12)
+
+Note: Expected a function because this term is being applied to the argument
+  n
+error: SteklovAudit/SpectralMaxCumulative.lean:39:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.decidableLE', which is 'noncomputable'
+error: SteklovAudit/SpectralMaxCumulative.lean:43:20: Function expected at
+  FiniteSpectralData
+but this term has type
+  Type (max ?u.13 ?u.12)
+
+Note: Expected a function because this term is being applied to the argument
+  n
+error: SteklovAudit/SpectralMaxCumulative.lean:47:20: Function expected at
+  FiniteSpectralData
+but this term has type
+  Type (max ?u.13 ?u.12)
+
+Note: Expected a function because this term is being applied to the argument
+  n
+error: SteklovAudit/SpectralMaxCumulative.lean:51:14: Function expected at
+  FiniteSpectralData
+but this term has type
+  Type (max ?u.13 ?u.12)
+
+Note: Expected a function because this term is being applied to the argument
+  n
+error: SteklovAudit/SpectralMaxCumulative.lean:52:2: failed to synthesize instance of type class
+  OrderBot ℝ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: SteklovAudit/SpectralMaxCumulative.lean:55:14: Function expected at
+  FiniteSpectralData
+but this term has type
+  Type (max ?u.13 ?u.12)
+
+Note: Expected a function because this term is being applied to the argument
+  n
+error: SteklovAudit/SpectralMaxCumulative.lean:56:2: failed to synthesize instance of type class
+  OrderBot ℝ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: SteklovAudit/SpectralMaxCumulative.lean:60:9: Function expected at
+  FiniteSpectralData
+but this term has type
+  Type (max ?u.13 ?u.12)
+
+Note: Expected a function because this term is being applied to the argument
+  n
+error: SteklovAudit/SpectralMaxCumulative.lean:69:9: Function expected at
+  FiniteSpectralData
+but this term has type
+  Type (max ?u.13 ?u.12)
+
+Note: Expected a function because this term is being applied to the argument
+  n
+error: SteklovAudit/SpectralMaxCumulative.lean:78:9: Function expected at
+  FiniteSpectralData
+but this term has type
+  Type (max ?u.13 ?u.12)
+
+Note: Expected a function because this term is being applied to the argument
+  n
+error: SteklovAudit/SpectralMaxCumulative.lean:83:40: failed to synthesize instance of type class
+  OrderBot ℝ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: SteklovAudit/SpectralMaxCumulative.lean:84:40: failed to synthesize instance of type class
+  OrderBot ℝ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: SteklovAudit/SpectralMaxCumulative.lean:85:6: Unknown identifier `localCount_stabilizes`
+error: SteklovAudit/SpectralMaxCumulative.lean:82:41: unsolved goals
+case refine_2.refine_2
+n : Type u_1
+m : Type u_2
+inst✝³ : Fintype n
+inst✝² : Fintype m
+inst✝¹ : DecidableEq n
+inst✝ : DecidableEq m
+D : sorry
+q : n → ℝ
+r : m → ℝ
+L : ℝ
+hL : maxA D ≤ L
+hLB : maxB D ≤ L
+hA : ∀ (i : PUnit.{1}), sorry ≤ L
+hB : ∀ (j : PUnit.{1}), sorry ≤ L
+⊢ localCount D L q - modelCount D L r = totalMassA D q - totalMassB D r
+
+case refine_2.refine_1
+n : Type u_1
+m : Type u_2
+inst✝³ : Fintype n
+inst✝² : Fintype m
+inst✝¹ : DecidableEq n
+inst✝ : DecidableEq m
+D : sorry
+q : n → ℝ
+r : m → ℝ
+L : ℝ
+hL : maxA D ≤ L
+hLB : maxB D ≤ L
+hA : ∀ (i : PUnit.{1}), sorry ≤ L
+⊢ PUnit.{1} → OrderBot ℝ
+
+case refine_1
+n : Type u_1
+m : Type u_2
+inst✝³ : Fintype n
+inst✝² : Fintype m
+inst✝¹ : DecidableEq n
+inst✝ : DecidableEq m
+D : sorry
+q : n → ℝ
+r : m → ℝ
+L : ℝ
+hL : maxA D ≤ L
+hLB : maxB D ≤ L
+⊢ PUnit.{1} → OrderBot ℝ
+error: SteklovAudit/SpectralMaxCumulative.lean:89:9: Function expected at
+  FiniteSpectralData
+but this term has type
+  Type (max ?u.13 ?u.12)
+
+Note: Expected a function because this term is being applied to the argument
+  n
+error: SteklovAudit/SpectralMaxCumulative.lean:103:73: unexpected identifier; expected '}'
+error: SteklovAudit/SpectralMaxCumulative.lean:99:11: Function expected at
+  FiniteSpectralData
+but this term has type
+  Type (max ?u.15 ?u.14)
+
+Note: Expected a function because this term is being applied to the argument
+  (Fin 1)
+error: SteklovAudit/SpectralMaxCumulative.lean:103:9: Insufficient number of fields for `⟨...⟩` constructor: Constructor `Exists.intro` has 2 explicit field, but only 1 was provided
 error: SteklovAudit/DiscreteMultiScalePropagation.lean:32:2: No goals to be solved
 error: SteklovAudit/FiniteDimCumulativeTransfer.lean:33:27: Function expected at
   FiniteSpectralData
