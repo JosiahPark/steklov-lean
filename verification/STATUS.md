@@ -1,8 +1,8 @@
 # Lean verification status: FAIL
 
-Checked 2026-12-28 03:24 UTC at commit `5a11b3993e68`. Last passing commit: `19c9e2cfe00b`.
+Checked 2026-12-28 05:11 UTC at commit `b198de09474e`. Last passing commit: `19c9e2cfe00b`.
 
-Library declarations checked: 0 of 1677 theorems compile with only Lean's standard axioms.
+Library declarations checked: 0 of 1681 theorems compile with only Lean's standard axioms.
 
 Ledger inputs proved for the actual operator: 0 of 6. The other inputs are named hypotheses; the two counts are separate.
 
@@ -19,7 +19,7 @@ Named hypotheses behind the conditional main theorem (`MainConditional.lean`): 6
 - H5 edge: (11.3), fed by (7.29), (7.38)/(7.45), (9.1).
 - H6 face: Lemma 7.4 with Section 10.2.
 
-Modules audited: 298 files; files declaring theorems but with 0 audited declarations: 296 FOUND
+Modules audited: 299 files; files declaring theorems but with 0 audited declarations: 297 FOUND
   - SteklovAudit.lean
   - AbstractHSDefect.lean
   - AbstractHSDefectClosed.lean
@@ -67,6 +67,7 @@ Modules audited: 298 files; files declaring theorems but with 0 audited declarat
   - EdgeMomentum.lean
   - FiniteDimCumulativeTransfer.lean
   - FiniteDimGoodFamilyCutoff.lean
+  - FiniteDimJumpSizes.lean
   - FiniteDimJumpTransfer.lean
   - FiniteDimLocalizedHSTail.lean
   - FiniteDomainPropagationAbstract.lean
@@ -699,6 +700,10 @@ Tautologies (proof is one of the theorem's own hypotheses): none
 | FiniteDimGoodFamilyCutoff.lean | `SteklovAudit.FiniteDimGoodFamilyCutoff.first_axis_contracts` | NOT CHECKED (name not found by Lean) |
 | FiniteDimGoodFamilyCutoff.lean | `SteklovAudit.FiniteDimGoodFamilyCutoff.concrete_cutoff_preserves_bound` | NOT CHECKED (name not found by Lean) |
 | FiniteDimGoodFamilyCutoff.lean | `SteklovAudit.FiniteDimGoodFamilyCutoff.first_axis_witness` | NOT CHECKED (name not found by Lean) |
+| FiniteDimJumpSizes.lean | `SteklovAudit.FiniteDimJumpSizes.localJump_nonneg` | NOT CHECKED (name not found by Lean) |
+| FiniteDimJumpSizes.lean | `SteklovAudit.FiniteDimJumpSizes.modelJump_nonneg` | NOT CHECKED (name not found by Lean) |
+| FiniteDimJumpSizes.lean | `SteklovAudit.FiniteDimJumpSizes.localCount_eq_strict_plus_jump` | NOT CHECKED (name not found by Lean) |
+| FiniteDimJumpSizes.lean | `SteklovAudit.FiniteDimJumpSizes.jump_nonvacuous` | NOT CHECKED (name not found by Lean) |
 | FiniteDimJumpTransfer.lean | `SteklovAudit.FiniteDimJumpTransfer.localCount_mono` | NOT CHECKED (name not found by Lean) |
 | FiniteDimJumpTransfer.lean | `SteklovAudit.FiniteDimJumpTransfer.modelCount_mono` | NOT CHECKED (name not found by Lean) |
 | FiniteDimJumpTransfer.lean | `SteklovAudit.FiniteDimJumpTransfer.localCount_le_total` | NOT CHECKED (name not found by Lean) |
@@ -2007,7 +2012,95 @@ Tautologies (proof is one of the theorem's own hypotheses): none
 
 ```
 error: SteklovAudit/DihedralEventualMono.lean:1:0: unexpected identifier; expected command
-error: SteklovAudit/FiniteDimJumpTransfer.lean:1:0: unexpected identifier; expected command
+error: SteklovAudit/FiniteDimJumpSizes.lean:32:20: Function expected at
+  FiniteSpectralData
+but this term has type
+  Type (max ?u.13 ?u.12)
+
+Note: Expected a function because this term is being applied to the argument
+  n
+error: SteklovAudit/FiniteDimJumpSizes.lean:32:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.decidableLE', which is 'noncomputable'
+error: SteklovAudit/FiniteDimJumpSizes.lean:36:20: Function expected at
+  FiniteSpectralData
+but this term has type
+  Type (max ?u.13 ?u.12)
+
+Note: Expected a function because this term is being applied to the argument
+  n
+error: SteklovAudit/FiniteDimJumpSizes.lean:36:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.decidableLE', which is 'noncomputable'
+error: SteklovAudit/FiniteDimJumpSizes.lean:41:19: Function expected at
+  FiniteSpectralData
+but this term has type
+  Type (max ?u.13 ?u.12)
+
+Note: Expected a function because this term is being applied to the argument
+  n
+error: SteklovAudit/FiniteDimJumpSizes.lean:41:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.decidableEq', which is 'noncomputable'
+error: SteklovAudit/FiniteDimJumpSizes.lean:45:19: Function expected at
+  FiniteSpectralData
+but this term has type
+  Type (max ?u.13 ?u.12)
+
+Note: Expected a function because this term is being applied to the argument
+  n
+error: SteklovAudit/FiniteDimJumpSizes.lean:45:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.decidableEq', which is 'noncomputable'
+error: SteklovAudit/FiniteDimJumpSizes.lean:49:30: Function expected at
+  FiniteSpectralData
+but this term has type
+  Type (max ?u.13 ?u.12)
+
+Note: Expected a function because this term is being applied to the argument
+  n
+error: SteklovAudit/FiniteDimJumpSizes.lean:57:30: Function expected at
+  FiniteSpectralData
+but this term has type
+  Type (max ?u.13 ?u.12)
+
+Note: Expected a function because this term is being applied to the argument
+  n
+error: SteklovAudit/FiniteDimJumpSizes.lean:69:9: Function expected at
+  FiniteSpectralData
+but this term has type
+  Type (max ?u.13 ?u.12)
+
+Note: Expected a function because this term is being applied to the argument
+  n
+error: SteklovAudit/FiniteDimJumpSizes.lean:76:2: unsolved goals
+case pos
+n : Type u_1
+inst✝¹ : Fintype n
+inst✝ : DecidableEq n
+D : sorry
+L : ℝ
+q : n → ℝ
+i : n
+x✝ : i ∈ univ
+hlt : sorry < L
+hne : sorry ≠ L
+⊢ L < sorry () → 0 = q i ^ 2
+error: SteklovAudit/FiniteDimJumpSizes.lean:80:4: unsolved goals
+case neg
+n : Type u_1
+inst✝¹ : Fintype n
+inst✝ : DecidableEq n
+D : sorry
+L : ℝ
+q : n → ℝ
+i : n
+x✝ : i ∈ univ
+hlt : ¬sorry < L
+heq : ¬sorry = L
+hgt : L < sorry
+⊢ sorry () ≤ L → q i = 0
+error: SteklovAudit/FiniteDimJumpSizes.lean:89:73: unexpected identifier; expected '}'
+error: SteklovAudit/FiniteDimJumpSizes.lean:87:11: Function expected at
+  FiniteSpectralData
+but this term has type
+  Type (max ?u.15 ?u.14)
+
+Note: Expected a function because this term is being applied to the argument
+  (Fin 1)
+error: SteklovAudit/FiniteDimJumpSizes.lean:89:9: Insufficient number of fields for `⟨...⟩` constructor: Constructor `Exists.intro` has 2 explicit field, but only 1 was provided
 error: SteklovAudit/SpectralMaxCumulative.lean:35:20: Function expected at
   FiniteSpectralData
 but this term has type
@@ -2307,6 +2400,15 @@ but this term has type
 
 Note: Expected a function because this term is being applied to the argument
   n
+error: SteklovAudit/SquaredPartialSumMono.lean:38:4: No goals to be solved
+error: SteklovAudit/SquaredPartialSumMono.lean:43:25: Application type mismatch: The argument
+  h_inj
+has type
+  Function.Injective (Fin.castLE hNM)
+but is expected to have type
+  Set.InjOn ?m.210 ↑?m.209
+in the application
+  Finset.sum_image h_inj
 error: SteklovAudit/IntegralPartialSumComparison.lean:65:6: Tactic `rfl` failed: The left-hand side
   ∑ i ∈ Finset.range N, if h : i < N then C * Real.exp (-a * ↑(↑⟨i, h⟩ + 1)) else 0
 is not definitionally equal to the right-hand side
@@ -2339,15 +2441,6 @@ hnonneg : ∀ (k : Fin N), 0 ≤ sampledIntegrand N α h0 hπ k
 a✝ : ∑ k, sampledIntegrand N α h0 hπ k < -(4 * (Real.pi - α) / α * Real.exp (-α) / (1 - Real.exp (-α)))
 ⊢ False
 failed
-error: SteklovAudit/SquaredPartialSumMono.lean:38:4: No goals to be solved
-error: SteklovAudit/SquaredPartialSumMono.lean:43:25: Application type mismatch: The argument
-  h_inj
-has type
-  Function.Injective (Fin.castLE hNM)
-but is expected to have type
-  Set.InjOn ?m.210 ↑?m.209
-in the application
-  Finset.sum_image h_inj
 error: build failed
 ```
 
