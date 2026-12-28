@@ -1,10 +1,10 @@
 {
-  "checked_at": "2026-12-28 03:13 UTC",
+  "checked_at": "2026-12-28 03:24 UTC",
   "lean_exit_code": 1,
-  "commit": "65adb76db5d64a2d29435f6e26856333e3b8c5de",
+  "commit": "5a11b3993e68013e0e55d14867efb1f2396dbcda",
   "last_passing_commit": "19c9e2cfe00b84fa35b3137f65a8811382df16b2",
   "library_declarations_checked": 0,
-  "library_declarations": 1669,
+  "library_declarations": 1677,
   "ledger_inputs_proved_for_operator": 0,
   "ledger_inputs": 6,
   "build_errors": [
@@ -31,6 +31,23 @@
     "error: SteklovAudit/SpectralMaxCumulative.lean:103:73: unexpected identifier; expected '}'",
     "error: SteklovAudit/SpectralMaxCumulative.lean:99:11: Function expected at",
     "error: SteklovAudit/SpectralMaxCumulative.lean:103:9: Insufficient number of fields for `\u27e8...\u27e9` constructor: Constructor `Exists.intro` has 2 explicit field, but only 1 was provided",
+    "error: SteklovAudit/FiniteDimJumpTransfer.lean:31:20: Function expected at",
+    "error: SteklovAudit/FiniteDimJumpTransfer.lean:31:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.decidableLE', which is 'noncomputable'",
+    "error: SteklovAudit/FiniteDimJumpTransfer.lean:35:20: Function expected at",
+    "error: SteklovAudit/FiniteDimJumpTransfer.lean:35:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.decidableLE', which is 'noncomputable'",
+    "error: SteklovAudit/FiniteDimJumpTransfer.lean:39:20: Function expected at",
+    "error: SteklovAudit/FiniteDimJumpTransfer.lean:43:20: Function expected at",
+    "error: SteklovAudit/FiniteDimJumpTransfer.lean:48:9: Function expected at",
+    "error: SteklovAudit/FiniteDimJumpTransfer.lean:61:9: Function expected at",
+    "error: SteklovAudit/FiniteDimJumpTransfer.lean:74:9: Function expected at",
+    "error: SteklovAudit/FiniteDimJumpTransfer.lean:86:9: Function expected at",
+    "error: SteklovAudit/FiniteDimJumpTransfer.lean:98:9: Function expected at",
+    "error: SteklovAudit/FiniteDimJumpTransfer.lean:106:9: Function expected at",
+    "error: SteklovAudit/FiniteDimJumpTransfer.lean:115:9: Function expected at",
+    "error: SteklovAudit/FiniteDimJumpTransfer.lean:121:2: linarith failed to find a contradiction",
+    "error: SteklovAudit/FiniteDimJumpTransfer.lean:127:73: unexpected identifier; expected '}'",
+    "error: SteklovAudit/FiniteDimJumpTransfer.lean:125:11: Function expected at",
+    "error: SteklovAudit/FiniteDimJumpTransfer.lean:127:9: Insufficient number of fields for `\u27e8...\u27e9` constructor: Constructor `Exists.intro` has 2 explicit field, but only 1 was provided",
     "error: SteklovAudit/DiscreteMultiScalePropagation.lean:32:2: No goals to be solved",
     "error: SteklovAudit/FiniteDimCumulativeTransfer.lean:33:27: Function expected at",
     "error: SteklovAudit/FiniteDimCumulativeTransfer.lean:42:20: Function expected at",
@@ -51,7 +68,7 @@
     "error: SteklovAudit/SquaredPartialSumMono.lean:43:25: Application type mismatch: The argument",
     "error: build failed"
   ],
-  "theorems": 1669,
+  "theorems": 1677,
   "verified": 0,
   "problems": [
     "SteklovAudit.tetra_face_count",
@@ -428,6 +445,14 @@
     "SteklovAudit.FiniteDimGoodFamilyCutoff.first_axis_contracts",
     "SteklovAudit.FiniteDimGoodFamilyCutoff.concrete_cutoff_preserves_bound",
     "SteklovAudit.FiniteDimGoodFamilyCutoff.first_axis_witness",
+    "SteklovAudit.FiniteDimJumpTransfer.localCount_mono",
+    "SteklovAudit.FiniteDimJumpTransfer.modelCount_mono",
+    "SteklovAudit.FiniteDimJumpTransfer.localCount_le_total",
+    "SteklovAudit.FiniteDimJumpTransfer.modelCount_le_total",
+    "SteklovAudit.FiniteDimJumpTransfer.localCount_nonneg",
+    "SteklovAudit.FiniteDimJumpTransfer.modelCount_nonneg",
+    "SteklovAudit.FiniteDimJumpTransfer.cumulative_diff_bounded_by_masses",
+    "SteklovAudit.FiniteDimJumpTransfer.jump_transfer_nonvacuous",
     "SteklovAudit.FiniteDimLocalizedHSTail.high_energy_defect_vanishes_beyond_spectrum",
     "SteklovAudit.FiniteDimLocalizedHSTail.high_energy_HS_vanishes_beyond_spectrum",
     "SteklovAudit.FiniteDimLocalizedHSTail.high_energy_HS_le_full",
@@ -1770,6 +1795,7 @@
     "module with theorems but 0 audited declarations: EdgeMomentum.lean",
     "module with theorems but 0 audited declarations: FiniteDimCumulativeTransfer.lean",
     "module with theorems but 0 audited declarations: FiniteDimGoodFamilyCutoff.lean",
+    "module with theorems but 0 audited declarations: FiniteDimJumpTransfer.lean",
     "module with theorems but 0 audited declarations: FiniteDimLocalizedHSTail.lean",
     "module with theorems but 0 audited declarations: FiniteDomainPropagationAbstract.lean",
     "module with theorems but 0 audited declarations: FixedScaleTauberian.lean",
@@ -2262,7 +2288,7 @@
     },
     {
       "file": "FiniteDimJumpTransfer.lean",
-      "declared": 0,
+      "declared": 8,
       "audited": 0
     },
     {
@@ -3559,6 +3585,7 @@
     "EdgeMomentum.lean",
     "FiniteDimCumulativeTransfer.lean",
     "FiniteDimGoodFamilyCutoff.lean",
+    "FiniteDimJumpTransfer.lean",
     "FiniteDimLocalizedHSTail.lean",
     "FiniteDomainPropagationAbstract.lean",
     "FixedScaleTauberian.lean",
@@ -6065,6 +6092,54 @@
     {
       "file": "FiniteDimGoodFamilyCutoff.lean",
       "theorem": "SteklovAudit.FiniteDimGoodFamilyCutoff.first_axis_witness",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "FiniteDimJumpTransfer.lean",
+      "theorem": "SteklovAudit.FiniteDimJumpTransfer.localCount_mono",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "FiniteDimJumpTransfer.lean",
+      "theorem": "SteklovAudit.FiniteDimJumpTransfer.modelCount_mono",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "FiniteDimJumpTransfer.lean",
+      "theorem": "SteklovAudit.FiniteDimJumpTransfer.localCount_le_total",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "FiniteDimJumpTransfer.lean",
+      "theorem": "SteklovAudit.FiniteDimJumpTransfer.modelCount_le_total",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "FiniteDimJumpTransfer.lean",
+      "theorem": "SteklovAudit.FiniteDimJumpTransfer.localCount_nonneg",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "FiniteDimJumpTransfer.lean",
+      "theorem": "SteklovAudit.FiniteDimJumpTransfer.modelCount_nonneg",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "FiniteDimJumpTransfer.lean",
+      "theorem": "SteklovAudit.FiniteDimJumpTransfer.cumulative_diff_bounded_by_masses",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "FiniteDimJumpTransfer.lean",
+      "theorem": "SteklovAudit.FiniteDimJumpTransfer.jump_transfer_nonvacuous",
       "axioms": null,
       "status": "NOT CHECKED (name not found by Lean)"
     },
