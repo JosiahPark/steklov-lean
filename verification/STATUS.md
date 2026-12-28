@@ -1,6 +1,6 @@
 # Lean verification status: FAIL
 
-Checked 2026-12-27 22:45 UTC at commit `cfe49b0e3425`. Last passing commit: `19c9e2cfe00b`.
+Checked 2026-12-28 03:13 UTC at commit `65adb76db5d6`. Last passing commit: `19c9e2cfe00b`.
 
 Library declarations checked: 0 of 1669 theorems compile with only Lean's standard axioms.
 
@@ -19,7 +19,7 @@ Named hypotheses behind the conditional main theorem (`MainConditional.lean`): 6
 - H5 edge: (11.3), fed by (7.29), (7.38)/(7.45), (9.1).
 - H6 face: Lemma 7.4 with Section 10.2.
 
-Modules audited: 297 files; files declaring theorems but with 0 audited declarations: 295 FOUND
+Modules audited: 298 files; files declaring theorems but with 0 audited declarations: 295 FOUND
   - SteklovAudit.lean
   - AbstractHSDefect.lean
   - AbstractHSDefectClosed.lean
@@ -1998,6 +1998,7 @@ Tautologies (proof is one of the theorem's own hypotheses): none
 
 ```
 error: SteklovAudit/DihedralEventualMono.lean:1:0: unexpected identifier; expected command
+error: SteklovAudit/FiniteDimJumpTransfer.lean:1:0: unexpected identifier; expected command
 error: SteklovAudit/SpectralMaxCumulative.lean:35:20: Function expected at
   FiniteSpectralData
 but this term has type
@@ -2191,15 +2192,6 @@ but this term has type
 
 Note: Expected a function because this term is being applied to the argument
   n
-error: SteklovAudit/SquaredPartialSumMono.lean:38:4: No goals to be solved
-error: SteklovAudit/SquaredPartialSumMono.lean:43:25: Application type mismatch: The argument
-  h_inj
-has type
-  Function.Injective (Fin.castLE hNM)
-but is expected to have type
-  Set.InjOn ?m.210 ↑?m.209
-in the application
-  Finset.sum_image h_inj
 error: SteklovAudit/IntegralPartialSumComparison.lean:65:6: Tactic `rfl` failed: The left-hand side
   ∑ i ∈ Finset.range N, if h : i < N then C * Real.exp (-a * ↑(↑⟨i, h⟩ + 1)) else 0
 is not definitionally equal to the right-hand side
@@ -2232,6 +2224,15 @@ hnonneg : ∀ (k : Fin N), 0 ≤ sampledIntegrand N α h0 hπ k
 a✝ : ∑ k, sampledIntegrand N α h0 hπ k < -(4 * (Real.pi - α) / α * Real.exp (-α) / (1 - Real.exp (-α)))
 ⊢ False
 failed
+error: SteklovAudit/SquaredPartialSumMono.lean:38:4: No goals to be solved
+error: SteklovAudit/SquaredPartialSumMono.lean:43:25: Application type mismatch: The argument
+  h_inj
+has type
+  Function.Injective (Fin.castLE hNM)
+but is expected to have type
+  Set.InjOn ?m.210 ↑?m.209
+in the application
+  Finset.sum_image h_inj
 error: build failed
 ```
 
