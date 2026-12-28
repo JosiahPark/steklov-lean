@@ -105,7 +105,7 @@ theorem hasDerivAt_K (ν : ℝ) {r₀ : ℝ} (hr₀ : 0 < r₀) :
   obtain ⟨h1, h2⟩ := hasDerivAt_integral_of_dominated_loc_of_deriv_le
     (μ := volume.restrict (Ioi (0 : ℝ))) (F := fun r t => g ν r t)
     (F' := fun r t => gr ν r t) (x₀ := r₀)
-    (bound := fun t => 2 / (r₀ / 2) * exp (-(r₀ / 2 / 2) * cosh t)) (ε := r₀ / 2)
+    (bound := fun t => 2 / (r₀ / 2) * exp (-(r₀ / 2 / 2) * cosh t))
     (half_pos hr₀) hmeas hint hmeas' hbound hbint hdiff
   exact ⟨h1, h2⟩
 
