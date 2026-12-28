@@ -1,6 +1,6 @@
 # Lean verification status: FAIL
 
-Checked 2026-12-28 05:11 UTC at commit `b198de09474e`. Last passing commit: `19c9e2cfe00b`.
+Checked 2026-12-28 07:26 UTC at commit `cd2203c7944c`. Last passing commit: `19c9e2cfe00b`.
 
 Library declarations checked: 0 of 1681 theorems compile with only Lean's standard axioms.
 
@@ -2400,15 +2400,6 @@ but this term has type
 
 Note: Expected a function because this term is being applied to the argument
   n
-error: SteklovAudit/SquaredPartialSumMono.lean:38:4: No goals to be solved
-error: SteklovAudit/SquaredPartialSumMono.lean:43:25: Application type mismatch: The argument
-  h_inj
-has type
-  Function.Injective (Fin.castLE hNM)
-but is expected to have type
-  Set.InjOn ?m.210 ↑?m.209
-in the application
-  Finset.sum_image h_inj
 error: SteklovAudit/IntegralPartialSumComparison.lean:65:6: Tactic `rfl` failed: The left-hand side
   ∑ i ∈ Finset.range N, if h : i < N then C * Real.exp (-a * ↑(↑⟨i, h⟩ + 1)) else 0
 is not definitionally equal to the right-hand side
@@ -2441,6 +2432,15 @@ hnonneg : ∀ (k : Fin N), 0 ≤ sampledIntegrand N α h0 hπ k
 a✝ : ∑ k, sampledIntegrand N α h0 hπ k < -(4 * (Real.pi - α) / α * Real.exp (-α) / (1 - Real.exp (-α)))
 ⊢ False
 failed
+error: SteklovAudit/SquaredPartialSumMono.lean:38:4: No goals to be solved
+error: SteklovAudit/SquaredPartialSumMono.lean:43:25: Application type mismatch: The argument
+  h_inj
+has type
+  Function.Injective (Fin.castLE hNM)
+but is expected to have type
+  Set.InjOn ?m.210 ↑?m.209
+in the application
+  Finset.sum_image h_inj
 error: build failed
 ```
 
