@@ -1,6 +1,6 @@
 # Lean verification status: FAIL
 
-Checked 2026-12-28 18:53 UTC at commit `c932bcea69bf`. Last passing commit: `19c9e2cfe00b`.
+Checked 2026-12-28 19:05 UTC at commit `b9bca526fede`. Last passing commit: `19c9e2cfe00b`.
 
 Library declarations checked: 0 of 1694 theorems compile with only Lean's standard axioms.
 
@@ -2625,7 +2625,7 @@ Note: Expected a function because this term is being applied to the argument
   (Fin 1)
 error: SteklovAudit/FiniteDimJumpCardinality.lean:156:9: Insufficient number of fields for `⟨...⟩` constructor: Constructor `Exists.intro` has 2 explicit field, but only 1 was provided
 error: SteklovAudit/DiscreteMultiScalePropagation.lean:32:2: No goals to be solved
-error: SteklovAudit/Foundations/KBesselDeriv.lean:108:68: Invalid argument name `ε` for function `hasDerivAt_integral_of_dominated_loc_of_deriv_le`
+error: SteklovAudit/Foundations/KBesselDeriv.lean:109:4: Application type mismatch: The argument
 ```
 
 ## Lean output
