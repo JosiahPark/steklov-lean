@@ -3329,6 +3329,22 @@ finite-dimensional models, not the paper's operator: none of them proves the mai
       Ticked: STATUS PASS 1480/1480 at ecee1c7, all five theorems verified.
 - [ ] F3.3 K_{iν} satisfies the modified Bessel ODE r²K'' + rK' − (r² − ν²)K = 0 — file SteklovAudit/Foundations/KBesselODE.lean
       Paper: operator diagonalized by [(3.1)].
+      Split 2026-12-28 into F3.3a–F3.3c (the full ODE does not fit one file of ~150 lines). F3.3 is ticked only when F3.3c is.
+      Status note: main has been red since 19c9e2c because of files outside this section (DihedralEventualMono.lean,
+      FiniteDimJump*.lean, SpectralMaxCumulative.lean, DiscreteMultiScalePropagation.lean, FiniteDimCumulativeTransfer.lean),
+      so STATUS cannot audit any theorem. `[~]` below means: the CI build log shows no error in that file, axiom audit pending.
+  - [~] F3.3a Bessel operator on the integrand is ∂_t of an explicit flux; flux(0) = 0; ∫₀^T (Bessel operator on g) = flux(T) — file SteklovAudit/Foundations/KBesselIntegrand.lean
+        Written by the foundations task 2026-12-14/22 (80a2726, af699d9, 034adec, 9cc23dd) but not recorded here until now.
+        Theorems `K_eq_integral_g`, `hasDerivAt_g_r`, `hasDerivAt_gr_r`, `hasDerivAt_flux`, `flux_zero`,
+        `continuous_bessel_integrand`, `integral_bessel_integrand`. No build error in CI run 52366092245 (a9a2453).
+        Tick when STATUS lists them as verified.
+  - [~] F3.3b(i) r ↦ K_{iν}(r) differentiable on (0, ∞) with K' = ∫₀^∞ ∂_r g (differentiation under the integral) — file SteklovAudit/Foundations/KBesselDeriv.lean
+        Written 2026-12-28 (c932bce; fixes b9bca52, a9a2453: in Mathlib v4.35.0
+        `hasDerivAt_integral_of_dominated_loc_of_deriv_le` takes `hs : s ∈ 𝓝 x₀`, not `ε`). Theorems `mul_exp_le`,
+        `continuous_g`, `continuous_gr`, `norm_gr_le`, `hasDerivAt_K`, `deriv_K`. No build error in CI run 52366092245
+        (a9a2453). Tick when STATUS lists them as verified.
+  - [ ] F3.3b(ii) K'' = ∫₀^∞ ∂_r² g on (0, ∞) (same method, majorant cosh² t · e^{−(r₀/2) cosh t}) — file SteklovAudit/Foundations/KBesselDeriv2.lean
+  - [ ] F3.3c flux(r, T) → 0 as T → ∞ for r > 0, hence r²K'' + rK' − (r² − ν²)K = 0 on (0, ∞) — file SteklovAudit/Foundations/KBesselODE.lean
 - [ ] F4.1 finite-dimensional spectral shift: for symmetric matrices, ξ(λ) = N_B(λ) − N_A(λ) and Tr(f(B) − f(A)) = −∫ f' ξ for C¹ f (sign corrected 2026-11-22: for A = 0, B = 1, f(x) = x the trace difference is 1 and ∫ f' ξ = −1; equivalently use ξ = N_A − N_B without the minus) — file SteklovAudit/Foundations/SpectralShiftFin.lean
       Paper: trace-class spectral shift [(3.10)].
 - [ ] F5.1 virial theorem for matrices: ⟨v, [H, A] v⟩ = 0 for an eigenvector v of a symmetric H — file SteklovAudit/Foundations/VirialMatrix.lean
