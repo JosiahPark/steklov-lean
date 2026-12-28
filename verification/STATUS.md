@@ -1,6 +1,6 @@
 # Lean verification status: FAIL
 
-Checked 2026-12-28 23:02 UTC at commit `ddc0ddfb426b`. Last passing commit: `19c9e2cfe00b`.
+Checked 2026-12-28 23:24 UTC at commit `c163a6cd73a5`. Last passing commit: `19c9e2cfe00b`.
 
 Library declarations checked: 0 of 1694 theorems compile with only Lean's standard axioms.
 
@@ -2027,95 +2027,6 @@ Tautologies (proof is one of the theorem's own hypotheses): none
 
 ```
 error: SteklovAudit/DihedralEventualMono.lean:1:0: unexpected identifier; expected command
-error: SteklovAudit/FiniteDimJumpSizes.lean:32:20: Function expected at
-  FiniteSpectralData
-but this term has type
-  Type (max ?u.13 ?u.12)
-
-Note: Expected a function because this term is being applied to the argument
-  n
-error: SteklovAudit/FiniteDimJumpSizes.lean:32:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.decidableLE', which is 'noncomputable'
-error: SteklovAudit/FiniteDimJumpSizes.lean:36:20: Function expected at
-  FiniteSpectralData
-but this term has type
-  Type (max ?u.13 ?u.12)
-
-Note: Expected a function because this term is being applied to the argument
-  n
-error: SteklovAudit/FiniteDimJumpSizes.lean:36:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.decidableLE', which is 'noncomputable'
-error: SteklovAudit/FiniteDimJumpSizes.lean:41:19: Function expected at
-  FiniteSpectralData
-but this term has type
-  Type (max ?u.13 ?u.12)
-
-Note: Expected a function because this term is being applied to the argument
-  n
-error: SteklovAudit/FiniteDimJumpSizes.lean:41:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.decidableEq', which is 'noncomputable'
-error: SteklovAudit/FiniteDimJumpSizes.lean:45:19: Function expected at
-  FiniteSpectralData
-but this term has type
-  Type (max ?u.13 ?u.12)
-
-Note: Expected a function because this term is being applied to the argument
-  n
-error: SteklovAudit/FiniteDimJumpSizes.lean:45:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.decidableEq', which is 'noncomputable'
-error: SteklovAudit/FiniteDimJumpSizes.lean:49:30: Function expected at
-  FiniteSpectralData
-but this term has type
-  Type (max ?u.13 ?u.12)
-
-Note: Expected a function because this term is being applied to the argument
-  n
-error: SteklovAudit/FiniteDimJumpSizes.lean:57:30: Function expected at
-  FiniteSpectralData
-but this term has type
-  Type (max ?u.13 ?u.12)
-
-Note: Expected a function because this term is being applied to the argument
-  n
-error: SteklovAudit/FiniteDimJumpSizes.lean:69:9: Function expected at
-  FiniteSpectralData
-but this term has type
-  Type (max ?u.13 ?u.12)
-
-Note: Expected a function because this term is being applied to the argument
-  n
-error: SteklovAudit/FiniteDimJumpSizes.lean:76:2: unsolved goals
-case pos
-n : Type u_1
-inst✝¹ : Fintype n
-inst✝ : DecidableEq n
-D : sorry
-L : ℝ
-q : n → ℝ
-i : n
-x✝ : i ∈ univ
-hlt : sorry < L
-hne : sorry ≠ L
-⊢ L < sorry () → 0 = q i ^ 2
-error: SteklovAudit/FiniteDimJumpSizes.lean:80:4: unsolved goals
-case neg
-n : Type u_1
-inst✝¹ : Fintype n
-inst✝ : DecidableEq n
-D : sorry
-L : ℝ
-q : n → ℝ
-i : n
-x✝ : i ∈ univ
-hlt : ¬sorry < L
-heq : ¬sorry = L
-hgt : L < sorry
-⊢ sorry () ≤ L → q i = 0
-error: SteklovAudit/FiniteDimJumpSizes.lean:89:73: unexpected identifier; expected '}'
-error: SteklovAudit/FiniteDimJumpSizes.lean:87:11: Function expected at
-  FiniteSpectralData
-but this term has type
-  Type (max ?u.15 ?u.14)
-
-Note: Expected a function because this term is being applied to the argument
-  (Fin 1)
-error: SteklovAudit/FiniteDimJumpSizes.lean:89:9: Insufficient number of fields for `⟨...⟩` constructor: Constructor `Exists.intro` has 2 explicit field, but only 1 was provided
 error: SteklovAudit/SpectralMaxCumulative.lean:35:20: Function expected at
   FiniteSpectralData
 but this term has type
@@ -2368,6 +2279,95 @@ but this term has type
 Note: Expected a function because this term is being applied to the argument
   (Fin 1)
 error: SteklovAudit/FiniteDimJumpTransfer.lean:127:9: Insufficient number of fields for `⟨...⟩` constructor: Constructor `Exists.intro` has 2 explicit field, but only 1 was provided
+error: SteklovAudit/FiniteDimJumpSizes.lean:32:20: Function expected at
+  FiniteSpectralData
+but this term has type
+  Type (max ?u.13 ?u.12)
+
+Note: Expected a function because this term is being applied to the argument
+  n
+error: SteklovAudit/FiniteDimJumpSizes.lean:32:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.decidableLE', which is 'noncomputable'
+error: SteklovAudit/FiniteDimJumpSizes.lean:36:20: Function expected at
+  FiniteSpectralData
+but this term has type
+  Type (max ?u.13 ?u.12)
+
+Note: Expected a function because this term is being applied to the argument
+  n
+error: SteklovAudit/FiniteDimJumpSizes.lean:36:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.decidableLE', which is 'noncomputable'
+error: SteklovAudit/FiniteDimJumpSizes.lean:41:19: Function expected at
+  FiniteSpectralData
+but this term has type
+  Type (max ?u.13 ?u.12)
+
+Note: Expected a function because this term is being applied to the argument
+  n
+error: SteklovAudit/FiniteDimJumpSizes.lean:41:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.decidableEq', which is 'noncomputable'
+error: SteklovAudit/FiniteDimJumpSizes.lean:45:19: Function expected at
+  FiniteSpectralData
+but this term has type
+  Type (max ?u.13 ?u.12)
+
+Note: Expected a function because this term is being applied to the argument
+  n
+error: SteklovAudit/FiniteDimJumpSizes.lean:45:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.decidableEq', which is 'noncomputable'
+error: SteklovAudit/FiniteDimJumpSizes.lean:49:30: Function expected at
+  FiniteSpectralData
+but this term has type
+  Type (max ?u.13 ?u.12)
+
+Note: Expected a function because this term is being applied to the argument
+  n
+error: SteklovAudit/FiniteDimJumpSizes.lean:57:30: Function expected at
+  FiniteSpectralData
+but this term has type
+  Type (max ?u.13 ?u.12)
+
+Note: Expected a function because this term is being applied to the argument
+  n
+error: SteklovAudit/FiniteDimJumpSizes.lean:69:9: Function expected at
+  FiniteSpectralData
+but this term has type
+  Type (max ?u.13 ?u.12)
+
+Note: Expected a function because this term is being applied to the argument
+  n
+error: SteklovAudit/FiniteDimJumpSizes.lean:76:2: unsolved goals
+case pos
+n : Type u_1
+inst✝¹ : Fintype n
+inst✝ : DecidableEq n
+D : sorry
+L : ℝ
+q : n → ℝ
+i : n
+x✝ : i ∈ univ
+hlt : sorry < L
+hne : sorry ≠ L
+⊢ L < sorry () → 0 = q i ^ 2
+error: SteklovAudit/FiniteDimJumpSizes.lean:80:4: unsolved goals
+case neg
+n : Type u_1
+inst✝¹ : Fintype n
+inst✝ : DecidableEq n
+D : sorry
+L : ℝ
+q : n → ℝ
+i : n
+x✝ : i ∈ univ
+hlt : ¬sorry < L
+heq : ¬sorry = L
+hgt : L < sorry
+⊢ sorry () ≤ L → q i = 0
+error: SteklovAudit/FiniteDimJumpSizes.lean:89:73: unexpected identifier; expected '}'
+error: SteklovAudit/FiniteDimJumpSizes.lean:87:11: Function expected at
+  FiniteSpectralData
+but this term has type
+  Type (max ?u.15 ?u.14)
+
+Note: Expected a function because this term is being applied to the argument
+  (Fin 1)
+error: SteklovAudit/FiniteDimJumpSizes.lean:89:9: Insufficient number of fields for `⟨...⟩` constructor: Constructor `Exists.intro` has 2 explicit field, but only 1 was provided
 error: SteklovAudit/FiniteDimJumpCardinality.lean:36:20: Function expected at
   FiniteSpectralData
 but this term has type
