@@ -1,14 +1,30 @@
 {
-  "checked_at": "2026-12-28 09:13 UTC",
+  "checked_at": "2026-12-28 18:53 UTC",
   "lean_exit_code": 1,
-  "commit": "8a6ea671f8aa312ae38a9dc8284a92cb204a1732",
+  "commit": "c932bcea69bf5ab427a78d55298c89ef572e5992",
   "last_passing_commit": "19c9e2cfe00b84fa35b3137f65a8811382df16b2",
   "library_declarations_checked": 0,
-  "library_declarations": 1688,
+  "library_declarations": 1694,
   "ledger_inputs_proved_for_operator": 0,
   "ledger_inputs": 6,
   "build_errors": [
     "error: SteklovAudit/DihedralEventualMono.lean:1:0: unexpected identifier; expected command",
+    "error: SteklovAudit/FiniteDimJumpSizes.lean:32:20: Function expected at",
+    "error: SteklovAudit/FiniteDimJumpSizes.lean:32:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.decidableLE', which is 'noncomputable'",
+    "error: SteklovAudit/FiniteDimJumpSizes.lean:36:20: Function expected at",
+    "error: SteklovAudit/FiniteDimJumpSizes.lean:36:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.decidableLE', which is 'noncomputable'",
+    "error: SteklovAudit/FiniteDimJumpSizes.lean:41:19: Function expected at",
+    "error: SteklovAudit/FiniteDimJumpSizes.lean:41:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.decidableEq', which is 'noncomputable'",
+    "error: SteklovAudit/FiniteDimJumpSizes.lean:45:19: Function expected at",
+    "error: SteklovAudit/FiniteDimJumpSizes.lean:45:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.decidableEq', which is 'noncomputable'",
+    "error: SteklovAudit/FiniteDimJumpSizes.lean:49:30: Function expected at",
+    "error: SteklovAudit/FiniteDimJumpSizes.lean:57:30: Function expected at",
+    "error: SteklovAudit/FiniteDimJumpSizes.lean:69:9: Function expected at",
+    "error: SteklovAudit/FiniteDimJumpSizes.lean:76:2: unsolved goals",
+    "error: SteklovAudit/FiniteDimJumpSizes.lean:80:4: unsolved goals",
+    "error: SteklovAudit/FiniteDimJumpSizes.lean:89:73: unexpected identifier; expected '}'",
+    "error: SteklovAudit/FiniteDimJumpSizes.lean:87:11: Function expected at",
+    "error: SteklovAudit/FiniteDimJumpSizes.lean:89:9: Insufficient number of fields for `\u27e8...\u27e9` constructor: Constructor `Exists.intro` has 2 explicit field, but only 1 was provided",
     "error: SteklovAudit/SpectralMaxCumulative.lean:35:20: Function expected at",
     "error: SteklovAudit/SpectralMaxCumulative.lean:35:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.decidableLE', which is 'noncomputable'",
     "error: SteklovAudit/SpectralMaxCumulative.lean:39:20: Function expected at",
@@ -47,22 +63,6 @@
     "error: SteklovAudit/FiniteDimJumpTransfer.lean:127:73: unexpected identifier; expected '}'",
     "error: SteklovAudit/FiniteDimJumpTransfer.lean:125:11: Function expected at",
     "error: SteklovAudit/FiniteDimJumpTransfer.lean:127:9: Insufficient number of fields for `\u27e8...\u27e9` constructor: Constructor `Exists.intro` has 2 explicit field, but only 1 was provided",
-    "error: SteklovAudit/FiniteDimJumpSizes.lean:32:20: Function expected at",
-    "error: SteklovAudit/FiniteDimJumpSizes.lean:32:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.decidableLE', which is 'noncomputable'",
-    "error: SteklovAudit/FiniteDimJumpSizes.lean:36:20: Function expected at",
-    "error: SteklovAudit/FiniteDimJumpSizes.lean:36:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.decidableLE', which is 'noncomputable'",
-    "error: SteklovAudit/FiniteDimJumpSizes.lean:41:19: Function expected at",
-    "error: SteklovAudit/FiniteDimJumpSizes.lean:41:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.decidableEq', which is 'noncomputable'",
-    "error: SteklovAudit/FiniteDimJumpSizes.lean:45:19: Function expected at",
-    "error: SteklovAudit/FiniteDimJumpSizes.lean:45:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.decidableEq', which is 'noncomputable'",
-    "error: SteklovAudit/FiniteDimJumpSizes.lean:49:30: Function expected at",
-    "error: SteklovAudit/FiniteDimJumpSizes.lean:57:30: Function expected at",
-    "error: SteklovAudit/FiniteDimJumpSizes.lean:69:9: Function expected at",
-    "error: SteklovAudit/FiniteDimJumpSizes.lean:76:2: unsolved goals",
-    "error: SteklovAudit/FiniteDimJumpSizes.lean:80:4: unsolved goals",
-    "error: SteklovAudit/FiniteDimJumpSizes.lean:89:73: unexpected identifier; expected '}'",
-    "error: SteklovAudit/FiniteDimJumpSizes.lean:87:11: Function expected at",
-    "error: SteklovAudit/FiniteDimJumpSizes.lean:89:9: Insufficient number of fields for `\u27e8...\u27e9` constructor: Constructor `Exists.intro` has 2 explicit field, but only 1 was provided",
     "error: SteklovAudit/FiniteDimJumpCardinality.lean:36:20: Function expected at",
     "error: SteklovAudit/FiniteDimJumpCardinality.lean:36:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.decidableLE', which is 'noncomputable'",
     "error: SteklovAudit/FiniteDimJumpCardinality.lean:40:20: Function expected at",
@@ -89,7 +89,7 @@
     "error: SteklovAudit/FiniteDimJumpCardinality.lean:133:40: failed to synthesize instance of type class",
     "error: SteklovAudit/FiniteDimJumpCardinality.lean:134:40: failed to synthesize instance of type class"
   ],
-  "theorems": 1688,
+  "theorems": 1694,
   "verified": 0,
   "problems": [
     "SteklovAudit.tetra_face_count",
@@ -548,6 +548,12 @@
     "SteklovAudit.Foundations.HalfPlaneDtN.laplacian_u",
     "SteklovAudit.Foundations.HalfPlaneDtN.dtn_symbol",
     "SteklovAudit.Foundations.HalfPlaneDtN.tendsto_u_atTop",
+    "SteklovAudit.Foundations.KBesselDeriv.mul_exp_le",
+    "SteklovAudit.Foundations.KBesselDeriv.continuous_g",
+    "SteklovAudit.Foundations.KBesselDeriv.continuous_gr",
+    "SteklovAudit.Foundations.KBesselDeriv.norm_gr_le",
+    "SteklovAudit.Foundations.KBesselDeriv.hasDerivAt_K",
+    "SteklovAudit.Foundations.KBesselDeriv.deriv_K",
     "SteklovAudit.Foundations.KBesselIntegrand.K_eq_integral_g",
     "SteklovAudit.Foundations.KBesselIntegrand.hasDerivAt_g_r",
     "SteklovAudit.Foundations.KBesselIntegrand.hasDerivAt_gr_r",
@@ -1841,6 +1847,7 @@
     "module with theorems but 0 audited declarations: Foundations/AffineHarmonic3D.lean",
     "module with theorems but 0 audited declarations: Foundations/DiskSteklov.lean",
     "module with theorems but 0 audited declarations: Foundations/HalfPlaneDtN.lean",
+    "module with theorems but 0 audited declarations: Foundations/KBesselDeriv.lean",
     "module with theorems but 0 audited declarations: Foundations/KBesselIntegrand.lean",
     "module with theorems but 0 audited declarations: Foundations/KContinuity.lean",
     "module with theorems but 0 audited declarations: Foundations/KIntegral.lean",
@@ -2388,6 +2395,11 @@
     {
       "file": "Foundations/HalfPlaneDtN.lean",
       "declared": 7,
+      "audited": 0
+    },
+    {
+      "file": "Foundations/KBesselDeriv.lean",
+      "declared": 6,
       "audited": 0
     },
     {
@@ -3643,6 +3655,7 @@
     "Foundations/AffineHarmonic3D.lean",
     "Foundations/DiskSteklov.lean",
     "Foundations/HalfPlaneDtN.lean",
+    "Foundations/KBesselDeriv.lean",
     "Foundations/KBesselIntegrand.lean",
     "Foundations/KContinuity.lean",
     "Foundations/KIntegral.lean",
@@ -6630,6 +6643,42 @@
     {
       "file": "Foundations/HalfPlaneDtN.lean",
       "theorem": "SteklovAudit.Foundations.HalfPlaneDtN.tendsto_u_atTop",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "Foundations/KBesselDeriv.lean",
+      "theorem": "SteklovAudit.Foundations.KBesselDeriv.mul_exp_le",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "Foundations/KBesselDeriv.lean",
+      "theorem": "SteklovAudit.Foundations.KBesselDeriv.continuous_g",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "Foundations/KBesselDeriv.lean",
+      "theorem": "SteklovAudit.Foundations.KBesselDeriv.continuous_gr",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "Foundations/KBesselDeriv.lean",
+      "theorem": "SteklovAudit.Foundations.KBesselDeriv.norm_gr_le",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "Foundations/KBesselDeriv.lean",
+      "theorem": "SteklovAudit.Foundations.KBesselDeriv.hasDerivAt_K",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "Foundations/KBesselDeriv.lean",
+      "theorem": "SteklovAudit.Foundations.KBesselDeriv.deriv_K",
       "axioms": null,
       "status": "NOT CHECKED (name not found by Lean)"
     },
