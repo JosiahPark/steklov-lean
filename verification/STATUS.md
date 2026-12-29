@@ -1,8 +1,8 @@
 # Lean verification status: FAIL
 
-Checked 2026-12-29 10:15 UTC at commit `9df356f33949`. Last passing commit: `19c9e2cfe00b`.
+Checked 2026-12-29 10:25 UTC at commit `f18578f52e9c`. Last passing commit: `19c9e2cfe00b`.
 
-Library declarations checked: 0 of 1702 theorems compile with only Lean's standard axioms.
+Library declarations checked: 0 of 1704 theorems compile with only Lean's standard axioms.
 
 Ledger inputs proved for the actual operator: 0 of 6. The other inputs are named hypotheses; the two counts are separate.
 
@@ -19,7 +19,7 @@ Named hypotheses behind the conditional main theorem (`MainConditional.lean`): 6
 - H5 edge: (11.3), fed by (7.29), (7.38)/(7.45), (9.1).
 - H6 face: Lemma 7.4 with Section 10.2.
 
-Modules audited: 302 files; files declaring theorems but with 0 audited declarations: 300 FOUND
+Modules audited: 303 files; files declaring theorems but with 0 audited declarations: 301 FOUND
   - SteklovAudit.lean
   - AbstractHSDefect.lean
   - AbstractHSDefectClosed.lean
@@ -51,6 +51,7 @@ Modules audited: 302 files; files declaring theorems but with 0 audited declarat
   - DihedralPartialSumRate.lean
   - DihedralSanity.lean
   - DihedralThird.lean
+  - DiscreteFiniteDomainPropagation.lean
   - DiscreteHSCumulative.lean
   - DiscreteImmediateSupport.lean
   - DiscreteMovingCutoff.lean
@@ -632,6 +633,8 @@ Tautologies (proof is one of the theorem's own hypotheses): none
 | DihedralThird.lean | `SteklovAudit.DihedralThird.upper_num` | NOT CHECKED (name not found by Lean) |
 | DihedralThird.lean | `SteklovAudit.DihedralThird.lower_num` | NOT CHECKED (name not found by Lean) |
 | DihedralThird.lean | `SteklovAudit.DihedralThird.dihedralCoeff_tetra_decimal` | NOT CHECKED (name not found by Lean) |
+| DiscreteFiniteDomainPropagation.lean | `SteklovAudit.DiscreteFiniteDomainPropagation.discrete_immediate_support` | NOT CHECKED (name not found by Lean) |
+| DiscreteFiniteDomainPropagation.lean | `SteklovAudit.DiscreteFiniteDomainPropagation.discrete_propagation_nonvacuous` | NOT CHECKED (name not found by Lean) |
 | DiscreteHSCumulative.lean | `SteklovAudit.DiscreteHSCumulative.rankOne_frobenius_sq` | NOT CHECKED (name not found by Lean) |
 | DiscreteHSCumulative.lean | `SteklovAudit.DiscreteHSCumulative.rankOne_linear_growth` | NOT CHECKED (name not found by Lean) |
 | DiscreteHSCumulative.lean | `SteklovAudit.DiscreteHSCumulative.expTail_vanishes` | NOT CHECKED (name not found by Lean) |
