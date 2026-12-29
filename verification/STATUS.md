@@ -1,6 +1,6 @@
 # Lean verification status: FAIL
 
-Checked 2026-12-29 22:24 UTC at commit `808701fe6385`. Last passing commit: `19c9e2cfe00b`.
+Checked 2026-12-29 23:31 UTC at commit `68ad0121dd03`. Last passing commit: `19c9e2cfe00b`.
 
 Library declarations checked: 0 of 1712 theorems compile with only Lean's standard axioms.
 
@@ -2049,7 +2049,6 @@ Tautologies (proof is one of the theorem's own hypotheses): none
 
 ```
 error: SteklovAudit/DihedralEventualMono.lean:1:0: unexpected identifier; expected command
-error: SteklovAudit/QuantitativeDiscretePropagation.lean:1:0: unexpected identifier; expected command
 error: SteklovAudit/FiniteDimCumulativeSynthesis.lean:36:20: Function expected at
   FiniteSpectralData
 but this term has type
@@ -2648,6 +2647,7 @@ but this term has type
 Note: Expected a function because this term is being applied to the argument
   n
 error: SteklovAudit/FiniteDimJumpSizes.lean:57:30: Function expected at
+  FiniteSpectralData
 ```
 
 ## Lean output
