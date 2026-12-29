@@ -1,8 +1,8 @@
 # Lean verification status: FAIL
 
-Checked 2026-12-29 22:13 UTC at commit `220edd1e30d4`. Last passing commit: `19c9e2cfe00b`.
+Checked 2026-12-29 22:24 UTC at commit `808701fe6385`. Last passing commit: `19c9e2cfe00b`.
 
-Library declarations checked: 0 of 1707 theorems compile with only Lean's standard axioms.
+Library declarations checked: 0 of 1712 theorems compile with only Lean's standard axioms.
 
 Ledger inputs proved for the actual operator: 0 of 6. The other inputs are named hypotheses; the two counts are separate.
 
@@ -19,7 +19,7 @@ Named hypotheses behind the conditional main theorem (`MainConditional.lean`): 6
 - H5 edge: (11.3), fed by (7.29), (7.38)/(7.45), (9.1).
 - H6 face: Lemma 7.4 with Section 10.2.
 
-Modules audited: 305 files; files declaring theorems but with 0 audited declarations: 302 FOUND
+Modules audited: 305 files; files declaring theorems but with 0 audited declarations: 303 FOUND
   - SteklovAudit.lean
   - AbstractHSDefect.lean
   - AbstractHSDefectClosed.lean
@@ -251,6 +251,7 @@ Modules audited: 305 files; files declaring theorems but with 0 audited declarat
   - PowerShiftTransfer.lean
   - ProjectedMourreCutoff.lean
   - PropagatorTrace.lean
+  - QuantitativeDiscretePropagation.lean
   - RankOneCumulativeExplicit.lean
   - RealToIntegerLaw.lean
   - RelativeCommutatorExplicit.lean
@@ -1657,6 +1658,11 @@ Tautologies (proof is one of the theorem's own hypotheses): none
 | PropagatorTrace.lean | `SteklovAudit.PropagatorTrace.propagator_trace_sq` | NOT CHECKED (name not found by Lean) |
 | PropagatorTrace.lean | `SteklovAudit.PropagatorTrace.propagator_trace` | NOT CHECKED (name not found by Lean) |
 | PropagatorTrace.lean | `SteklovAudit.PropagatorTrace.propagator_trace_of_inputs` | NOT CHECKED (name not found by Lean) |
+| QuantitativeDiscretePropagation.lean | `SteklovAudit.QuantitativeDiscretePropagation.dist_le_diameter` | NOT CHECKED (name not found by Lean) |
+| QuantitativeDiscretePropagation.lean | `SteklovAudit.QuantitativeDiscretePropagation.quantitative_immediate_support` | NOT CHECKED (name not found by Lean) |
+| QuantitativeDiscretePropagation.lean | `SteklovAudit.QuantitativeDiscretePropagation.commutator_off_diagonal` | NOT CHECKED (name not found by Lean) |
+| QuantitativeDiscretePropagation.lean | `SteklovAudit.QuantitativeDiscretePropagation.discrete_mourre_bound` | NOT CHECKED (name not found by Lean) |
+| QuantitativeDiscretePropagation.lean | `SteklovAudit.QuantitativeDiscretePropagation.quantitative_propagation_nonvacuous` | NOT CHECKED (name not found by Lean) |
 | RankOneCumulativeExplicit.lean | `SteklovAudit.RankOneCumulativeExplicit.loc_scalar` | NOT CHECKED (name not found by Lean) |
 | RankOneCumulativeExplicit.lean | `SteklovAudit.RankOneCumulativeExplicit.rank_one_cumulative_difference_bounded` | NOT CHECKED (name not found by Lean) |
 | RankOneCumulativeExplicit.lean | `SteklovAudit.RankOneCumulativeExplicit.rank_one_nonvacuous` | NOT CHECKED (name not found by Lean) |
