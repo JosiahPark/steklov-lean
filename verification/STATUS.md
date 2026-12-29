@@ -1,8 +1,8 @@
 # Lean verification status: FAIL
 
-Checked 2026-12-29 20:13 UTC at commit `146e815574f2`. Last passing commit: `19c9e2cfe00b`.
+Checked 2026-12-29 20:21 UTC at commit `8768e17abbc7`. Last passing commit: `19c9e2cfe00b`.
 
-Library declarations checked: 0 of 1704 theorems compile with only Lean's standard axioms.
+Library declarations checked: 0 of 1707 theorems compile with only Lean's standard axioms.
 
 Ledger inputs proved for the actual operator: 0 of 6. The other inputs are named hypotheses; the two counts are separate.
 
@@ -19,7 +19,7 @@ Named hypotheses behind the conditional main theorem (`MainConditional.lean`): 6
 - H5 edge: (11.3), fed by (7.29), (7.38)/(7.45), (9.1).
 - H6 face: Lemma 7.4 with Section 10.2.
 
-Modules audited: 304 files; files declaring theorems but with 0 audited declarations: 301 FOUND
+Modules audited: 304 files; files declaring theorems but with 0 audited declarations: 302 FOUND
   - SteklovAudit.lean
   - AbstractHSDefect.lean
   - AbstractHSDefectClosed.lean
@@ -57,6 +57,7 @@ Modules audited: 304 files; files declaring theorems but with 0 audited declarat
   - DiscreteMovingCutoff.lean
   - DiscreteMultiScalePropagation.lean
   - DiscretePropagationModel.lean
+  - DiscreteQuantitativeLightCone.lean
   - DiscreteReflectionSupport.lean
   - DiscreteSpectralGapObstruction.lean
   - DuhamelLocalized.lean
@@ -649,6 +650,9 @@ Tautologies (proof is one of the theorem's own hypotheses): none
 | DiscretePropagationModel.lean | `SteklovAudit.DiscretePropagationModel.discrete_finite_speed_int` | NOT CHECKED (name not found by Lean) |
 | DiscretePropagationModel.lean | `SteklovAudit.DiscretePropagationModel.discrete_feeds_propagation` | NOT CHECKED (name not found by Lean) |
 | DiscretePropagationModel.lean | `SteklovAudit.DiscretePropagationModel.discrete_remainder` | NOT CHECKED (name not found by Lean) |
+| DiscreteQuantitativeLightCone.lean | `SteklovAudit.DiscreteQuantitativeLightCone.quantitative_support_radius` | NOT CHECKED (name not found by Lean) |
+| DiscreteQuantitativeLightCone.lean | `SteklovAudit.DiscreteQuantitativeLightCone.zero_generator_mourre` | NOT CHECKED (name not found by Lean) |
+| DiscreteQuantitativeLightCone.lean | `SteklovAudit.DiscreteQuantitativeLightCone.discrete_quantitative_nonvacuous` | NOT CHECKED (name not found by Lean) |
 | DiscreteReflectionSupport.lean | `SteklovAudit.DiscreteReflectionSupport.discrete_immediate_support_reflection` | NOT CHECKED (name not found by Lean) |
 | DiscreteReflectionSupport.lean | `SteklovAudit.DiscreteReflectionSupport.discrete_immediate_support_transmission` | NOT CHECKED (name not found by Lean) |
 | DiscreteReflectionSupport.lean | `SteklovAudit.DiscreteReflectionSupport.discrete_support_with_error_budget` | NOT CHECKED (name not found by Lean) |
@@ -2040,6 +2044,95 @@ Tautologies (proof is one of the theorem's own hypotheses): none
 ```
 error: SteklovAudit/DiscreteQuantitativeLightCone.lean:1:0: unexpected identifier; expected command
 error: SteklovAudit/DihedralEventualMono.lean:1:0: unexpected identifier; expected command
+error: SteklovAudit/FiniteDimJumpSizes.lean:32:20: Function expected at
+  FiniteSpectralData
+but this term has type
+  Type (max ?u.13 ?u.12)
+
+Note: Expected a function because this term is being applied to the argument
+  n
+error: SteklovAudit/FiniteDimJumpSizes.lean:32:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.decidableLE', which is 'noncomputable'
+error: SteklovAudit/FiniteDimJumpSizes.lean:36:20: Function expected at
+  FiniteSpectralData
+but this term has type
+  Type (max ?u.13 ?u.12)
+
+Note: Expected a function because this term is being applied to the argument
+  n
+error: SteklovAudit/FiniteDimJumpSizes.lean:36:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.decidableLE', which is 'noncomputable'
+error: SteklovAudit/FiniteDimJumpSizes.lean:41:19: Function expected at
+  FiniteSpectralData
+but this term has type
+  Type (max ?u.13 ?u.12)
+
+Note: Expected a function because this term is being applied to the argument
+  n
+error: SteklovAudit/FiniteDimJumpSizes.lean:41:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.decidableEq', which is 'noncomputable'
+error: SteklovAudit/FiniteDimJumpSizes.lean:45:19: Function expected at
+  FiniteSpectralData
+but this term has type
+  Type (max ?u.13 ?u.12)
+
+Note: Expected a function because this term is being applied to the argument
+  n
+error: SteklovAudit/FiniteDimJumpSizes.lean:45:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.decidableEq', which is 'noncomputable'
+error: SteklovAudit/FiniteDimJumpSizes.lean:49:30: Function expected at
+  FiniteSpectralData
+but this term has type
+  Type (max ?u.13 ?u.12)
+
+Note: Expected a function because this term is being applied to the argument
+  n
+error: SteklovAudit/FiniteDimJumpSizes.lean:57:30: Function expected at
+  FiniteSpectralData
+but this term has type
+  Type (max ?u.13 ?u.12)
+
+Note: Expected a function because this term is being applied to the argument
+  n
+error: SteklovAudit/FiniteDimJumpSizes.lean:69:9: Function expected at
+  FiniteSpectralData
+but this term has type
+  Type (max ?u.13 ?u.12)
+
+Note: Expected a function because this term is being applied to the argument
+  n
+error: SteklovAudit/FiniteDimJumpSizes.lean:76:2: unsolved goals
+case pos
+n : Type u_1
+inst✝¹ : Fintype n
+inst✝ : DecidableEq n
+D : sorry
+L : ℝ
+q : n → ℝ
+i : n
+x✝ : i ∈ univ
+hlt : sorry < L
+hne : sorry ≠ L
+⊢ L < sorry () → 0 = q i ^ 2
+error: SteklovAudit/FiniteDimJumpSizes.lean:80:4: unsolved goals
+case neg
+n : Type u_1
+inst✝¹ : Fintype n
+inst✝ : DecidableEq n
+D : sorry
+L : ℝ
+q : n → ℝ
+i : n
+x✝ : i ∈ univ
+hlt : ¬sorry < L
+heq : ¬sorry = L
+hgt : L < sorry
+⊢ sorry () ≤ L → q i = 0
+error: SteklovAudit/FiniteDimJumpSizes.lean:89:73: unexpected identifier; expected '}'
+error: SteklovAudit/FiniteDimJumpSizes.lean:87:11: Function expected at
+  FiniteSpectralData
+but this term has type
+  Type (max ?u.15 ?u.14)
+
+Note: Expected a function because this term is being applied to the argument
+  (Fin 1)
+error: SteklovAudit/FiniteDimJumpSizes.lean:89:9: Insufficient number of fields for `⟨...⟩` constructor: Constructor `Exists.intro` has 2 explicit field, but only 1 was provided
 error: SteklovAudit/FiniteDimCumulativeSynthesis.lean:36:20: Function expected at
   FiniteSpectralData
 but this term has type
@@ -2550,94 +2643,6 @@ but this term has type
 
 Note: Expected a function because this term is being applied to the argument
   n
-error: SteklovAudit/FiniteDimJumpTransfer.lean:98:9: Function expected at
-  FiniteSpectralData
-but this term has type
-  Type (max ?u.13 ?u.12)
-
-Note: Expected a function because this term is being applied to the argument
-  n
-error: SteklovAudit/FiniteDimJumpTransfer.lean:106:9: Function expected at
-  FiniteSpectralData
-but this term has type
-  Type (max ?u.13 ?u.12)
-
-Note: Expected a function because this term is being applied to the argument
-  n
-error: SteklovAudit/FiniteDimJumpTransfer.lean:115:9: Function expected at
-  FiniteSpectralData
-but this term has type
-  Type (max ?u.13 ?u.12)
-
-Note: Expected a function because this term is being applied to the argument
-  n
-error: SteklovAudit/FiniteDimJumpTransfer.lean:121:2: linarith failed to find a contradiction
-n : Type u_1
-m : Type u_2
-inst✝³ : Fintype n
-inst✝² : Fintype m
-inst✝¹ : DecidableEq n
-inst✝ : DecidableEq m
-D : sorry
-q : n → ℝ
-r : m → ℝ
-L : ℝ
-hA : localCount D L q ≤ totalMassA D q
-hB : modelCount D L r ≤ totalMassB D r
-hAn : 0 ≤ localCount D L q
-hBn : 0 ≤ modelCount D L r
-a✝ : totalMassA D q + totalMassB D r < |localCount D L q - modelCount D L r|
-⊢ False
-failed
-error: SteklovAudit/FiniteDimJumpTransfer.lean:127:73: unexpected identifier; expected '}'
-error: SteklovAudit/FiniteDimJumpTransfer.lean:125:11: Function expected at
-  FiniteSpectralData
-but this term has type
-  Type (max ?u.15 ?u.14)
-
-Note: Expected a function because this term is being applied to the argument
-  (Fin 1)
-error: SteklovAudit/FiniteDimJumpTransfer.lean:127:9: Insufficient number of fields for `⟨...⟩` constructor: Constructor `Exists.intro` has 2 explicit field, but only 1 was provided
-error: SteklovAudit/FiniteDimJumpSizes.lean:32:20: Function expected at
-  FiniteSpectralData
-but this term has type
-  Type (max ?u.13 ?u.12)
-
-Note: Expected a function because this term is being applied to the argument
-  n
-error: SteklovAudit/FiniteDimJumpSizes.lean:32:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.decidableLE', which is 'noncomputable'
-error: SteklovAudit/FiniteDimJumpSizes.lean:36:20: Function expected at
-  FiniteSpectralData
-but this term has type
-  Type (max ?u.13 ?u.12)
-
-Note: Expected a function because this term is being applied to the argument
-  n
-error: SteklovAudit/FiniteDimJumpSizes.lean:36:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.decidableLE', which is 'noncomputable'
-error: SteklovAudit/FiniteDimJumpSizes.lean:41:19: Function expected at
-  FiniteSpectralData
-but this term has type
-  Type (max ?u.13 ?u.12)
-
-Note: Expected a function because this term is being applied to the argument
-  n
-error: SteklovAudit/FiniteDimJumpSizes.lean:41:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.decidableEq', which is 'noncomputable'
-error: SteklovAudit/FiniteDimJumpSizes.lean:45:19: Function expected at
-  FiniteSpectralData
-but this term has type
-  Type (max ?u.13 ?u.12)
-
-Note: Expected a function because this term is being applied to the argument
-  n
-error: SteklovAudit/FiniteDimJumpSizes.lean:45:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.decidableEq', which is 'noncomputable'
-error: SteklovAudit/FiniteDimJumpSizes.lean:49:30: Function expected at
-  FiniteSpectralData
-but this term has type
-  Type (max ?u.13 ?u.12)
-
-Note: Expected a function because this term is being applied to the argument
-  n
-error: SteklovAudit/FiniteDimJumpSizes.lean:57:30: Function expected at
 ```
 
 ## Lean output
