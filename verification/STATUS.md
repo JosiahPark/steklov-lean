@@ -1,6 +1,6 @@
 # Lean verification status: FAIL
 
-Checked 2026-12-29 17:58 UTC at commit `22857796188c`. Last passing commit: `19c9e2cfe00b`.
+Checked 2026-12-29 20:13 UTC at commit `146e815574f2`. Last passing commit: `19c9e2cfe00b`.
 
 Library declarations checked: 0 of 1704 theorems compile with only Lean's standard axioms.
 
@@ -19,7 +19,7 @@ Named hypotheses behind the conditional main theorem (`MainConditional.lean`): 6
 - H5 edge: (11.3), fed by (7.29), (7.38)/(7.45), (9.1).
 - H6 face: Lemma 7.4 with Section 10.2.
 
-Modules audited: 303 files; files declaring theorems but with 0 audited declarations: 301 FOUND
+Modules audited: 304 files; files declaring theorems but with 0 audited declarations: 301 FOUND
   - SteklovAudit.lean
   - AbstractHSDefect.lean
   - AbstractHSDefectClosed.lean
@@ -2038,6 +2038,7 @@ Tautologies (proof is one of the theorem's own hypotheses): none
 ## Build errors
 
 ```
+error: SteklovAudit/DiscreteQuantitativeLightCone.lean:1:0: unexpected identifier; expected command
 error: SteklovAudit/DihedralEventualMono.lean:1:0: unexpected identifier; expected command
 error: SteklovAudit/FiniteDimCumulativeSynthesis.lean:36:20: Function expected at
   FiniteSpectralData
@@ -2637,7 +2638,6 @@ but this term has type
 Note: Expected a function because this term is being applied to the argument
   n
 error: SteklovAudit/FiniteDimJumpSizes.lean:57:30: Function expected at
-  FiniteSpectralData
 ```
 
 ## Lean output
