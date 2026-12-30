@@ -1,8 +1,8 @@
 # Lean verification status: FAIL
 
-Checked 2026-12-30 17:14 UTC at commit `e48afbad9f9a`. Last passing commit: `19c9e2cfe00b`.
+Checked 2026-12-30 17:24 UTC at commit `18767187b6ce`. Last passing commit: `19c9e2cfe00b`.
 
-Library declarations checked: 0 of 1727 theorems compile with only Lean's standard axioms.
+Library declarations checked: 0 of 1732 theorems compile with only Lean's standard axioms.
 
 Ledger inputs proved for the actual operator: 0 of 6. The other inputs are named hypotheses; the two counts are separate.
 
@@ -19,7 +19,7 @@ Named hypotheses behind the conditional main theorem (`MainConditional.lean`): 6
 - H5 edge: (11.3), fed by (7.29), (7.38)/(7.45), (9.1).
 - H6 face: Lemma 7.4 with Section 10.2.
 
-Modules audited: 310 files; files declaring theorems but with 0 audited declarations: 308 FOUND
+Modules audited: 311 files; files declaring theorems but with 0 audited declarations: 309 FOUND
   - SteklovAudit.lean
   - AbstractHSDefect.lean
   - AbstractHSDefectClosed.lean
@@ -52,6 +52,7 @@ Modules audited: 310 files; files declaring theorems but with 0 audited declarat
   - DihedralPartialSumRate.lean
   - DihedralSanity.lean
   - DihedralThird.lean
+  - DiscreteEscapeCumulativeSynthesis.lean
   - DiscreteFiniteDomainPropagation.lean
   - DiscreteHSCumulative.lean
   - DiscreteImmediateSupport.lean
@@ -643,6 +644,11 @@ Tautologies (proof is one of the theorem's own hypotheses): none
 | DihedralThird.lean | `SteklovAudit.DihedralThird.upper_num` | NOT CHECKED (name not found by Lean) |
 | DihedralThird.lean | `SteklovAudit.DihedralThird.lower_num` | NOT CHECKED (name not found by Lean) |
 | DihedralThird.lean | `SteklovAudit.DihedralThird.dihedralCoeff_tetra_decimal` | NOT CHECKED (name not found by Lean) |
+| DiscreteEscapeCumulativeSynthesis.lean | `SteklovAudit.DiscreteEscapeCumulativeSynthesis.windowMass_zero_after_exit` | NOT CHECKED (name not found by Lean) |
+| DiscreteEscapeCumulativeSynthesis.lean | `SteklovAudit.DiscreteEscapeCumulativeSynthesis.residual_cumulative_le_total_masses` | NOT CHECKED (name not found by Lean) |
+| DiscreteEscapeCumulativeSynthesis.lean | `SteklovAudit.DiscreteEscapeCumulativeSynthesis.escape_then_mass_bound` | NOT CHECKED (name not found by Lean) |
+| DiscreteEscapeCumulativeSynthesis.lean | `SteklovAudit.DiscreteEscapeCumulativeSynthesis.discrete_escape_cumulative_synthesis_nonvacuous` | NOT CHECKED (name not found by Lean) |
+| DiscreteEscapeCumulativeSynthesis.lean | `SteklovAudit.DiscreteEscapeCumulativeSynthesis.constant_after_exit_and_max` | NOT CHECKED (name not found by Lean) |
 | DiscreteFiniteDomainPropagation.lean | `SteklovAudit.DiscreteFiniteDomainPropagation.discrete_immediate_support` | NOT CHECKED (name not found by Lean) |
 | DiscreteFiniteDomainPropagation.lean | `SteklovAudit.DiscreteFiniteDomainPropagation.discrete_propagation_nonvacuous` | NOT CHECKED (name not found by Lean) |
 | DiscreteHSCumulative.lean | `SteklovAudit.DiscreteHSCumulative.rankOne_frobenius_sq` | NOT CHECKED (name not found by Lean) |
@@ -2375,112 +2381,6 @@ but this term has type
 Note: Expected a function because this term is being applied to the argument
   (Fin 1)
 error: SteklovAudit/FiniteDimCumulativeSynthesis.lean:183:9: Insufficient number of fields for `⟨...⟩` constructor: Constructor `Exists.intro` has 2 explicit field, but only 1 was provided
-error: SteklovAudit/DiscretePathMourre.lean:54:2: Tactic `rfl` failed: The left-hand side
-  ∑ x,
-    ∑ x_1,
-      if x_1 = 0 then
-        if x = 0 then
-          (pathLaplacian * of fun i j => if i = j then pathPos i else 0) x x_1 -
-            ((of fun i j => if i = j then pathPos i else 0) * pathLaplacian) x x_1
-        else
-          if x = 2 then
-            ((of fun i j => if i = j then pathPos i else 0) * pathLaplacian) x x_1 -
-              (pathLaplacian * of fun i j => if i = j then pathPos i else 0) x x_1
-          else 0
-      else
-        if x_1 = 2 then
-          -if x = 0 then
-              (pathLaplacian * of fun i j => if i = j then pathPos i else 0) x x_1 -
-                ((of fun i j => if i = j then pathPos i else 0) * pathLaplacian) x x_1
-            else
-              if x = 2 then
-                ((of fun i j => if i = j then pathPos i else 0) * pathLaplacian) x x_1 -
-                  (pathLaplacian * of fun i j => if i = j then pathPos i else 0) x x_1
-              else 0
-        else 0
-is not definitionally equal to the right-hand side
-  2
-
-⊢ (∑ x,
-      ∑ x_1,
-        if x_1 = 0 then
-          if x = 0 then
-            (pathLaplacian * of fun i j => if i = j then pathPos i else 0) x x_1 -
-              ((of fun i j => if i = j then pathPos i else 0) * pathLaplacian) x x_1
-          else
-            if x = 2 then
-              ((of fun i j => if i = j then pathPos i else 0) * pathLaplacian) x x_1 -
-                (pathLaplacian * of fun i j => if i = j then pathPos i else 0) x x_1
-            else 0
-        else
-          if x_1 = 2 then
-            -if x = 0 then
-                (pathLaplacian * of fun i j => if i = j then pathPos i else 0) x x_1 -
-                  ((of fun i j => if i = j then pathPos i else 0) * pathLaplacian) x x_1
-              else
-                if x = 2 then
-                  ((of fun i j => if i = j then pathPos i else 0) * pathLaplacian) x x_1 -
-                    (pathLaplacian * of fun i j => if i = j then pathPos i else 0) x x_1
-                else 0
-          else 0) =
-    2
-error: SteklovAudit/CorrectedFiniteDimCumulative.lean:39:34: Function expected at
-  FiniteSpectralData
-but this term has type
-  Type (max ?u.13 ?u.12)
-
-Note: Expected a function because this term is being applied to the argument
-  n
-error: SteklovAudit/CorrectedFiniteDimCumulative.lean:43:34: Function expected at
-  FiniteSpectralData
-but this term has type
-  Type (max ?u.13 ?u.12)
-
-Note: Expected a function because this term is being applied to the argument
-  n
-error: SteklovAudit/CorrectedFiniteDimCumulative.lean:55:9: Function expected at
-  FiniteSpectralData
-but this term has type
-  Type (max ?u.13 ?u.12)
-
-Note: Expected a function because this term is being applied to the argument
-  n
-error: SteklovAudit/CorrectedFiniteDimCumulative.lean:75:18: Type mismatch
-  sq_nonneg ?m.165
-has type
-  0 ≤ ?m.165 ^ 2
-but is expected to have type
-  0 ≤ 0
-error: SteklovAudit/CorrectedFiniteDimCumulative.lean:80:18: Type mismatch
-  sq_nonneg ?m.206
-has type
-  0 ≤ ?m.206 ^ 2
-but is expected to have type
-  0 ≤ 0
-error: SteklovAudit/CorrectedFiniteDimCumulative.lean:81:38: Application type mismatch: The argument
-  h4
-has type
-  0 ≤ modelCount D L r
-but is expected to have type
-  localCount D L q ≤ totalMassQ q + totalMassR r
-in the application
-  abs_sub_le_of_nonneg_of_le h3 h4
-error: SteklovAudit/CorrectedFiniteDimCumulative.lean:86:9: Function expected at
-  FiniteSpectralData
-but this term has type
-  Type (max ?u.13 ?u.12)
-
-Note: Expected a function because this term is being applied to the argument
-  n
-error: SteklovAudit/CorrectedFiniteDimCumulative.lean:105:11: Function expected at
-  FiniteSpectralData
-but this term has type
-  Type (max ?u.15 ?u.14)
-
-Note: Expected a function because this term is being applied to the argument
-  (Fin 1)
-error: SteklovAudit/CorrectedFiniteDimCumulative.lean:108:10: invalid {...} notation, expected type is not known
-error: SteklovAudit/CorrectedFiniteDimCumulative.lean:108:9: Invalid `⟨...⟩` notation: The expected type of this term could not be determined
 error: SteklovAudit/SpectralMaxCumulative.lean:35:20: Function expected at
   FiniteSpectralData
 but this term has type
@@ -2668,6 +2568,112 @@ error: SteklovAudit/FiniteDimJumpTransfer.lean:61:9: Function expected at
   FiniteSpectralData
 but this term has type
   Type (max ?u.13 ?u.12)
+
+Note: Expected a function because this term is being applied to the argument
+  n
+error: SteklovAudit/FiniteDimJumpTransfer.lean:74:9: Function expected at
+  FiniteSpectralData
+but this term has type
+  Type (max ?u.13 ?u.12)
+
+Note: Expected a function because this term is being applied to the argument
+  n
+error: SteklovAudit/FiniteDimJumpTransfer.lean:86:9: Function expected at
+  FiniteSpectralData
+but this term has type
+  Type (max ?u.13 ?u.12)
+
+Note: Expected a function because this term is being applied to the argument
+  n
+error: SteklovAudit/FiniteDimJumpTransfer.lean:98:9: Function expected at
+  FiniteSpectralData
+but this term has type
+  Type (max ?u.13 ?u.12)
+
+Note: Expected a function because this term is being applied to the argument
+  n
+error: SteklovAudit/FiniteDimJumpTransfer.lean:106:9: Function expected at
+  FiniteSpectralData
+but this term has type
+  Type (max ?u.13 ?u.12)
+
+Note: Expected a function because this term is being applied to the argument
+  n
+error: SteklovAudit/FiniteDimJumpTransfer.lean:115:9: Function expected at
+  FiniteSpectralData
+but this term has type
+  Type (max ?u.13 ?u.12)
+
+Note: Expected a function because this term is being applied to the argument
+  n
+error: SteklovAudit/FiniteDimJumpTransfer.lean:121:2: linarith failed to find a contradiction
+n : Type u_1
+m : Type u_2
+inst✝³ : Fintype n
+inst✝² : Fintype m
+inst✝¹ : DecidableEq n
+inst✝ : DecidableEq m
+D : sorry
+q : n → ℝ
+r : m → ℝ
+L : ℝ
+hA : localCount D L q ≤ totalMassA D q
+hB : modelCount D L r ≤ totalMassB D r
+hAn : 0 ≤ localCount D L q
+hBn : 0 ≤ modelCount D L r
+a✝ : totalMassA D q + totalMassB D r < |localCount D L q - modelCount D L r|
+⊢ False
+failed
+error: SteklovAudit/FiniteDimJumpTransfer.lean:127:73: unexpected identifier; expected '}'
+error: SteklovAudit/FiniteDimJumpTransfer.lean:125:11: Function expected at
+  FiniteSpectralData
+but this term has type
+  Type (max ?u.15 ?u.14)
+
+Note: Expected a function because this term is being applied to the argument
+  (Fin 1)
+error: SteklovAudit/FiniteDimJumpTransfer.lean:127:9: Insufficient number of fields for `⟨...⟩` constructor: Constructor `Exists.intro` has 2 explicit field, but only 1 was provided
+error: SteklovAudit/FiniteDimJumpSizes.lean:32:20: Function expected at
+  FiniteSpectralData
+but this term has type
+  Type (max ?u.13 ?u.12)
+
+Note: Expected a function because this term is being applied to the argument
+  n
+error: SteklovAudit/FiniteDimJumpSizes.lean:32:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.decidableLE', which is 'noncomputable'
+error: SteklovAudit/FiniteDimJumpSizes.lean:36:20: Function expected at
+  FiniteSpectralData
+but this term has type
+  Type (max ?u.13 ?u.12)
+
+Note: Expected a function because this term is being applied to the argument
+  n
+error: SteklovAudit/FiniteDimJumpSizes.lean:36:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.decidableLE', which is 'noncomputable'
+error: SteklovAudit/FiniteDimJumpSizes.lean:41:19: Function expected at
+  FiniteSpectralData
+but this term has type
+  Type (max ?u.13 ?u.12)
+
+Note: Expected a function because this term is being applied to the argument
+  n
+error: SteklovAudit/FiniteDimJumpSizes.lean:41:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.decidableEq', which is 'noncomputable'
+error: SteklovAudit/FiniteDimJumpSizes.lean:45:19: Function expected at
+  FiniteSpectralData
+but this term has type
+  Type (max ?u.13 ?u.12)
+
+Note: Expected a function because this term is being applied to the argument
+  n
+error: SteklovAudit/FiniteDimJumpSizes.lean:45:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.decidableEq', which is 'noncomputable'
+error: SteklovAudit/FiniteDimJumpSizes.lean:49:30: Function expected at
+  FiniteSpectralData
+but this term has type
+  Type (max ?u.13 ?u.12)
+
+Note: Expected a function because this term is being applied to the argument
+  n
+error: SteklovAudit/FiniteDimJumpSizes.lean:57:30: Function expected at
+  FiniteSpectralData
 ```
 
 ## Lean output
