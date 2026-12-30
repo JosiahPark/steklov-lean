@@ -1,8 +1,8 @@
 # Lean verification status: FAIL
 
-Checked 2026-12-30 04:12 UTC at commit `01cfe75e0703`. Last passing commit: `19c9e2cfe00b`.
+Checked 2026-12-30 05:12 UTC at commit `64c5a142fc58`. Last passing commit: `19c9e2cfe00b`.
 
-Library declarations checked: 0 of 1714 theorems compile with only Lean's standard axioms.
+Library declarations checked: 0 of 1718 theorems compile with only Lean's standard axioms.
 
 Ledger inputs proved for the actual operator: 0 of 6. The other inputs are named hypotheses; the two counts are separate.
 
@@ -19,7 +19,7 @@ Named hypotheses behind the conditional main theorem (`MainConditional.lean`): 6
 - H5 edge: (11.3), fed by (7.29), (7.38)/(7.45), (9.1).
 - H6 face: Lemma 7.4 with Section 10.2.
 
-Modules audited: 306 files; files declaring theorems but with 0 audited declarations: 304 FOUND
+Modules audited: 307 files; files declaring theorems but with 0 audited declarations: 305 FOUND
   - SteklovAudit.lean
   - AbstractHSDefect.lean
   - AbstractHSDefectClosed.lean
@@ -57,6 +57,7 @@ Modules audited: 306 files; files declaring theorems but with 0 audited declarat
   - DiscreteMovingCutoff.lean
   - DiscreteMultiScalePropagation.lean
   - DiscretePathMourre.lean
+  - DiscretePositiveEscape.lean
   - DiscretePropagationModel.lean
   - DiscreteQuantitativeLightCone.lean
   - DiscreteReflectionSupport.lean
@@ -651,6 +652,10 @@ Tautologies (proof is one of the theorem's own hypotheses): none
 | DiscreteMultiScalePropagation.lean | `SteklovAudit.DiscreteMultiScalePropagation.discrete_endpoint_separation` | NOT CHECKED (name not found by Lean) |
 | DiscretePathMourre.lean | `SteklovAudit.DiscretePathMourre.path_mourre_strictly_positive` | NOT CHECKED (name not found by Lean) |
 | DiscretePathMourre.lean | `SteklovAudit.DiscretePathMourre.discrete_path_mourre_nonvacuous` | NOT CHECKED (name not found by Lean) |
+| DiscretePositiveEscape.lean | `SteklovAudit.DiscretePositiveEscape.antisym_mourre_rate` | NOT CHECKED (name not found by Lean) |
+| DiscretePositiveEscape.lean | `SteklovAudit.DiscretePositiveEscape.antisym_pos_zero` | NOT CHECKED (name not found by Lean) |
+| DiscretePositiveEscape.lean | `SteklovAudit.DiscretePositiveEscape.discrete_positive_escape_nonvacuous` | NOT CHECKED (name not found by Lean) |
+| DiscretePositiveEscape.lean | `SteklovAudit.DiscretePositiveEscape.quantitative_escape_from_mourre` | NOT CHECKED (name not found by Lean) |
 | DiscretePropagationModel.lean | `SteklovAudit.DiscretePropagationModel.discrete_finite_speed_int` | NOT CHECKED (name not found by Lean) |
 | DiscretePropagationModel.lean | `SteklovAudit.DiscretePropagationModel.discrete_feeds_propagation` | NOT CHECKED (name not found by Lean) |
 | DiscretePropagationModel.lean | `SteklovAudit.DiscretePropagationModel.discrete_remainder` | NOT CHECKED (name not found by Lean) |
