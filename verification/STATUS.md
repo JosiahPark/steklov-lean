@@ -1,8 +1,8 @@
 # Lean verification status: FAIL
 
-Checked 2026-12-30 07:16 UTC at commit `df74d25ca0cb`. Last passing commit: `19c9e2cfe00b`.
+Checked 2026-12-30 11:13 UTC at commit `31db21727728`. Last passing commit: `19c9e2cfe00b`.
 
-Library declarations checked: 0 of 1718 theorems compile with only Lean's standard axioms.
+Library declarations checked: 0 of 1724 theorems compile with only Lean's standard axioms.
 
 Ledger inputs proved for the actual operator: 0 of 6. The other inputs are named hypotheses; the two counts are separate.
 
@@ -19,7 +19,7 @@ Named hypotheses behind the conditional main theorem (`MainConditional.lean`): 6
 - H5 edge: (11.3), fed by (7.29), (7.38)/(7.45), (9.1).
 - H6 face: Lemma 7.4 with Section 10.2.
 
-Modules audited: 307 files; files declaring theorems but with 0 audited declarations: 305 FOUND
+Modules audited: 309 files; files declaring theorems but with 0 audited declarations: 307 FOUND
   - SteklovAudit.lean
   - AbstractHSDefect.lean
   - AbstractHSDefectClosed.lean
@@ -62,6 +62,7 @@ Modules audited: 307 files; files declaring theorems but with 0 audited declarat
   - DiscreteQuantitativeLightCone.lean
   - DiscreteReflectionSupport.lean
   - DiscreteSpectralGapObstruction.lean
+  - DiscreteSpectralWindowEscape.lean
   - DuhamelLocalized.lean
   - DuhamelOperatorFin.lean
   - DuhamelSpectral.lean
@@ -228,6 +229,7 @@ Modules audited: 307 files; files declaring theorems but with 0 audited declarat
   - LedgerNonvacuousD5.lean
   - LocalMassShrinkingCollar.lean
   - MainConditional.lean
+  - MassBoundedCumulative.lean
   - ModelEdgeLawGammaFamily.lean
   - ModelEdgeLawGammaFree.lean
   - ModelEdgeLawReduction.lean
@@ -667,6 +669,9 @@ Tautologies (proof is one of the theorem's own hypotheses): none
 | DiscreteReflectionSupport.lean | `SteklovAudit.DiscreteReflectionSupport.discrete_support_with_error_budget` | NOT CHECKED (name not found by Lean) |
 | DiscreteSpectralGapObstruction.lean | `SteklovAudit.DiscreteSpectralGapObstruction.discrete_resonance_ejection` | NOT CHECKED (name not found by Lean) |
 | DiscreteSpectralGapObstruction.lean | `SteklovAudit.DiscreteSpectralGapObstruction.discrete_resonance_captured_when_gap_small` | NOT CHECKED (name not found by Lean) |
+| DiscreteSpectralWindowEscape.lean | `SteklovAudit.DiscreteSpectralWindowEscape.path_position_bounded` | NOT CHECKED (name not found by Lean) |
+| DiscreteSpectralWindowEscape.lean | `SteklovAudit.DiscreteSpectralWindowEscape.uniform_window_escape` | NOT CHECKED (name not found by Lean) |
+| DiscreteSpectralWindowEscape.lean | `SteklovAudit.DiscreteSpectralWindowEscape.path_full_window_escape` | NOT CHECKED (name not found by Lean) |
 | DuhamelLocalized.lean | `SteklovAudit.DuhamelLocalized.conj_diag_mul` | NOT CHECKED (name not found by Lean) |
 | DuhamelLocalized.lean | `SteklovAudit.DuhamelLocalized.diagonal_mul_comm` | NOT CHECKED (name not found by Lean) |
 | DuhamelLocalized.lean | `SteklovAudit.DuhamelLocalized.conj_diag_comm` | NOT CHECKED (name not found by Lean) |
@@ -1535,6 +1540,9 @@ Tautologies (proof is one of the theorem's own hypotheses): none
 | MainConditional.lean | `SteklovAudit.MainConditional.formula_11_4_of_inputs` | NOT CHECKED (name not found by Lean) |
 | MainConditional.lean | `SteklovAudit.MainConditional.nonvacuous` | NOT CHECKED (name not found by Lean) |
 | MainConditional.lean | `SteklovAudit.MainConditional.conclusion_nontrivial` | NOT CHECKED (name not found by Lean) |
+| MassBoundedCumulative.lean | `SteklovAudit.MassBoundedCumulative.counting_le_card` | NOT CHECKED (name not found by Lean) |
+| MassBoundedCumulative.lean | `SteklovAudit.MassBoundedCumulative.cumulative_difference_bounded` | NOT CHECKED (name not found by Lean) |
+| MassBoundedCumulative.lean | `SteklovAudit.MassBoundedCumulative.mass_bounded_nonvacuous` | NOT CHECKED (name not found by Lean) |
 | ModelEdgeLawGammaFamily.lean | `SteklovAudit.ModelEdgeLawGammaFamily.edge_law_of_gamma_family` | NOT CHECKED (name not found by Lean) |
 | ModelEdgeLawGammaFamily.lean | `SteklovAudit.ModelEdgeLawGammaFamily.edge_law_of_gamma_family'` | NOT CHECKED (name not found by Lean) |
 | ModelEdgeLawGammaFamily.lean | `SteklovAudit.ModelEdgeLawGammaFamily.edge_law_of_gamma_main` | NOT CHECKED (name not found by Lean) |
@@ -2452,55 +2460,74 @@ but this term has type
 Note: Expected a function because this term is being applied to the argument
   (Fin 1)
 error: SteklovAudit/FiniteDimCumulativeSynthesis.lean:183:9: Insufficient number of fields for `⟨...⟩` constructor: Constructor `Exists.intro` has 2 explicit field, but only 1 was provided
-error: SteklovAudit/DiscretePathMourre.lean:54:2: Tactic `rfl` failed: The left-hand side
-  ∑ x,
-    ∑ x_1,
-      if x_1 = 0 then
-        if x = 0 then
-          (pathLaplacian * of fun i j => if i = j then pathPos i else 0) x x_1 -
-            ((of fun i j => if i = j then pathPos i else 0) * pathLaplacian) x x_1
-        else
-          if x = 2 then
-            ((of fun i j => if i = j then pathPos i else 0) * pathLaplacian) x x_1 -
-              (pathLaplacian * of fun i j => if i = j then pathPos i else 0) x x_1
-          else 0
-      else
-        if x_1 = 2 then
-          -if x = 0 then
-              (pathLaplacian * of fun i j => if i = j then pathPos i else 0) x x_1 -
-                ((of fun i j => if i = j then pathPos i else 0) * pathLaplacian) x x_1
-            else
-              if x = 2 then
-                ((of fun i j => if i = j then pathPos i else 0) * pathLaplacian) x x_1 -
-                  (pathLaplacian * of fun i j => if i = j then pathPos i else 0) x x_1
-              else 0
-        else 0
-is not definitionally equal to the right-hand side
-  2
+error: SteklovAudit/QuantitativeDiscretePropagation.lean:38:18: Function expected at
+  FiniteMetric
+but this term has type
+  Type ?u.7
 
-⊢ (∑ x,
-      ∑ x_1,
-        if x_1 = 0 then
-          if x = 0 then
-            (pathLaplacian * of fun i j => if i = j then pathPos i else 0) x x_1 -
-              ((of fun i j => if i = j then pathPos i else 0) * pathLaplacian) x x_1
-          else
-            if x = 2 then
-              ((of fun i j => if i = j then pathPos i else 0) * pathLaplacian) x x_1 -
-                (pathLaplacian * of fun i j => if i = j then pathPos i else 0) x x_1
-            else 0
-        else
-          if x_1 = 2 then
-            -if x = 0 then
-                (pathLaplacian * of fun i j => if i = j then pathPos i else 0) x x_1 -
-                  ((of fun i j => if i = j then pathPos i else 0) * pathLaplacian) x x_1
-              else
-                if x = 2 then
-                  ((of fun i j => if i = j then pathPos i else 0) * pathLaplacian) x x_1 -
-                    (pathLaplacian * of fun i j => if i = j then pathPos i else 0) x x_1
-                else 0
-          else 0) =
-    2
+Note: Expected a function because this term is being applied to the argument
+  ι
+error: SteklovAudit/QuantitativeDiscretePropagation.lean:42:30: Function expected at
+  FiniteMetric
+but this term has type
+  Type ?u.7
+
+Note: Expected a function because this term is being applied to the argument
+  ι
+error: SteklovAudit/QuantitativeDiscretePropagation.lean:45:52: Application type mismatch: The argument
+  le_sup (mem_univ j)
+has type
+  ?m.27 j ≤ univ.sup ?m.27
+but is expected to have type
+  ?m.21 ≤ ?m.13 i
+in the application
+  LE.le.trans' (le_sup (mem_univ i)) (le_sup (mem_univ j))
+error: SteklovAudit/QuantitativeDiscretePropagation.lean:50:9: Function expected at
+  FiniteMetric
+but this term has type
+  Type ?u.7
+
+Note: Expected a function because this term is being applied to the argument
+  ι
+error: SteklovAudit/QuantitativeDiscretePropagation.lean:60:23: Unknown constant `Nat.le_mul_of_one_le_left`
+error: SteklovAudit/QuantitativeDiscretePropagation.lean:77:37: unsolved goals
+ι : Type u_1
+inst✝¹ : Fintype ι
+inst✝ : DecidableEq ι
+adj : Matrix ι ι ℝ
+pos : ι → ℝ
+i j : ι
+hij : i ≠ j
+⊢ ((discreteLaplacian adj * of fun i j => if i = j then pos i else 0) -
+        (of fun i j => if i = j then pos i else 0) * discreteLaplacian adj)
+      i j =
+    pos j * adj i j - pos i * adj i j
+error: SteklovAudit/QuantitativeDiscretePropagation.lean:94:12: failed to synthesize instance of type class
+  OrderBot ℝ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: SteklovAudit/QuantitativeDiscretePropagation.lean:100:11: failed to synthesize instance of type class
+  OrderBot ℝ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: SteklovAudit/QuantitativeDiscretePropagation.lean:106:45: failed to synthesize
+  Zero ?m.211
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+error: SteklovAudit/QuantitativeDiscretePropagation.lean:114:11: Function expected at
+  FiniteMetric
+but this term has type
+  Type ?u.9
+
+Note: Expected a function because this term is being applied to the argument
+  (Fin 2)
+error: SteklovAudit/QuantitativeDiscretePropagation.lean:118:10: Function expected at
+  FiniteMetric
+but this term has type
+  Type ?u.50
+
+Note: Expected a function because this term is being applied to the argument
+  (Fin 2)
 error: SteklovAudit/SpectralMaxCumulative.lean:35:20: Function expected at
   FiniteSpectralData
 but this term has type
@@ -2637,25 +2664,6 @@ but this term has type
   Type (max ?u.13 ?u.12)
 
 Note: Expected a function because this term is being applied to the argument
-  n
-error: SteklovAudit/SpectralMaxCumulative.lean:103:73: unexpected identifier; expected '}'
-error: SteklovAudit/SpectralMaxCumulative.lean:99:11: Function expected at
-  FiniteSpectralData
-but this term has type
-  Type (max ?u.15 ?u.14)
-
-Note: Expected a function because this term is being applied to the argument
-  (Fin 1)
-error: SteklovAudit/SpectralMaxCumulative.lean:103:9: Insufficient number of fields for `⟨...⟩` constructor: Constructor `Exists.intro` has 2 explicit field, but only 1 was provided
-error: SteklovAudit/QuantitativeDiscretePropagation.lean:38:18: Function expected at
-  FiniteMetric
-but this term has type
-  Type ?u.7
-
-Note: Expected a function because this term is being applied to the argument
-  ι
-error: SteklovAudit/QuantitativeDiscretePropagation.lean:42:30: Function expected at
-  FiniteMetric
 ```
 
 ## Lean output
