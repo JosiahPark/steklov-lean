@@ -1,7 +1,7 @@
 {
-  "checked_at": "2026-12-30 11:13 UTC",
+  "checked_at": "2026-12-30 12:12 UTC",
   "lean_exit_code": 1,
-  "commit": "31db21727728453b30528f31718c80667e001e7e",
+  "commit": "2f14e6c85877e77c215550c12247f9e1b832dc93",
   "last_passing_commit": "19c9e2cfe00b84fa35b3137f65a8811382df16b2",
   "library_declarations_checked": 0,
   "library_declarations": 1724,
@@ -425,9 +425,9 @@
     "SteklovAudit.DiscreteReflectionSupport.discrete_support_with_error_budget",
     "SteklovAudit.DiscreteSpectralGapObstruction.discrete_resonance_ejection",
     "SteklovAudit.DiscreteSpectralGapObstruction.discrete_resonance_captured_when_gap_small",
-    "SteklovAudit.DiscreteSpectralWindowEscape.path_position_bounded",
-    "SteklovAudit.DiscreteSpectralWindowEscape.uniform_window_escape",
-    "SteklovAudit.DiscreteSpectralWindowEscape.path_full_window_escape",
+    "SteklovAudit.DiscreteSpectralWindowEscape.antisym_exits_window",
+    "SteklovAudit.DiscreteSpectralWindowEscape.discrete_spectral_window_escape_nonvacuous",
+    "SteklovAudit.DiscreteSpectralWindowEscape.cumulative_constant_beyond_max",
     "SteklovAudit.DuhamelLocalized.conj_diag_mul",
     "SteklovAudit.DuhamelLocalized.diagonal_mul_comm",
     "SteklovAudit.DuhamelLocalized.conj_diag_comm",
@@ -5996,19 +5996,19 @@
     },
     {
       "file": "DiscreteSpectralWindowEscape.lean",
-      "theorem": "SteklovAudit.DiscreteSpectralWindowEscape.path_position_bounded",
+      "theorem": "SteklovAudit.DiscreteSpectralWindowEscape.antisym_exits_window",
       "axioms": null,
       "status": "NOT CHECKED (name not found by Lean)"
     },
     {
       "file": "DiscreteSpectralWindowEscape.lean",
-      "theorem": "SteklovAudit.DiscreteSpectralWindowEscape.uniform_window_escape",
+      "theorem": "SteklovAudit.DiscreteSpectralWindowEscape.discrete_spectral_window_escape_nonvacuous",
       "axioms": null,
       "status": "NOT CHECKED (name not found by Lean)"
     },
     {
       "file": "DiscreteSpectralWindowEscape.lean",
-      "theorem": "SteklovAudit.DiscreteSpectralWindowEscape.path_full_window_escape",
+      "theorem": "SteklovAudit.DiscreteSpectralWindowEscape.cumulative_constant_beyond_max",
       "axioms": null,
       "status": "NOT CHECKED (name not found by Lean)"
     },

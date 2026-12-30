@@ -1,6 +1,6 @@
 # Lean verification status: FAIL
 
-Checked 2026-12-30 11:13 UTC at commit `31db21727728`. Last passing commit: `19c9e2cfe00b`.
+Checked 2026-12-30 12:12 UTC at commit `2f14e6c85877`. Last passing commit: `19c9e2cfe00b`.
 
 Library declarations checked: 0 of 1724 theorems compile with only Lean's standard axioms.
 
@@ -669,9 +669,9 @@ Tautologies (proof is one of the theorem's own hypotheses): none
 | DiscreteReflectionSupport.lean | `SteklovAudit.DiscreteReflectionSupport.discrete_support_with_error_budget` | NOT CHECKED (name not found by Lean) |
 | DiscreteSpectralGapObstruction.lean | `SteklovAudit.DiscreteSpectralGapObstruction.discrete_resonance_ejection` | NOT CHECKED (name not found by Lean) |
 | DiscreteSpectralGapObstruction.lean | `SteklovAudit.DiscreteSpectralGapObstruction.discrete_resonance_captured_when_gap_small` | NOT CHECKED (name not found by Lean) |
-| DiscreteSpectralWindowEscape.lean | `SteklovAudit.DiscreteSpectralWindowEscape.path_position_bounded` | NOT CHECKED (name not found by Lean) |
-| DiscreteSpectralWindowEscape.lean | `SteklovAudit.DiscreteSpectralWindowEscape.uniform_window_escape` | NOT CHECKED (name not found by Lean) |
-| DiscreteSpectralWindowEscape.lean | `SteklovAudit.DiscreteSpectralWindowEscape.path_full_window_escape` | NOT CHECKED (name not found by Lean) |
+| DiscreteSpectralWindowEscape.lean | `SteklovAudit.DiscreteSpectralWindowEscape.antisym_exits_window` | NOT CHECKED (name not found by Lean) |
+| DiscreteSpectralWindowEscape.lean | `SteklovAudit.DiscreteSpectralWindowEscape.discrete_spectral_window_escape_nonvacuous` | NOT CHECKED (name not found by Lean) |
+| DiscreteSpectralWindowEscape.lean | `SteklovAudit.DiscreteSpectralWindowEscape.cumulative_constant_beyond_max` | NOT CHECKED (name not found by Lean) |
 | DuhamelLocalized.lean | `SteklovAudit.DuhamelLocalized.conj_diag_mul` | NOT CHECKED (name not found by Lean) |
 | DuhamelLocalized.lean | `SteklovAudit.DuhamelLocalized.diagonal_mul_comm` | NOT CHECKED (name not found by Lean) |
 | DuhamelLocalized.lean | `SteklovAudit.DuhamelLocalized.conj_diag_comm` | NOT CHECKED (name not found by Lean) |
