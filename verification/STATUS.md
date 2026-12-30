@@ -1,6 +1,6 @@
 # Lean verification status: FAIL
 
-Checked 2026-12-30 05:51 UTC at commit `c102b36115cb`. Last passing commit: `19c9e2cfe00b`.
+Checked 2026-12-30 07:16 UTC at commit `df74d25ca0cb`. Last passing commit: `19c9e2cfe00b`.
 
 Library declarations checked: 0 of 1718 theorems compile with only Lean's standard axioms.
 
@@ -2501,74 +2501,6 @@ is not definitionally equal to the right-hand side
                 else 0
           else 0) =
     2
-error: SteklovAudit/QuantitativeDiscretePropagation.lean:38:18: Function expected at
-  FiniteMetric
-but this term has type
-  Type ?u.7
-
-Note: Expected a function because this term is being applied to the argument
-  ι
-error: SteklovAudit/QuantitativeDiscretePropagation.lean:42:30: Function expected at
-  FiniteMetric
-but this term has type
-  Type ?u.7
-
-Note: Expected a function because this term is being applied to the argument
-  ι
-error: SteklovAudit/QuantitativeDiscretePropagation.lean:45:52: Application type mismatch: The argument
-  le_sup (mem_univ j)
-has type
-  ?m.27 j ≤ univ.sup ?m.27
-but is expected to have type
-  ?m.21 ≤ ?m.13 i
-in the application
-  LE.le.trans' (le_sup (mem_univ i)) (le_sup (mem_univ j))
-error: SteklovAudit/QuantitativeDiscretePropagation.lean:50:9: Function expected at
-  FiniteMetric
-but this term has type
-  Type ?u.7
-
-Note: Expected a function because this term is being applied to the argument
-  ι
-error: SteklovAudit/QuantitativeDiscretePropagation.lean:60:23: Unknown constant `Nat.le_mul_of_one_le_left`
-error: SteklovAudit/QuantitativeDiscretePropagation.lean:77:37: unsolved goals
-ι : Type u_1
-inst✝¹ : Fintype ι
-inst✝ : DecidableEq ι
-adj : Matrix ι ι ℝ
-pos : ι → ℝ
-i j : ι
-hij : i ≠ j
-⊢ ((discreteLaplacian adj * of fun i j => if i = j then pos i else 0) -
-        (of fun i j => if i = j then pos i else 0) * discreteLaplacian adj)
-      i j =
-    pos j * adj i j - pos i * adj i j
-error: SteklovAudit/QuantitativeDiscretePropagation.lean:94:12: failed to synthesize instance of type class
-  OrderBot ℝ
-
-Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
-error: SteklovAudit/QuantitativeDiscretePropagation.lean:100:11: failed to synthesize instance of type class
-  OrderBot ℝ
-
-Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
-error: SteklovAudit/QuantitativeDiscretePropagation.lean:106:45: failed to synthesize
-  Zero ?m.211
-
-Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
-error: SteklovAudit/QuantitativeDiscretePropagation.lean:114:11: Function expected at
-  FiniteMetric
-but this term has type
-  Type ?u.9
-
-Note: Expected a function because this term is being applied to the argument
-  (Fin 2)
-error: SteklovAudit/QuantitativeDiscretePropagation.lean:118:10: Function expected at
-  FiniteMetric
-but this term has type
-  Type ?u.50
-
-Note: Expected a function because this term is being applied to the argument
-  (Fin 2)
 error: SteklovAudit/SpectralMaxCumulative.lean:35:20: Function expected at
   FiniteSpectralData
 but this term has type
@@ -2656,6 +2588,74 @@ case refine_2.refine_2
 n : Type u_1
 m : Type u_2
 inst✝³ : Fintype n
+inst✝² : Fintype m
+inst✝¹ : DecidableEq n
+inst✝ : DecidableEq m
+D : sorry
+q : n → ℝ
+r : m → ℝ
+L : ℝ
+hL : maxA D ≤ L
+hLB : maxB D ≤ L
+hA : ∀ (i : PUnit.{1}), sorry ≤ L
+hB : ∀ (j : PUnit.{1}), sorry ≤ L
+⊢ localCount D L q - modelCount D L r = totalMassA D q - totalMassB D r
+
+case refine_2.refine_1
+n : Type u_1
+m : Type u_2
+inst✝³ : Fintype n
+inst✝² : Fintype m
+inst✝¹ : DecidableEq n
+inst✝ : DecidableEq m
+D : sorry
+q : n → ℝ
+r : m → ℝ
+L : ℝ
+hL : maxA D ≤ L
+hLB : maxB D ≤ L
+hA : ∀ (i : PUnit.{1}), sorry ≤ L
+⊢ PUnit.{1} → OrderBot ℝ
+
+case refine_1
+n : Type u_1
+m : Type u_2
+inst✝³ : Fintype n
+inst✝² : Fintype m
+inst✝¹ : DecidableEq n
+inst✝ : DecidableEq m
+D : sorry
+q : n → ℝ
+r : m → ℝ
+L : ℝ
+hL : maxA D ≤ L
+hLB : maxB D ≤ L
+⊢ PUnit.{1} → OrderBot ℝ
+error: SteklovAudit/SpectralMaxCumulative.lean:89:9: Function expected at
+  FiniteSpectralData
+but this term has type
+  Type (max ?u.13 ?u.12)
+
+Note: Expected a function because this term is being applied to the argument
+  n
+error: SteklovAudit/SpectralMaxCumulative.lean:103:73: unexpected identifier; expected '}'
+error: SteklovAudit/SpectralMaxCumulative.lean:99:11: Function expected at
+  FiniteSpectralData
+but this term has type
+  Type (max ?u.15 ?u.14)
+
+Note: Expected a function because this term is being applied to the argument
+  (Fin 1)
+error: SteklovAudit/SpectralMaxCumulative.lean:103:9: Insufficient number of fields for `⟨...⟩` constructor: Constructor `Exists.intro` has 2 explicit field, but only 1 was provided
+error: SteklovAudit/QuantitativeDiscretePropagation.lean:38:18: Function expected at
+  FiniteMetric
+but this term has type
+  Type ?u.7
+
+Note: Expected a function because this term is being applied to the argument
+  ι
+error: SteklovAudit/QuantitativeDiscretePropagation.lean:42:30: Function expected at
+  FiniteMetric
 ```
 
 ## Lean output
