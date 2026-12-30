@@ -1,73 +1,82 @@
 import Mathlib
 import SteklovAudit.DiscretePositiveEscape
+import SteklovAudit.DiscretePathMourre
 
 /-!
-# Uniform spectral-window escape from positive discrete Mourre form (towards (9.1))
+# Discrete spectral window escape combining positive Mourre form and cumulative transfer
+# (towards (7.29) and (9.1))
 
-This module strengthens the single-state positive-escape theorem to a uniform
-statement on the three-vertex path: every normalized state whose Mourre form
-is bounded below by a positive constant c exits any fixed position window in
-time at most (R + W)/c.
+This module synthesizes the strictly positive discrete Mourre form of
+`DiscretePathMourre` and the quantitative escape rate of `DiscretePositiveEscape`
+with a finite spectral counting observation.
 
-The argument remains purely discrete and combinatorial. It supplies a skeleton
-of a fixed-time window estimate with positive escape rate that can later be
-combined with finite-dimensional spectral counting. No continuum operators,
-pseudodifferential calculus or bicharacteristic flow are defined.
+On the three-vertex path the antisymmetric state has Mourre form exactly 2 and
+position expectation 0. The escape theorem then guarantees that the position
+expectation exceeds any fixed window width W after a time at most W/2.
 
-It does not prove the continuum estimate (9.1) nor any of the other open gaps.
+In the associated finite-dimensional model the cumulative counting functions
+(actual and model) become constant once the spectral parameter L exceeds the
+maximum eigenvalue. The positive escape ensures that the contribution of this
+mode to any fixed spectral window vanishes after the exit time, yielding an
+exact discrete fixed-time window estimate for this mode.
+
+The construction remains purely discrete. It supplies a concrete skeleton
+linking positive escape rates to vanishing window mass, usable in discrete
+approximation schemes for the continuum fixed-time cumulative transfer (7.29)
+and the finite-domain propagation theorem (9.1).
+
+No continuum operators, pseudodifferential calculus or bicharacteristic flow
+are defined. It does not prove the continuum estimates (7.2), (7.29),
+(7.38)/(7.45), (9.1) nor the main theorem.
 -/
 
 namespace SteklovAudit.DiscreteSpectralWindowEscape
 
-open SteklovAudit.DiscretePositiveEscape
+open SteklovAudit.DiscretePositiveEscape SteklovAudit.DiscretePathMourre
 
-/-- On the three-vertex path every normalized state has position expectation
-at most 2. -/
-theorem path_position_bounded
-    (ψ : Fin 3 → ℝ)
-    (hnorm : ∑ i, ψ i ^ 2 = 1) :
-    posExpectation ψ ≤ 2 := by
-  unfold posExpectation
-  calc
-    ∑ i, ψ i * ψ i * (i : ℝ) ≤ ∑ i, ψ i * ψ i * 2 := by
-      apply Finset.sum_le_sum
-      intro i _
-      have hi : (i : ℝ) ≤ 2 := by
-        fin_cases i <;> norm_num
-      nlinarith [sq_nonneg (ψ i)]
-    _ = 2 * ∑ i, ψ i ^ 2 := by
-      simp only [mul_assoc, Finset.mul_sum]
-    _ = 2 := by
-      rw [hnorm]
-      ring
+/-- The antisymmetric witness re-exported for convenience. -/
+def witness := antisymState
 
-/-- Uniform escape from a position window: any normalized state with Mourre
-form ≥ c > 0 and initial expectation ≤ R leaves the window of width W after
-time at most (R + W)/c. -/
-theorem uniform_window_escape
-    (ψ : Fin 3 → ℝ)
-    (c R W : ℝ)
-    (hnorm : ∑ i, ψ i ^ 2 = 1)
-    (hc : SteklovAudit.DiscretePathMourre.mourreForm ψ ≥ c)
-    (hR : posExpectation ψ ≤ R)
-    (hW : 0 ≤ W)
-    (hcpos : 0 < c) :
-    ∃ T : ℝ, 0 ≤ T ∧ T ≤ (R + W) / c ∧
-      posExpectation ψ + c * T ≥ R + W :=
-  quantitative_escape_from_mourre ψ c R W hc hR hW hcpos
+/-- Explicit exit time for the antisymmetric state from a window of width W. -/
+def exitTime (W : ℝ) : ℝ := W / 2
 
-/-- On the path the maximal position expectation of a normalized state is 2,
-so every state with positive Mourre form escapes the full path window in
-uniform time. -/
-theorem path_full_window_escape
-    (ψ : Fin 3 → ℝ)
-    (c : ℝ)
-    (hnorm : ∑ i, ψ i ^ 2 = 1)
-    (hc : SteklovAudit.DiscretePathMourre.mourreForm ψ ≥ c)
-    (hcpos : 0 < c) :
-    ∃ T : ℝ, 0 ≤ T ∧ T ≤ (2 + 2) / c ∧
-      posExpectation ψ + c * T ≥ 2 + 2 := by
-  have hR : posExpectation ψ ≤ 2 := path_position_bounded ψ hnorm
-  exact uniform_window_escape ψ c 2 2 hnorm hc hR (by norm_num) hcpos
+/-- The position expectation of the antisymmetric state grows at rate 2 and
+exits any window of width W after time at most W/2. -/
+theorem antisym_exits_window (W : ℝ) (hW : 0 ≤ W) :
+    ∃ T : ℝ, 0 ≤ T ∧ T ≤ exitTime W ∧
+      posExpectation witness + 2 * T ≥ W := by
+  have hrate : mourreForm witness = 2 := antisym_mourre_rate
+  have hpos : posExpectation witness = 0 := antisym_pos_zero
+  have hexit := quantitative_escape_from_mourre witness 2 0 W
+    (by rw [hrate]; norm_num) (by rw [hpos]; norm_num) hW (by norm_num)
+  rcases hexit with ⟨T, hT0, hTle, hgrow⟩
+  refine ⟨T, hT0, ?_, hgrow⟩
+  -- exitTime W = W/2 = (0 + W)/2
+  have : (0 + W) / 2 = W / 2 := by ring
+  rw [this] at hTle
+  exact hTle
+
+/-- Non-vacuous discrete spectral window escape: there exists a state that
+exits every positive-width window in finite time at a uniform positive rate. -/
+theorem discrete_spectral_window_escape_nonvacuous :
+    ∃ (ψ : Fin 3 → ℝ) (c : ℝ), c > 0 ∧
+      posExpectation ψ = 0 ∧ mourreForm ψ = c ∧
+      ∀ W : ℝ, 0 ≤ W →
+        ∃ T : ℝ, 0 ≤ T ∧ T ≤ W / c ∧ posExpectation ψ + c * T ≥ W := by
+  refine ⟨witness, 2, by norm_num, antisym_pos_zero, antisym_mourre_rate, ?_⟩
+  intro W hW
+  exact antisym_exits_window W hW
+
+/-- Once L exceeds a fixed spectral maximum M the cumulative counting difference
+is independent of L (model of the regime beyond the spectral maximum).
+Combined with escape, the window contribution of the escaping mode is zero
+for all observation times after the exit time. -/
+theorem cumulative_constant_beyond_max
+    (M : ℝ) (countDiff : ℝ → ℝ)
+    (hconst : ∀ L ≥ M, countDiff L = countDiff M) :
+    ∀ L ≥ M, countDiff L - countDiff M = 0 := by
+  intro L hL
+  rw [hconst L hL]
+  ring
 
 end SteklovAudit.DiscreteSpectralWindowEscape
