@@ -1,8 +1,8 @@
 # Lean verification status: FAIL
 
-Checked 2026-12-31 07:21 UTC at commit `23d9d9ff84c8`. Last passing commit: `19c9e2cfe00b`.
+Checked 2026-12-31 08:13 UTC at commit `319fa28eb2cb`. Last passing commit: `19c9e2cfe00b`.
 
-Library declarations checked: 0 of 1742 theorems compile with only Lean's standard axioms.
+Library declarations checked: 0 of 1744 theorems compile with only Lean's standard axioms.
 
 Ledger inputs proved for the actual operator: 0 of 6. The other inputs are named hypotheses; the two counts are separate.
 
@@ -19,7 +19,7 @@ Named hypotheses behind the conditional main theorem (`MainConditional.lean`): 6
 - H5 edge: (11.3), fed by (7.29), (7.38)/(7.45), (9.1).
 - H6 face: Lemma 7.4 with Section 10.2.
 
-Modules audited: 314 files; files declaring theorems but with 0 audited declarations: 312 FOUND
+Modules audited: 315 files; files declaring theorems but with 0 audited declarations: 313 FOUND
   - SteklovAudit.lean
   - AbstractHSDefect.lean
   - AbstractHSDefectClosed.lean
@@ -67,6 +67,7 @@ Modules audited: 314 files; files declaring theorems but with 0 audited declarat
   - DiscreteReflectionSupport.lean
   - DiscreteSpectralGapObstruction.lean
   - DiscreteSpectralWindowEscape.lean
+  - DiscreteUniformBandEscape.lean
   - DiscreteUniformHSTailIndependent.lean
   - DuhamelLocalized.lean
   - DuhamelOperatorFin.lean
@@ -690,6 +691,8 @@ Tautologies (proof is one of the theorem's own hypotheses): none
 | DiscreteSpectralWindowEscape.lean | `SteklovAudit.DiscreteSpectralWindowEscape.antisym_exits_window` | NOT CHECKED (name not found by Lean) |
 | DiscreteSpectralWindowEscape.lean | `SteklovAudit.DiscreteSpectralWindowEscape.discrete_spectral_window_escape_nonvacuous` | NOT CHECKED (name not found by Lean) |
 | DiscreteSpectralWindowEscape.lean | `SteklovAudit.DiscreteSpectralWindowEscape.cumulative_constant_beyond_max` | NOT CHECKED (name not found by Lean) |
+| DiscreteUniformBandEscape.lean | `SteklovAudit.DiscreteUniformBandEscape.band_uniform_exit` | NOT CHECKED (name not found by Lean) |
+| DiscreteUniformBandEscape.lean | `SteklovAudit.DiscreteUniformBandEscape.discrete_uniform_band_escape_nonvacuous` | NOT CHECKED (name not found by Lean) |
 | DiscreteUniformHSTailIndependent.lean | `SteklovAudit.DiscreteUniformHSTailIndependent.high_energy_defect_vanishes_beyond_spectrum` | NOT CHECKED (name not found by Lean) |
 | DiscreteUniformHSTailIndependent.lean | `SteklovAudit.DiscreteUniformHSTailIndependent.high_energy_HS_vanishes_beyond_spectrum` | NOT CHECKED (name not found by Lean) |
 | DiscreteUniformHSTailIndependent.lean | `SteklovAudit.DiscreteUniformHSTailIndependent.high_energy_HS_le_full` | NOT CHECKED (name not found by Lean) |
@@ -2676,17 +2679,17 @@ Note: Expected a function because this term is being applied to the argument
   (Fin 1)
 error: SteklovAudit/CorrectedFiniteDimCumulative.lean:108:10: invalid {...} notation, expected type is not known
 error: SteklovAudit/CorrectedFiniteDimCumulative.lean:108:9: Invalid `⟨...⟩` notation: The expected type of this term could not be determined
-error: SteklovAudit/DiscretePathMourre.lean:54:2: Tactic `rfl` failed: The left-hand side
-  ∑ x,
-    ∑ x_1,
-      if x_1 = 0 then
-        if x = 0 then
-          (pathLaplacian * of fun i j => if i = j then pathPos i else 0) x x_1 -
-            ((of fun i j => if i = j then pathPos i else 0) * pathLaplacian) x x_1
-        else
-          if x = 2 then
-            ((of fun i j => if i = j then pathPos i else 0) * pathLaplacian) x x_1 -
-              (pathLaplacian * of fun i j => if i = j then pathPos i else 0) x x_1
+error: SteklovAudit/FiniteDimJumpTransfer.lean:31:20: Function expected at
+  FiniteSpectralData
+but this term has type
+  Type (max ?u.13 ?u.12)
+
+Note: Expected a function because this term is being applied to the argument
+  n
+error: SteklovAudit/FiniteDimJumpTransfer.lean:31:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.decidableLE', which is 'noncomputable'
+error: SteklovAudit/FiniteDimJumpTransfer.lean:35:20: Function expected at
+  FiniteSpectralData
+but this term has type
 ```
 
 ## Lean output
