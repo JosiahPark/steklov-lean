@@ -1,6 +1,6 @@
 # Lean verification status: FAIL
 
-Checked 2027-01-01 00:14 UTC at commit `59dbbc130a00`. Last passing commit: `19c9e2cfe00b`.
+Checked 2027-01-01 00:23 UTC at commit `d8796299cf76`. Last passing commit: `19c9e2cfe00b`.
 
 Library declarations checked: 0 of 1746 theorems compile with only Lean's standard axioms.
 
@@ -2603,55 +2603,6 @@ but this term has type
 Note: Expected a function because this term is being applied to the argument
   (Fin 2)
 error: SteklovAudit/DiscreteFiniteDomainPropagation.lean:73:9: Invalid `⟨...⟩` notation: The expected type of this term could not be determined
-error: SteklovAudit/DiscretePathMourre.lean:54:2: Tactic `rfl` failed: The left-hand side
-  ∑ x,
-    ∑ x_1,
-      if x_1 = 0 then
-        if x = 0 then
-          (pathLaplacian * of fun i j => if i = j then pathPos i else 0) x x_1 -
-            ((of fun i j => if i = j then pathPos i else 0) * pathLaplacian) x x_1
-        else
-          if x = 2 then
-            ((of fun i j => if i = j then pathPos i else 0) * pathLaplacian) x x_1 -
-              (pathLaplacian * of fun i j => if i = j then pathPos i else 0) x x_1
-          else 0
-      else
-        if x_1 = 2 then
-          -if x = 0 then
-              (pathLaplacian * of fun i j => if i = j then pathPos i else 0) x x_1 -
-                ((of fun i j => if i = j then pathPos i else 0) * pathLaplacian) x x_1
-            else
-              if x = 2 then
-                ((of fun i j => if i = j then pathPos i else 0) * pathLaplacian) x x_1 -
-                  (pathLaplacian * of fun i j => if i = j then pathPos i else 0) x x_1
-              else 0
-        else 0
-is not definitionally equal to the right-hand side
-  2
-
-⊢ (∑ x,
-      ∑ x_1,
-        if x_1 = 0 then
-          if x = 0 then
-            (pathLaplacian * of fun i j => if i = j then pathPos i else 0) x x_1 -
-              ((of fun i j => if i = j then pathPos i else 0) * pathLaplacian) x x_1
-          else
-            if x = 2 then
-              ((of fun i j => if i = j then pathPos i else 0) * pathLaplacian) x x_1 -
-                (pathLaplacian * of fun i j => if i = j then pathPos i else 0) x x_1
-            else 0
-        else
-          if x_1 = 2 then
-            -if x = 0 then
-                (pathLaplacian * of fun i j => if i = j then pathPos i else 0) x x_1 -
-                  ((of fun i j => if i = j then pathPos i else 0) * pathLaplacian) x x_1
-              else
-                if x = 2 then
-                  ((of fun i j => if i = j then pathPos i else 0) * pathLaplacian) x x_1 -
-                    (pathLaplacian * of fun i j => if i = j then pathPos i else 0) x x_1
-                else 0
-          else 0) =
-    2
 error: SteklovAudit/CorrectedFiniteDimCumulative.lean:39:34: Function expected at
   FiniteSpectralData
 but this term has type
@@ -2693,6 +2644,55 @@ but is expected to have type
   localCount D L q ≤ totalMassQ q + totalMassR r
 in the application
   abs_sub_le_of_nonneg_of_le h3 h4
+error: SteklovAudit/CorrectedFiniteDimCumulative.lean:86:9: Function expected at
+  FiniteSpectralData
+but this term has type
+  Type (max ?u.13 ?u.12)
+
+Note: Expected a function because this term is being applied to the argument
+  n
+error: SteklovAudit/CorrectedFiniteDimCumulative.lean:105:11: Function expected at
+  FiniteSpectralData
+but this term has type
+  Type (max ?u.15 ?u.14)
+
+Note: Expected a function because this term is being applied to the argument
+  (Fin 1)
+error: SteklovAudit/CorrectedFiniteDimCumulative.lean:108:10: invalid {...} notation, expected type is not known
+error: SteklovAudit/CorrectedFiniteDimCumulative.lean:108:9: Invalid `⟨...⟩` notation: The expected type of this term could not be determined
+error: SteklovAudit/DiscretePathMourre.lean:54:2: Tactic `rfl` failed: The left-hand side
+  ∑ x,
+    ∑ x_1,
+      if x_1 = 0 then
+        if x = 0 then
+          (pathLaplacian * of fun i j => if i = j then pathPos i else 0) x x_1 -
+            ((of fun i j => if i = j then pathPos i else 0) * pathLaplacian) x x_1
+        else
+          if x = 2 then
+            ((of fun i j => if i = j then pathPos i else 0) * pathLaplacian) x x_1 -
+              (pathLaplacian * of fun i j => if i = j then pathPos i else 0) x x_1
+          else 0
+      else
+        if x_1 = 2 then
+          -if x = 0 then
+              (pathLaplacian * of fun i j => if i = j then pathPos i else 0) x x_1 -
+                ((of fun i j => if i = j then pathPos i else 0) * pathLaplacian) x x_1
+            else
+              if x = 2 then
+                ((of fun i j => if i = j then pathPos i else 0) * pathLaplacian) x x_1 -
+                  (pathLaplacian * of fun i j => if i = j then pathPos i else 0) x x_1
+              else 0
+        else 0
+is not definitionally equal to the right-hand side
+  2
+
+⊢ (∑ x,
+      ∑ x_1,
+        if x_1 = 0 then
+          if x = 0 then
+            (pathLaplacian * of fun i j => if i = j then pathPos i else 0) x x_1 -
+              ((of fun i j => if i = j then pathPos i else 0) * pathLaplacian) x x_1
+          else
 ```
 
 ## Lean output
