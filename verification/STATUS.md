@@ -1,8 +1,8 @@
 # Lean verification status: FAIL
 
-Checked 2027-01-01 13:14 UTC at commit `21e591f0912e`. Last passing commit: `19c9e2cfe00b`.
+Checked 2027-01-01 13:23 UTC at commit `41a44c565295`. Last passing commit: `19c9e2cfe00b`.
 
-Library declarations checked: 0 of 1761 theorems compile with only Lean's standard axioms.
+Library declarations checked: 0 of 1760 theorems compile with only Lean's standard axioms.
 
 Ledger inputs proved for the actual operator: 0 of 6. The other inputs are named hypotheses; the two counts are separate.
 
@@ -670,7 +670,6 @@ Tautologies (proof is one of the theorem's own hypotheses): none
 | DiscreteBandWedgeLocalizedHSDecay.lean | `SteklovAudit.DiscreteBandWedgeLocalizedHSDecay.localized_hs_tail_vanishes_uniformly` | NOT CHECKED (name not found by Lean) |
 | DiscreteBandWedgeLocalizedHSDecay.lean | `SteklovAudit.DiscreteBandWedgeLocalizedHSDecay.uniform_localized_hs_exp_decay` | NOT CHECKED (name not found by Lean) |
 | DiscreteBandWedgeLocalizedHSDecay.lean | `SteklovAudit.DiscreteBandWedgeLocalizedHSDecay.discrete_cumulative_oL_from_exp_decay` | NOT CHECKED (name not found by Lean) |
-| DiscreteBandWedgeLocalizedHSDecay.lean | `SteklovAudit.DiscreteBandWedgeLocalizedHSDecay.discrete_cumulative_oL_from_exp_decay_clean` | NOT CHECKED (name not found by Lean) |
 | DiscreteDuhamelTimeFactorIndependent.lean | `SteklovAudit.DiscreteDuhamelTimeFactorIndependent.residual_diff_le_total_masses` | NOT CHECKED (name not found by Lean) |
 | DiscreteDuhamelTimeFactorIndependent.lean | `SteklovAudit.DiscreteDuhamelTimeFactorIndependent.time_factor_controls_residual` | NOT CHECKED (name not found by Lean) |
 | DiscreteDuhamelTimeFactorIndependent.lean | `SteklovAudit.DiscreteDuhamelTimeFactorIndependent.discrete_duhamel_eventual_oL` | NOT CHECKED (name not found by Lean) |
@@ -2114,112 +2113,6 @@ Tautologies (proof is one of the theorem's own hypotheses): none
 
 ```
 error: SteklovAudit/DihedralEventualMono.lean:1:0: unexpected identifier; expected command
-error: SteklovAudit/FiniteDimJumpTransfer.lean:31:20: Function expected at
-  FiniteSpectralData
-but this term has type
-  Type (max ?u.13 ?u.12)
-
-Note: Expected a function because this term is being applied to the argument
-  n
-error: SteklovAudit/FiniteDimJumpTransfer.lean:31:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.decidableLE', which is 'noncomputable'
-error: SteklovAudit/FiniteDimJumpTransfer.lean:35:20: Function expected at
-  FiniteSpectralData
-but this term has type
-  Type (max ?u.13 ?u.12)
-
-Note: Expected a function because this term is being applied to the argument
-  n
-error: SteklovAudit/FiniteDimJumpTransfer.lean:35:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.decidableLE', which is 'noncomputable'
-error: SteklovAudit/FiniteDimJumpTransfer.lean:39:20: Function expected at
-  FiniteSpectralData
-but this term has type
-  Type (max ?u.13 ?u.12)
-
-Note: Expected a function because this term is being applied to the argument
-  n
-error: SteklovAudit/FiniteDimJumpTransfer.lean:43:20: Function expected at
-  FiniteSpectralData
-but this term has type
-  Type (max ?u.13 ?u.12)
-
-Note: Expected a function because this term is being applied to the argument
-  n
-error: SteklovAudit/FiniteDimJumpTransfer.lean:48:9: Function expected at
-  FiniteSpectralData
-but this term has type
-  Type (max ?u.13 ?u.12)
-
-Note: Expected a function because this term is being applied to the argument
-  n
-error: SteklovAudit/FiniteDimJumpTransfer.lean:61:9: Function expected at
-  FiniteSpectralData
-but this term has type
-  Type (max ?u.13 ?u.12)
-
-Note: Expected a function because this term is being applied to the argument
-  n
-error: SteklovAudit/FiniteDimJumpTransfer.lean:74:9: Function expected at
-  FiniteSpectralData
-but this term has type
-  Type (max ?u.13 ?u.12)
-
-Note: Expected a function because this term is being applied to the argument
-  n
-error: SteklovAudit/FiniteDimJumpTransfer.lean:86:9: Function expected at
-  FiniteSpectralData
-but this term has type
-  Type (max ?u.13 ?u.12)
-
-Note: Expected a function because this term is being applied to the argument
-  n
-error: SteklovAudit/FiniteDimJumpTransfer.lean:98:9: Function expected at
-  FiniteSpectralData
-but this term has type
-  Type (max ?u.13 ?u.12)
-
-Note: Expected a function because this term is being applied to the argument
-  n
-error: SteklovAudit/FiniteDimJumpTransfer.lean:106:9: Function expected at
-  FiniteSpectralData
-but this term has type
-  Type (max ?u.13 ?u.12)
-
-Note: Expected a function because this term is being applied to the argument
-  n
-error: SteklovAudit/FiniteDimJumpTransfer.lean:115:9: Function expected at
-  FiniteSpectralData
-but this term has type
-  Type (max ?u.13 ?u.12)
-
-Note: Expected a function because this term is being applied to the argument
-  n
-error: SteklovAudit/FiniteDimJumpTransfer.lean:121:2: linarith failed to find a contradiction
-n : Type u_1
-m : Type u_2
-inst✝³ : Fintype n
-inst✝² : Fintype m
-inst✝¹ : DecidableEq n
-inst✝ : DecidableEq m
-D : sorry
-q : n → ℝ
-r : m → ℝ
-L : ℝ
-hA : localCount D L q ≤ totalMassA D q
-hB : modelCount D L r ≤ totalMassB D r
-hAn : 0 ≤ localCount D L q
-hBn : 0 ≤ modelCount D L r
-a✝ : totalMassA D q + totalMassB D r < |localCount D L q - modelCount D L r|
-⊢ False
-failed
-error: SteklovAudit/FiniteDimJumpTransfer.lean:127:73: unexpected identifier; expected '}'
-error: SteklovAudit/FiniteDimJumpTransfer.lean:125:11: Function expected at
-  FiniteSpectralData
-but this term has type
-  Type (max ?u.15 ?u.14)
-
-Note: Expected a function because this term is being applied to the argument
-  (Fin 1)
-error: SteklovAudit/FiniteDimJumpTransfer.lean:127:9: Insufficient number of fields for `⟨...⟩` constructor: Constructor `Exists.intro` has 2 explicit field, but only 1 was provided
 error: SteklovAudit/DiscreteDuhamelTimeFactorIndependent.lean:28:34: Function expected at
   FiniteSpectralData
 but this term has type
@@ -2299,122 +2192,312 @@ error: SteklovAudit/DiscreteDuhamelTimeFactorIndependent.lean:97:59: unsolved go
 ε : ℝ
 hε : ε > 0
 ⊢ ∃ L₀, ∀ L ≥ L₀, |(localCount sorry L fun x => 1) - modelCount sorry L fun x => 1| ≤ ε * |L|
-error: SteklovAudit/DiscreteBandWedgeLocalizedHSDecay.lean:55:4: No goals to be solved
-error: SteklovAudit/DiscreteBandWedgeLocalizedHSDecay.lean:57:4: failed to prove positivity/nonnegativity/nonzeroness
-error: SteklovAudit/DiscreteBandWedgeLocalizedHSDecay.lean:72:2: Type mismatch
-  hT₀ M (le_trans (le_max_right 1 T₀) hM)
-has type
-  |expDecay M| ≤ ε
-but is expected to have type
-  expDecay T ≤ ε
-error: SteklovAudit/DiscreteBandWedgeLocalizedHSDecay.lean:94:10: Function expected at
-  le_of_lt ?m.68
+error: SteklovAudit/FiniteDimCumulativeSynthesis.lean:36:20: Function expected at
+  FiniteSpectralData
 but this term has type
-  ?m.66 ≤ ?m.67
+  Type (max ?u.13 ?u.12)
 
 Note: Expected a function because this term is being applied to the argument
-  skip
-error: SteklovAudit/DiscreteBandWedgeLocalizedHSDecay.lean:94:20: unsolved goals
-C T : ℝ
-hC : 0 ≤ C
-hT : 0 ≤ T
-η : ℝ
-hη : 0 < η
-hexp : 0 ≤ expDecay T
-this : C * expDecay T < η
-⊢ ?m.66 < ?m.67
-error: SteklovAudit/DiscreteBandWedgeLocalizedHSDecay.lean:85:40: unsolved goals
-C T : ℝ
-hC : 0 ≤ C
-hT : 0 ≤ T
-η : ℝ
-hη : 0 < η
-hexp : 0 ≤ expDecay T
-hterm : C * expDecay T ≤ η / 2
-⊢ ∃ L₀, ∀ L ≥ L₀, C + C * L * expDecay T ≤ η * L
-error: SteklovAudit/DiscreteBandWedgeLocalizedHSDecay.lean:101:10: unexpected token ')'; expected command
-error: SteklovAudit/DiscreteBandWedgeLocalizedHSDecay.lean:160:6: invalid 'calc' step, left-hand side is
-  ↑?m.131 : ℝ
-but previous right-hand side is
-  max 1 ?m.127 : ℕ
-error: SteklovAudit/DiscreteBandWedgeLocalizedHSDecay.lean:162:42: unsolved goals
-C T : ℝ
-hC : 0 ≤ C
-hT : 0 ≤ T
-η : ℝ
-hη : 0 < η
-K : ℝ := C * expDecay T
-hKdef : K = C * expDecay T
-hK : 0 ≤ K
+  n
+error: SteklovAudit/FiniteDimCumulativeSynthesis.lean:36:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.decidableLE', which is 'noncomputable'
+error: SteklovAudit/FiniteDimCumulativeSynthesis.lean:40:20: Function expected at
+  FiniteSpectralData
+but this term has type
+  Type (max ?u.13 ?u.12)
+
+Note: Expected a function because this term is being applied to the argument
+  n
+error: SteklovAudit/FiniteDimCumulativeSynthesis.lean:40:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.decidableLE', which is 'noncomputable'
+error: SteklovAudit/FiniteDimCumulativeSynthesis.lean:44:19: Function expected at
+  FiniteSpectralData
+but this term has type
+  Type (max ?u.13 ?u.12)
+
+Note: Expected a function because this term is being applied to the argument
+  n
+error: SteklovAudit/FiniteDimCumulativeSynthesis.lean:44:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.decidableEq', which is 'noncomputable'
+error: SteklovAudit/FiniteDimCumulativeSynthesis.lean:48:19: Function expected at
+  FiniteSpectralData
+but this term has type
+  Type (max ?u.13 ?u.12)
+
+Note: Expected a function because this term is being applied to the argument
+  n
+error: SteklovAudit/FiniteDimCumulativeSynthesis.lean:48:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.decidableEq', which is 'noncomputable'
+error: SteklovAudit/FiniteDimCumulativeSynthesis.lean:52:20: Function expected at
+  FiniteSpectralData
+but this term has type
+  Type (max ?u.13 ?u.12)
+
+Note: Expected a function because this term is being applied to the argument
+  n
+error: SteklovAudit/FiniteDimCumulativeSynthesis.lean:56:20: Function expected at
+  FiniteSpectralData
+but this term has type
+  Type (max ?u.13 ?u.12)
+
+Note: Expected a function because this term is being applied to the argument
+  n
+error: SteklovAudit/FiniteDimCumulativeSynthesis.lean:60:14: Function expected at
+  FiniteSpectralData
+but this term has type
+  Type (max ?u.13 ?u.12)
+
+Note: Expected a function because this term is being applied to the argument
+  n
+error: SteklovAudit/FiniteDimCumulativeSynthesis.lean:61:2: failed to synthesize instance of type class
+  OrderBot ℝ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: SteklovAudit/FiniteDimCumulativeSynthesis.lean:64:14: Function expected at
+  FiniteSpectralData
+but this term has type
+  Type (max ?u.13 ?u.12)
+
+Note: Expected a function because this term is being applied to the argument
+  n
+error: SteklovAudit/FiniteDimCumulativeSynthesis.lean:65:2: failed to synthesize instance of type class
+  OrderBot ℝ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: SteklovAudit/FiniteDimCumulativeSynthesis.lean:69:39: unexpected token '=>'; expected '[', '{', '|', '⦃' or term
+error: SteklovAudit/FiniteDimCumulativeSynthesis.lean:68:25: Function expected at
+  FiniteSpectralData
+but this term has type
+  Type (max ?u.13 ?u.12)
+
+Note: Expected a function because this term is being applied to the argument
+  n
+error: SteklovAudit/FiniteDimCumulativeSynthesis.lean:73:39: unexpected token '=>'; expected '[', '{', '|', '⦃' or term
+error: SteklovAudit/FiniteDimCumulativeSynthesis.lean:72:25: Function expected at
+  FiniteSpectralData
+but this term has type
+  Type (max ?u.13 ?u.12)
+
+Note: Expected a function because this term is being applied to the argument
+  n
+error: SteklovAudit/FiniteDimCumulativeSynthesis.lean:79:46: unexpected token '=>'; expected '[', '{', '|', '⦃' or term
+error: SteklovAudit/FiniteDimCumulativeSynthesis.lean:76:34: Function expected at
+  FiniteSpectralData
+but this term has type
+  Type (max ?u.13 ?u.12)
+
+Note: Expected a function because this term is being applied to the argument
+  n
+error: SteklovAudit/FiniteDimCumulativeSynthesis.lean:88:46: unexpected token '=>'; expected '[', '{', '|', '⦃' or term
+error: SteklovAudit/FiniteDimCumulativeSynthesis.lean:85:34: Function expected at
+  FiniteSpectralData
+but this term has type
+  Type (max ?u.13 ?u.12)
+
+Note: Expected a function because this term is being applied to the argument
+  n
+error: SteklovAudit/FiniteDimCumulativeSynthesis.lean:94:36: Function expected at
+  FiniteSpectralData
+but this term has type
+  Type (max ?u.13 ?u.12)
+
+Note: Expected a function because this term is being applied to the argument
+  n
+error: SteklovAudit/FiniteDimCumulativeSynthesis.lean:96:43: unsolved goals
+n : Type u_1
+m : Type u_2
+inst✝³ : Fintype n
+inst✝² : Fintype m
+inst✝¹ : DecidableEq n
+inst✝ : DecidableEq m
+D : sorry
 L : ℝ
-hL : L ≥ max 1 (max (2 * C / η) (if K = 0 then 0 else 1))
-hLpos : 0 < L
-⊢ C + C * L * expDecay T = C + C * expDecay T * L
-error: SteklovAudit/DiscreteBandWedgeLocalizedHSDecay.lean:171:8: linarith failed to find a contradiction
-case h₁
-C T : ℝ
-hC : 0 ≤ C
-hT : 0 ≤ T
-η : ℝ
-hη : 0 < η
-K : ℝ := C * expDecay T
-hKdef : K = C * expDecay T
-hK : 0 ≤ K
+⊢ #(eigenvaluesA_le D L ∪ eigenvaluesB_le D L) ≤ Fintype.card n + Fintype.card m
+error: SteklovAudit/FiniteDimCumulativeSynthesis.lean:106:9: Function expected at
+  FiniteSpectralData
+but this term has type
+  Type (max ?u.13 ?u.12)
+
+Note: Expected a function because this term is being applied to the argument
+  n
+error: SteklovAudit/FiniteDimCumulativeSynthesis.lean:129:2: linarith failed to find a contradiction
+n : Type u_1
+m : Type u_2
+inst✝³ : Fintype n
+inst✝² : Fintype m
+inst✝¹ : DecidableEq n
+inst✝ : DecidableEq m
+D : sorry
+q : n → ℝ
+r : m → ℝ
 L : ℝ
-hL : L ≥ max 1 (max (2 * C / η) (if K = 0 then 0 else 1))
-hLpos : 0 < L
-this : 2 * C / η ≤ L
-a✝ : η * L < C * 2
+hA : localCount D L q ≤ totalMassA D q
+hB : modelCount D L r ≤ totalMassB D r
+hAn : 0 ≤ localCount D L q
+hBn : 0 ≤ modelCount D L r
+a✝ : totalMassA D q + totalMassB D r < |localCount D L q - modelCount D L r|
 ⊢ False
 failed
-error: SteklovAudit/DiscreteBandWedgeLocalizedHSDecay.lean:186:12: linarith failed to find a contradiction
-C T : ℝ
-hC : 0 ≤ C
-hT : 0 ≤ T
-η : ℝ
-hη : 0 < η
-K : ℝ := C * expDecay T
-hKdef : K = C * expDecay T
-hK : 0 ≤ K
+error: SteklovAudit/FiniteDimCumulativeSynthesis.lean:133:9: Function expected at
+  FiniteSpectralData
+but this term has type
+  Type (max ?u.13 ?u.12)
+
+Note: Expected a function because this term is being applied to the argument
+  n
+error: SteklovAudit/FiniteDimCumulativeSynthesis.lean:140:2: unsolved goals
+case pos
+n : Type u_1
+inst✝¹ : Fintype n
+inst✝ : DecidableEq n
+D : sorry
 L : ℝ
-hL : L ≥ max 1 (max (2 * C / η) (if K = 0 then 0 else 1))
-hLpos : 0 < L
-hKsmall : ¬K ≤ η / 2
-a✝ : L < 2 * K / η
-⊢ False
-failed
-error: SteklovAudit/DiscreteBandWedgeLocalizedHSDecay.lean:188:10: linarith failed to find a contradiction
+q : n → ℝ
+i : n
+x✝ : i ∈ univ
+hlt : sorry < L
+hne : sorry ≠ L
+⊢ L < sorry () → 0 = q i ^ 2
+error: SteklovAudit/FiniteDimCumulativeSynthesis.lean:144:4: unsolved goals
 case neg
-C T : ℝ
-hC : 0 ≤ C
-hT : 0 ≤ T
-η : ℝ
-hη : 0 < η
-K : ℝ := C * expDecay T
-hKdef : K = C * expDecay T
-hK : 0 ≤ K
+n : Type u_1
+inst✝¹ : Fintype n
+inst✝ : DecidableEq n
+D : sorry
 L : ℝ
-hL : L ≥ max 1 (max (2 * C / η) (if K = 0 then 0 else 1))
-hLpos : 0 < L
-hKsmall : ¬K ≤ η / 2
-this : 2 * K / η ≤ L
-a✝ : η < K * 2
-⊢ False
-failed
-error: SteklovAudit/MassBoundedCumulative.lean:26:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.decidableLE', which is 'noncomputable'
-error: SteklovAudit/MassBoundedCumulative.lean:33:25: Unknown constant `List.length_le_length_of_sublist`
-error: SteklovAudit/MassBoundedCumulative.lean:45:21: No goals to be solved
-error: SteklovAudit/MassBoundedCumulative.lean:47:21: No goals to be solved
-error: SteklovAudit/MassBoundedCumulative.lean:48:2: linarith failed to find a contradiction
-evalsA evalsB : List ℝ
+q : n → ℝ
+i : n
+x✝ : i ∈ univ
+hlt : ¬sorry < L
+heq : ¬sorry = L
+hgt : L < sorry
+⊢ sorry () ≤ L → q i = 0
+error: SteklovAudit/FiniteDimCumulativeSynthesis.lean:151:9: Function expected at
+  FiniteSpectralData
+but this term has type
+  Type (max ?u.13 ?u.12)
+
+Note: Expected a function because this term is being applied to the argument
+  n
+error: SteklovAudit/FiniteDimCumulativeSynthesis.lean:156:40: failed to synthesize instance of type class
+  OrderBot ℝ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: SteklovAudit/FiniteDimCumulativeSynthesis.lean:157:40: failed to synthesize instance of type class
+  OrderBot ℝ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: SteklovAudit/FiniteDimCumulativeSynthesis.lean:159:50: Application type mismatch: The argument
+  i
+has type
+  n
+of sort `Type u_1` but is expected to have type
+  PUnit.{1}
+of sort `Type` in the application
+  hA i
+error: SteklovAudit/FiniteDimCumulativeSynthesis.lean:159:38: unsolved goals
+n : Type u_1
+m : Type u_2
+inst✝³ : Fintype n
+inst✝² : Fintype m
+inst✝¹ : DecidableEq n
+inst✝ : DecidableEq m
+D : sorry
+q : n → ℝ
+r : m → ℝ
 L : ℝ
-hA : counting evalsA L ≤ ↑evalsA.length
-hB : counting evalsB L ≤ ↑evalsB.length
-hA0 : 0 ≤ counting evalsA L
-hB0 : 0 ≤ counting evalsB L
-a✝ : ↑evalsA.length + ↑evalsB.length < |counting evalsA L - counting evalsB L|
-⊢ False
-failed
+hL : maxA D ≤ L
+hLB : maxB D ≤ L
+hA : ∀ (i : PUnit.{1}), sorry ≤ L
+hB : ∀ (j : PUnit.{1}), sorry ≤ L
+i : n
+x✝ : i ∈ univ
+⊢ (if sorry () ≤ L then q i ^ 2 else 0) = ?m.82 i
+error: SteklovAudit/FiniteDimCumulativeSynthesis.lean:160:50: Application type mismatch: The argument
+  j
+has type
+  n
+of sort `Type u_1` but is expected to have type
+  PUnit.{1}
+of sort `Type` in the application
+  hB j
+error: SteklovAudit/FiniteDimCumulativeSynthesis.lean:160:41: `simp` made no progress
+error: SteklovAudit/FiniteDimCumulativeSynthesis.lean:155:41: unsolved goals
+case refine_2.refine_2
+n : Type u_1
+m : Type u_2
+inst✝³ : Fintype n
+inst✝² : Fintype m
+inst✝¹ : DecidableEq n
+inst✝ : DecidableEq m
+D : sorry
+q : n → ℝ
+r : m → ℝ
+L : ℝ
+hL : maxA D ≤ L
+hLB : maxB D ≤ L
+hA : ∀ (i : PUnit.{1}), sorry ≤ L
+hB : ∀ (j : PUnit.{1}), sorry ≤ L
+⊢ (univ.sum ?m.97 - ∑ j, if sorry ≤ L then r j ^ 2 else 0) = univ.sum ?m.97 - ∑ j, r j ^ 2
+
+n : Type u_1
+m : Type u_2
+inst✝³ : Fintype n
+inst✝² : Fintype m
+inst✝¹ : DecidableEq n
+inst✝ : DecidableEq m
+D : sorry
+q : n → ℝ
+r : m → ℝ
+L : ℝ
+hL : maxA D ≤ L
+hLB : maxB D ≤ L
+hA : ∀ (i : PUnit.{1}), sorry ≤ L
+hB : ∀ (j : PUnit.{1}), sorry ≤ L
+⊢ n → ℝ
+
+case refine_2.refine_1
+n : Type u_1
+m : Type u_2
+inst✝³ : Fintype n
+inst✝² : Fintype m
+inst✝¹ : DecidableEq n
+inst✝ : DecidableEq m
+D : sorry
+q : n → ℝ
+r : m → ℝ
+L : ℝ
+hL : maxA D ≤ L
+hLB : maxB D ≤ L
+hA : ∀ (i : PUnit.{1}), sorry ≤ L
+⊢ PUnit.{1} → OrderBot ℝ
+
+case refine_1
+n : Type u_1
+m : Type u_2
+inst✝³ : Fintype n
+inst✝² : Fintype m
+inst✝¹ : DecidableEq n
+inst✝ : DecidableEq m
+D : sorry
+q : n → ℝ
+r : m → ℝ
+L : ℝ
+hL : maxA D ≤ L
+hLB : maxB D ≤ L
+⊢ PUnit.{1} → OrderBot ℝ
+error: SteklovAudit/FiniteDimCumulativeSynthesis.lean:166:9: Function expected at
+  FiniteSpectralData
+but this term has type
+  Type (max ?u.13 ?u.12)
+
+Note: Expected a function because this term is being applied to the argument
+  n
+error: SteklovAudit/FiniteDimCumulativeSynthesis.lean:183:73: unexpected identifier; expected '}'
+error: SteklovAudit/FiniteDimCumulativeSynthesis.lean:179:11: Function expected at
+  FiniteSpectralData
+but this term has type
+  Type (max ?u.15 ?u.14)
+
+Note: Expected a function because this term is being applied to the argument
+  (Fin 1)
+error: SteklovAudit/FiniteDimCumulativeSynthesis.lean:183:9: Insufficient number of fields for `⟨...⟩` constructor: Constructor `Exists.intro` has 2 explicit field, but only 1 was provided
 error: SteklovAudit/FiniteDimJumpSizes.lean:32:20: Function expected at
   FiniteSpectralData
 but this term has type
@@ -2688,31 +2771,15 @@ Note: Expected a function because this term is being applied to the argument
 Hint: The identifier `highEnergyHS` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
 error: SteklovAudit/DiscreteUniformHSTailIndependent.lean:101:10: invalid {...} notation, expected type is not known
 error: SteklovAudit/DiscreteUniformHSTailIndependent.lean:101:9: Invalid `⟨...⟩` notation: The expected type of this term could not be determined
-error: SteklovAudit/DiscreteFiniteDomainPropagation.lean:34:26: Function expected at
+error: SteklovAudit/QuantitativeDiscretePropagation.lean:38:18: Function expected at
   FiniteMetric
 but this term has type
   Type ?u.7
 
 Note: Expected a function because this term is being applied to the argument
   ι
-error: SteklovAudit/DiscreteFiniteDomainPropagation.lean:38:35: Function expected at
+error: SteklovAudit/QuantitativeDiscretePropagation.lean:42:30: Function expected at
   FiniteMetric
-but this term has type
-  Type ?u.7
-
-Note: Expected a function because this term is being applied to the argument
-  ι
-error: SteklovAudit/DiscreteFiniteDomainPropagation.lean:45:9: Function expected at
-  FiniteMetric
-but this term has type
-  Type ?u.7
-
-Note: Expected a function because this term is being applied to the argument
-  ι
-error: SteklovAudit/DiscreteFiniteDomainPropagation.lean:57:23: Unknown constant `Nat.le_mul_of_one_le_left`
-error: SteklovAudit/DiscreteFiniteDomainPropagation.lean:64:11: Function expected at
-  FiniteMetric
-but this term has type
 ```
 
 ## Lean output
