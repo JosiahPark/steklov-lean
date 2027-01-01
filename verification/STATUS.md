@@ -1,8 +1,8 @@
 # Lean verification status: FAIL
 
-Checked 2027-01-01 07:41 UTC at commit `27bdc73af5f5`. Last passing commit: `19c9e2cfe00b`.
+Checked 2027-01-01 13:14 UTC at commit `21e591f0912e`. Last passing commit: `19c9e2cfe00b`.
 
-Library declarations checked: 0 of 1755 theorems compile with only Lean's standard axioms.
+Library declarations checked: 0 of 1761 theorems compile with only Lean's standard axioms.
 
 Ledger inputs proved for the actual operator: 0 of 6. The other inputs are named hypotheses; the two counts are separate.
 
@@ -19,7 +19,7 @@ Named hypotheses behind the conditional main theorem (`MainConditional.lean`): 6
 - H5 edge: (11.3), fed by (7.29), (7.38)/(7.45), (9.1).
 - H6 face: Lemma 7.4 with Section 10.2.
 
-Modules audited: 319 files; files declaring theorems but with 0 audited declarations: 316 FOUND
+Modules audited: 319 files; files declaring theorems but with 0 audited declarations: 317 FOUND
   - SteklovAudit.lean
   - AbstractHSDefect.lean
   - AbstractHSDefectClosed.lean
@@ -55,6 +55,7 @@ Modules audited: 319 files; files declaring theorems but with 0 audited declarat
   - DiscreteBandFixedTimeCumulative.lean
   - DiscreteBandLocalizedHS.lean
   - DiscreteBandMassTransfer.lean
+  - DiscreteBandWedgeLocalizedHSDecay.lean
   - DiscreteDuhamelTimeFactorIndependent.lean
   - DiscreteEscapedWindowMass.lean
   - DiscreteFiniteDomainPropagation.lean
@@ -337,7 +338,9 @@ Modules audited: 319 files; files declaring theorems but with 0 audited declarat
   - WindowLocalMassBounded.lean
   - WindowMassSharp.lean
 
-Escape hatches (sorry, admit, axiom, maxHeartbeats, native_decide, unsafe, opaque): 2 FOUND
+Escape hatches (sorry, admit, axiom, maxHeartbeats, native_decide, unsafe, opaque): 4 FOUND
+  - DiscreteBandWedgeLocalizedHSDecay.lean: `sorry)`
+  - DiscreteBandWedgeLocalizedHSDecay.lean: `sorry`
   - FiniteDimCumulativeTransfer.lean: `sorry`
   - FiniteDimCumulativeTransfer.lean: `sorry`
 
@@ -662,6 +665,12 @@ Tautologies (proof is one of the theorem's own hypotheses): none
 | DiscreteBandLocalizedHS.lean | `SteklovAudit.DiscreteBandLocalizedHS.discrete_band_localized_hs_nonvacuous` | NOT CHECKED (name not found by Lean) |
 | DiscreteBandMassTransfer.lean | `SteklovAudit.DiscreteBandMassTransfer.band_exit_mass_transfer` | NOT CHECKED (name not found by Lean) |
 | DiscreteBandMassTransfer.lean | `SteklovAudit.DiscreteBandMassTransfer.discrete_band_mass_transfer_nonvacuous` | NOT CHECKED (name not found by Lean) |
+| DiscreteBandWedgeLocalizedHSDecay.lean | `SteklovAudit.DiscreteBandWedgeLocalizedHSDecay.expDecay_vanishes` | NOT CHECKED (name not found by Lean) |
+| DiscreteBandWedgeLocalizedHSDecay.lean | `SteklovAudit.DiscreteBandWedgeLocalizedHSDecay.localized_hs_bounded_by_exp` | NOT CHECKED (name not found by Lean) |
+| DiscreteBandWedgeLocalizedHSDecay.lean | `SteklovAudit.DiscreteBandWedgeLocalizedHSDecay.localized_hs_tail_vanishes_uniformly` | NOT CHECKED (name not found by Lean) |
+| DiscreteBandWedgeLocalizedHSDecay.lean | `SteklovAudit.DiscreteBandWedgeLocalizedHSDecay.uniform_localized_hs_exp_decay` | NOT CHECKED (name not found by Lean) |
+| DiscreteBandWedgeLocalizedHSDecay.lean | `SteklovAudit.DiscreteBandWedgeLocalizedHSDecay.discrete_cumulative_oL_from_exp_decay` | NOT CHECKED (name not found by Lean) |
+| DiscreteBandWedgeLocalizedHSDecay.lean | `SteklovAudit.DiscreteBandWedgeLocalizedHSDecay.discrete_cumulative_oL_from_exp_decay_clean` | NOT CHECKED (name not found by Lean) |
 | DiscreteDuhamelTimeFactorIndependent.lean | `SteklovAudit.DiscreteDuhamelTimeFactorIndependent.residual_diff_le_total_masses` | NOT CHECKED (name not found by Lean) |
 | DiscreteDuhamelTimeFactorIndependent.lean | `SteklovAudit.DiscreteDuhamelTimeFactorIndependent.time_factor_controls_residual` | NOT CHECKED (name not found by Lean) |
 | DiscreteDuhamelTimeFactorIndependent.lean | `SteklovAudit.DiscreteDuhamelTimeFactorIndependent.discrete_duhamel_eventual_oL` | NOT CHECKED (name not found by Lean) |
@@ -2105,7 +2114,6 @@ Tautologies (proof is one of the theorem's own hypotheses): none
 
 ```
 error: SteklovAudit/DihedralEventualMono.lean:1:0: unexpected identifier; expected command
-error: SteklovAudit/DiscreteBandWedgeLocalizedHSDecay.lean:1:0: unexpected identifier; expected command
 error: SteklovAudit/FiniteDimJumpTransfer.lean:31:20: Function expected at
   FiniteSpectralData
 but this term has type
@@ -2291,6 +2299,108 @@ error: SteklovAudit/DiscreteDuhamelTimeFactorIndependent.lean:97:59: unsolved go
 ε : ℝ
 hε : ε > 0
 ⊢ ∃ L₀, ∀ L ≥ L₀, |(localCount sorry L fun x => 1) - modelCount sorry L fun x => 1| ≤ ε * |L|
+error: SteklovAudit/DiscreteBandWedgeLocalizedHSDecay.lean:55:4: No goals to be solved
+error: SteklovAudit/DiscreteBandWedgeLocalizedHSDecay.lean:57:4: failed to prove positivity/nonnegativity/nonzeroness
+error: SteklovAudit/DiscreteBandWedgeLocalizedHSDecay.lean:72:2: Type mismatch
+  hT₀ M (le_trans (le_max_right 1 T₀) hM)
+has type
+  |expDecay M| ≤ ε
+but is expected to have type
+  expDecay T ≤ ε
+error: SteklovAudit/DiscreteBandWedgeLocalizedHSDecay.lean:94:10: Function expected at
+  le_of_lt ?m.68
+but this term has type
+  ?m.66 ≤ ?m.67
+
+Note: Expected a function because this term is being applied to the argument
+  skip
+error: SteklovAudit/DiscreteBandWedgeLocalizedHSDecay.lean:94:20: unsolved goals
+C T : ℝ
+hC : 0 ≤ C
+hT : 0 ≤ T
+η : ℝ
+hη : 0 < η
+hexp : 0 ≤ expDecay T
+this : C * expDecay T < η
+⊢ ?m.66 < ?m.67
+error: SteklovAudit/DiscreteBandWedgeLocalizedHSDecay.lean:85:40: unsolved goals
+C T : ℝ
+hC : 0 ≤ C
+hT : 0 ≤ T
+η : ℝ
+hη : 0 < η
+hexp : 0 ≤ expDecay T
+hterm : C * expDecay T ≤ η / 2
+⊢ ∃ L₀, ∀ L ≥ L₀, C + C * L * expDecay T ≤ η * L
+error: SteklovAudit/DiscreteBandWedgeLocalizedHSDecay.lean:101:10: unexpected token ')'; expected command
+error: SteklovAudit/DiscreteBandWedgeLocalizedHSDecay.lean:160:6: invalid 'calc' step, left-hand side is
+  ↑?m.131 : ℝ
+but previous right-hand side is
+  max 1 ?m.127 : ℕ
+error: SteklovAudit/DiscreteBandWedgeLocalizedHSDecay.lean:162:42: unsolved goals
+C T : ℝ
+hC : 0 ≤ C
+hT : 0 ≤ T
+η : ℝ
+hη : 0 < η
+K : ℝ := C * expDecay T
+hKdef : K = C * expDecay T
+hK : 0 ≤ K
+L : ℝ
+hL : L ≥ max 1 (max (2 * C / η) (if K = 0 then 0 else 1))
+hLpos : 0 < L
+⊢ C + C * L * expDecay T = C + C * expDecay T * L
+error: SteklovAudit/DiscreteBandWedgeLocalizedHSDecay.lean:171:8: linarith failed to find a contradiction
+case h₁
+C T : ℝ
+hC : 0 ≤ C
+hT : 0 ≤ T
+η : ℝ
+hη : 0 < η
+K : ℝ := C * expDecay T
+hKdef : K = C * expDecay T
+hK : 0 ≤ K
+L : ℝ
+hL : L ≥ max 1 (max (2 * C / η) (if K = 0 then 0 else 1))
+hLpos : 0 < L
+this : 2 * C / η ≤ L
+a✝ : η * L < C * 2
+⊢ False
+failed
+error: SteklovAudit/DiscreteBandWedgeLocalizedHSDecay.lean:186:12: linarith failed to find a contradiction
+C T : ℝ
+hC : 0 ≤ C
+hT : 0 ≤ T
+η : ℝ
+hη : 0 < η
+K : ℝ := C * expDecay T
+hKdef : K = C * expDecay T
+hK : 0 ≤ K
+L : ℝ
+hL : L ≥ max 1 (max (2 * C / η) (if K = 0 then 0 else 1))
+hLpos : 0 < L
+hKsmall : ¬K ≤ η / 2
+a✝ : L < 2 * K / η
+⊢ False
+failed
+error: SteklovAudit/DiscreteBandWedgeLocalizedHSDecay.lean:188:10: linarith failed to find a contradiction
+case neg
+C T : ℝ
+hC : 0 ≤ C
+hT : 0 ≤ T
+η : ℝ
+hη : 0 < η
+K : ℝ := C * expDecay T
+hKdef : K = C * expDecay T
+hK : 0 ≤ K
+L : ℝ
+hL : L ≥ max 1 (max (2 * C / η) (if K = 0 then 0 else 1))
+hLpos : 0 < L
+hKsmall : ¬K ≤ η / 2
+this : 2 * K / η ≤ L
+a✝ : η < K * 2
+⊢ False
+failed
 error: SteklovAudit/MassBoundedCumulative.lean:26:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.decidableLE', which is 'noncomputable'
 error: SteklovAudit/MassBoundedCumulative.lean:33:25: Unknown constant `List.length_le_length_of_sublist`
 error: SteklovAudit/MassBoundedCumulative.lean:45:21: No goals to be solved
@@ -2394,6 +2504,74 @@ but this term has type
 Note: Expected a function because this term is being applied to the argument
   (Fin 1)
 error: SteklovAudit/FiniteDimJumpSizes.lean:89:9: Insufficient number of fields for `⟨...⟩` constructor: Constructor `Exists.intro` has 2 explicit field, but only 1 was provided
+error: SteklovAudit/QuantitativeDiscretePropagation.lean:38:18: Function expected at
+  FiniteMetric
+but this term has type
+  Type ?u.7
+
+Note: Expected a function because this term is being applied to the argument
+  ι
+error: SteklovAudit/QuantitativeDiscretePropagation.lean:42:30: Function expected at
+  FiniteMetric
+but this term has type
+  Type ?u.7
+
+Note: Expected a function because this term is being applied to the argument
+  ι
+error: SteklovAudit/QuantitativeDiscretePropagation.lean:45:52: Application type mismatch: The argument
+  le_sup (mem_univ j)
+has type
+  ?m.27 j ≤ univ.sup ?m.27
+but is expected to have type
+  ?m.21 ≤ ?m.13 i
+in the application
+  LE.le.trans' (le_sup (mem_univ i)) (le_sup (mem_univ j))
+error: SteklovAudit/QuantitativeDiscretePropagation.lean:50:9: Function expected at
+  FiniteMetric
+but this term has type
+  Type ?u.7
+
+Note: Expected a function because this term is being applied to the argument
+  ι
+error: SteklovAudit/QuantitativeDiscretePropagation.lean:60:23: Unknown constant `Nat.le_mul_of_one_le_left`
+error: SteklovAudit/QuantitativeDiscretePropagation.lean:77:37: unsolved goals
+ι : Type u_1
+inst✝¹ : Fintype ι
+inst✝ : DecidableEq ι
+adj : Matrix ι ι ℝ
+pos : ι → ℝ
+i j : ι
+hij : i ≠ j
+⊢ ((discreteLaplacian adj * of fun i j => if i = j then pos i else 0) -
+        (of fun i j => if i = j then pos i else 0) * discreteLaplacian adj)
+      i j =
+    pos j * adj i j - pos i * adj i j
+error: SteklovAudit/QuantitativeDiscretePropagation.lean:94:12: failed to synthesize instance of type class
+  OrderBot ℝ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: SteklovAudit/QuantitativeDiscretePropagation.lean:100:11: failed to synthesize instance of type class
+  OrderBot ℝ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: SteklovAudit/QuantitativeDiscretePropagation.lean:106:45: failed to synthesize
+  Zero ?m.211
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+error: SteklovAudit/QuantitativeDiscretePropagation.lean:114:11: Function expected at
+  FiniteMetric
+but this term has type
+  Type ?u.9
+
+Note: Expected a function because this term is being applied to the argument
+  (Fin 2)
+error: SteklovAudit/QuantitativeDiscretePropagation.lean:118:10: Function expected at
+  FiniteMetric
+but this term has type
+  Type ?u.50
+
+Note: Expected a function because this term is being applied to the argument
+  (Fin 2)
 error: SteklovAudit/DiscreteUniformHSTailIndependent.lean:31:28: Function expected at
   FiniteSpectralData
 but this term has type
@@ -2510,74 +2688,6 @@ Note: Expected a function because this term is being applied to the argument
 Hint: The identifier `highEnergyHS` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
 error: SteklovAudit/DiscreteUniformHSTailIndependent.lean:101:10: invalid {...} notation, expected type is not known
 error: SteklovAudit/DiscreteUniformHSTailIndependent.lean:101:9: Invalid `⟨...⟩` notation: The expected type of this term could not be determined
-error: SteklovAudit/QuantitativeDiscretePropagation.lean:38:18: Function expected at
-  FiniteMetric
-but this term has type
-  Type ?u.7
-
-Note: Expected a function because this term is being applied to the argument
-  ι
-error: SteklovAudit/QuantitativeDiscretePropagation.lean:42:30: Function expected at
-  FiniteMetric
-but this term has type
-  Type ?u.7
-
-Note: Expected a function because this term is being applied to the argument
-  ι
-error: SteklovAudit/QuantitativeDiscretePropagation.lean:45:52: Application type mismatch: The argument
-  le_sup (mem_univ j)
-has type
-  ?m.27 j ≤ univ.sup ?m.27
-but is expected to have type
-  ?m.21 ≤ ?m.13 i
-in the application
-  LE.le.trans' (le_sup (mem_univ i)) (le_sup (mem_univ j))
-error: SteklovAudit/QuantitativeDiscretePropagation.lean:50:9: Function expected at
-  FiniteMetric
-but this term has type
-  Type ?u.7
-
-Note: Expected a function because this term is being applied to the argument
-  ι
-error: SteklovAudit/QuantitativeDiscretePropagation.lean:60:23: Unknown constant `Nat.le_mul_of_one_le_left`
-error: SteklovAudit/QuantitativeDiscretePropagation.lean:77:37: unsolved goals
-ι : Type u_1
-inst✝¹ : Fintype ι
-inst✝ : DecidableEq ι
-adj : Matrix ι ι ℝ
-pos : ι → ℝ
-i j : ι
-hij : i ≠ j
-⊢ ((discreteLaplacian adj * of fun i j => if i = j then pos i else 0) -
-        (of fun i j => if i = j then pos i else 0) * discreteLaplacian adj)
-      i j =
-    pos j * adj i j - pos i * adj i j
-error: SteklovAudit/QuantitativeDiscretePropagation.lean:94:12: failed to synthesize instance of type class
-  OrderBot ℝ
-
-Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
-error: SteklovAudit/QuantitativeDiscretePropagation.lean:100:11: failed to synthesize instance of type class
-  OrderBot ℝ
-
-Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
-error: SteklovAudit/QuantitativeDiscretePropagation.lean:106:45: failed to synthesize
-  Zero ?m.211
-
-Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
-error: SteklovAudit/QuantitativeDiscretePropagation.lean:114:11: Function expected at
-  FiniteMetric
-but this term has type
-  Type ?u.9
-
-Note: Expected a function because this term is being applied to the argument
-  (Fin 2)
-error: SteklovAudit/QuantitativeDiscretePropagation.lean:118:10: Function expected at
-  FiniteMetric
-but this term has type
-  Type ?u.50
-
-Note: Expected a function because this term is being applied to the argument
-  (Fin 2)
 error: SteklovAudit/DiscreteFiniteDomainPropagation.lean:34:26: Function expected at
   FiniteMetric
 but this term has type
@@ -2603,107 +2713,6 @@ error: SteklovAudit/DiscreteFiniteDomainPropagation.lean:57:23: Unknown constant
 error: SteklovAudit/DiscreteFiniteDomainPropagation.lean:64:11: Function expected at
   FiniteMetric
 but this term has type
-  Type ?u.9
-
-Note: Expected a function because this term is being applied to the argument
-  (Fin 2)
-error: SteklovAudit/DiscreteFiniteDomainPropagation.lean:66:10: Function expected at
-  FiniteMetric
-but this term has type
-  Type ?u.34
-
-Note: Expected a function because this term is being applied to the argument
-  (Fin 2)
-error: SteklovAudit/DiscreteFiniteDomainPropagation.lean:73:9: Invalid `⟨...⟩` notation: The expected type of this term could not be determined
-error: SteklovAudit/CorrectedFiniteDimCumulative.lean:39:34: Function expected at
-  FiniteSpectralData
-but this term has type
-  Type (max ?u.13 ?u.12)
-
-Note: Expected a function because this term is being applied to the argument
-  n
-error: SteklovAudit/CorrectedFiniteDimCumulative.lean:43:34: Function expected at
-  FiniteSpectralData
-but this term has type
-  Type (max ?u.13 ?u.12)
-
-Note: Expected a function because this term is being applied to the argument
-  n
-error: SteklovAudit/CorrectedFiniteDimCumulative.lean:55:9: Function expected at
-  FiniteSpectralData
-but this term has type
-  Type (max ?u.13 ?u.12)
-
-Note: Expected a function because this term is being applied to the argument
-  n
-error: SteklovAudit/CorrectedFiniteDimCumulative.lean:75:18: Type mismatch
-  sq_nonneg ?m.165
-has type
-  0 ≤ ?m.165 ^ 2
-but is expected to have type
-  0 ≤ 0
-error: SteklovAudit/CorrectedFiniteDimCumulative.lean:80:18: Type mismatch
-  sq_nonneg ?m.206
-has type
-  0 ≤ ?m.206 ^ 2
-but is expected to have type
-  0 ≤ 0
-error: SteklovAudit/CorrectedFiniteDimCumulative.lean:81:38: Application type mismatch: The argument
-  h4
-has type
-  0 ≤ modelCount D L r
-but is expected to have type
-  localCount D L q ≤ totalMassQ q + totalMassR r
-in the application
-  abs_sub_le_of_nonneg_of_le h3 h4
-error: SteklovAudit/CorrectedFiniteDimCumulative.lean:86:9: Function expected at
-  FiniteSpectralData
-but this term has type
-  Type (max ?u.13 ?u.12)
-
-Note: Expected a function because this term is being applied to the argument
-  n
-error: SteklovAudit/CorrectedFiniteDimCumulative.lean:105:11: Function expected at
-  FiniteSpectralData
-but this term has type
-  Type (max ?u.15 ?u.14)
-
-Note: Expected a function because this term is being applied to the argument
-  (Fin 1)
-error: SteklovAudit/CorrectedFiniteDimCumulative.lean:108:10: invalid {...} notation, expected type is not known
-error: SteklovAudit/CorrectedFiniteDimCumulative.lean:108:9: Invalid `⟨...⟩` notation: The expected type of this term could not be determined
-error: SteklovAudit/DiscretePathMourre.lean:54:2: Tactic `rfl` failed: The left-hand side
-  ∑ x,
-    ∑ x_1,
-      if x_1 = 0 then
-        if x = 0 then
-          (pathLaplacian * of fun i j => if i = j then pathPos i else 0) x x_1 -
-            ((of fun i j => if i = j then pathPos i else 0) * pathLaplacian) x x_1
-        else
-          if x = 2 then
-            ((of fun i j => if i = j then pathPos i else 0) * pathLaplacian) x x_1 -
-              (pathLaplacian * of fun i j => if i = j then pathPos i else 0) x x_1
-          else 0
-      else
-        if x_1 = 2 then
-          -if x = 0 then
-              (pathLaplacian * of fun i j => if i = j then pathPos i else 0) x x_1 -
-                ((of fun i j => if i = j then pathPos i else 0) * pathLaplacian) x x_1
-            else
-              if x = 2 then
-                ((of fun i j => if i = j then pathPos i else 0) * pathLaplacian) x x_1 -
-                  (pathLaplacian * of fun i j => if i = j then pathPos i else 0) x x_1
-              else 0
-        else 0
-is not definitionally equal to the right-hand side
-  2
-
-⊢ (∑ x,
-      ∑ x_1,
-        if x_1 = 0 then
-          if x = 0 then
-            (pathLaplacian * of fun i j => if i = j then pathPos i else 0) x x_1 -
-              ((of fun i j => if i = j then pathPos i else 0) * pathLaplacian) x x_1
 ```
 
 ## Lean output
