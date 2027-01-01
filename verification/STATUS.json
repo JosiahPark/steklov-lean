@@ -1,10 +1,10 @@
 {
-  "checked_at": "2027-01-01 00:55 UTC",
+  "checked_at": "2027-01-01 02:13 UTC",
   "lean_exit_code": 1,
-  "commit": "bf887c423170f3b9bc15eed5cabe81ef38fcaf15",
+  "commit": "3b65d7fadabe12f08452dd5f3874a004cd6c1d6d",
   "last_passing_commit": "19c9e2cfe00b84fa35b3137f65a8811382df16b2",
   "library_declarations_checked": 0,
-  "library_declarations": 1746,
+  "library_declarations": 1751,
   "ledger_inputs_proved_for_operator": 0,
   "ledger_inputs": 6,
   "build_errors": [
@@ -60,17 +60,6 @@
     "error: SteklovAudit/FiniteDimJumpSizes.lean:89:73: unexpected identifier; expected '}'",
     "error: SteklovAudit/FiniteDimJumpSizes.lean:87:11: Function expected at",
     "error: SteklovAudit/FiniteDimJumpSizes.lean:89:9: Insufficient number of fields for `\u27e8...\u27e9` constructor: Constructor `Exists.intro` has 2 explicit field, but only 1 was provided",
-    "error: SteklovAudit/QuantitativeDiscretePropagation.lean:38:18: Function expected at",
-    "error: SteklovAudit/QuantitativeDiscretePropagation.lean:42:30: Function expected at",
-    "error: SteklovAudit/QuantitativeDiscretePropagation.lean:45:52: Application type mismatch: The argument",
-    "error: SteklovAudit/QuantitativeDiscretePropagation.lean:50:9: Function expected at",
-    "error: SteklovAudit/QuantitativeDiscretePropagation.lean:60:23: Unknown constant `Nat.le_mul_of_one_le_left`",
-    "error: SteklovAudit/QuantitativeDiscretePropagation.lean:77:37: unsolved goals",
-    "error: SteklovAudit/QuantitativeDiscretePropagation.lean:94:12: failed to synthesize instance of type class",
-    "error: SteklovAudit/QuantitativeDiscretePropagation.lean:100:11: failed to synthesize instance of type class",
-    "error: SteklovAudit/QuantitativeDiscretePropagation.lean:106:45: failed to synthesize",
-    "error: SteklovAudit/QuantitativeDiscretePropagation.lean:114:11: Function expected at",
-    "error: SteklovAudit/QuantitativeDiscretePropagation.lean:118:10: Function expected at",
     "error: SteklovAudit/DiscreteUniformHSTailIndependent.lean:31:28: Function expected at",
     "error: SteklovAudit/DiscreteUniformHSTailIndependent.lean:39:26: Function expected at",
     "error: SteklovAudit/DiscreteUniformHSTailIndependent.lean:39:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.decidableLT', which is 'noncomputable'",
@@ -87,9 +76,20 @@
     "error: SteklovAudit/DiscreteUniformHSTailIndependent.lean:73:9: Tactic `unfold` failed: Local variable `highEnergyHS` has no definition",
     "error: SteklovAudit/DiscreteUniformHSTailIndependent.lean:87:9: Function expected at",
     "error: SteklovAudit/DiscreteUniformHSTailIndependent.lean:89:24: Function expected at",
-    "error: SteklovAudit/DiscreteUniformHSTailIndependent.lean:89:50: unsolved goals"
+    "error: SteklovAudit/DiscreteUniformHSTailIndependent.lean:89:50: unsolved goals",
+    "error: SteklovAudit/DiscreteUniformHSTailIndependent.lean:99:11: Function expected at",
+    "error: SteklovAudit/DiscreteUniformHSTailIndependent.lean:100:16: Function expected at",
+    "error: SteklovAudit/DiscreteUniformHSTailIndependent.lean:101:10: invalid {...} notation, expected type is not known",
+    "error: SteklovAudit/DiscreteUniformHSTailIndependent.lean:101:9: Invalid `\u27e8...\u27e9` notation: The expected type of this term could not be determined",
+    "error: SteklovAudit/QuantitativeDiscretePropagation.lean:38:18: Function expected at",
+    "error: SteklovAudit/QuantitativeDiscretePropagation.lean:42:30: Function expected at",
+    "error: SteklovAudit/QuantitativeDiscretePropagation.lean:45:52: Application type mismatch: The argument",
+    "error: SteklovAudit/QuantitativeDiscretePropagation.lean:50:9: Function expected at",
+    "error: SteklovAudit/QuantitativeDiscretePropagation.lean:60:23: Unknown constant `Nat.le_mul_of_one_le_left`",
+    "error: SteklovAudit/QuantitativeDiscretePropagation.lean:77:37: unsolved goals",
+    "error: SteklovAudit/QuantitativeDiscretePropagation.lean:94:12: failed to synthesize instance of type class"
   ],
-  "theorems": 1746,
+  "theorems": 1751,
   "verified": 0,
   "problems": [
     "SteklovAudit.tetra_face_count",
@@ -398,6 +398,11 @@
     "SteklovAudit.DihedralThird.upper_num",
     "SteklovAudit.DihedralThird.lower_num",
     "SteklovAudit.DihedralThird.dihedralCoeff_tetra_decimal",
+    "SteklovAudit.DiscreteBandFixedTimeCumulative.residual_diff_le_total_masses",
+    "SteklovAudit.DiscreteBandFixedTimeCumulative.band_fixed_time_residual_controlled",
+    "SteklovAudit.DiscreteBandFixedTimeCumulative.band_time_factor_controls_residual",
+    "SteklovAudit.DiscreteBandFixedTimeCumulative.band_fixed_time_eventual_oL",
+    "SteklovAudit.DiscreteBandFixedTimeCumulative.discrete_band_fixed_time_cumulative_nonvacuous",
     "SteklovAudit.DiscreteBandMassTransfer.band_exit_mass_transfer",
     "SteklovAudit.DiscreteBandMassTransfer.discrete_band_mass_transfer_nonvacuous",
     "SteklovAudit.DiscreteDuhamelTimeFactorIndependent.residual_diff_le_total_masses",
@@ -1870,6 +1875,7 @@
     "module with theorems but 0 audited declarations: DihedralPartialSumRate.lean",
     "module with theorems but 0 audited declarations: DihedralSanity.lean",
     "module with theorems but 0 audited declarations: DihedralThird.lean",
+    "module with theorems but 0 audited declarations: DiscreteBandFixedTimeCumulative.lean",
     "module with theorems but 0 audited declarations: DiscreteBandMassTransfer.lean",
     "module with theorems but 0 audited declarations: DiscreteDuhamelTimeFactorIndependent.lean",
     "module with theorems but 0 audited declarations: DiscreteEscapedWindowMass.lean",
@@ -2317,6 +2323,11 @@
     {
       "file": "DihedralThird.lean",
       "declared": 11,
+      "audited": 0
+    },
+    {
+      "file": "DiscreteBandFixedTimeCumulative.lean",
+      "declared": 5,
       "audited": 0
     },
     {
@@ -3768,6 +3779,7 @@
     "DihedralPartialSumRate.lean",
     "DihedralSanity.lean",
     "DihedralThird.lean",
+    "DiscreteBandFixedTimeCumulative.lean",
     "DiscreteBandMassTransfer.lean",
     "DiscreteDuhamelTimeFactorIndependent.lean",
     "DiscreteEscapedWindowMass.lean",
@@ -5900,6 +5912,36 @@
     {
       "file": "DihedralThird.lean",
       "theorem": "SteklovAudit.DihedralThird.dihedralCoeff_tetra_decimal",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "DiscreteBandFixedTimeCumulative.lean",
+      "theorem": "SteklovAudit.DiscreteBandFixedTimeCumulative.residual_diff_le_total_masses",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "DiscreteBandFixedTimeCumulative.lean",
+      "theorem": "SteklovAudit.DiscreteBandFixedTimeCumulative.band_fixed_time_residual_controlled",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "DiscreteBandFixedTimeCumulative.lean",
+      "theorem": "SteklovAudit.DiscreteBandFixedTimeCumulative.band_time_factor_controls_residual",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "DiscreteBandFixedTimeCumulative.lean",
+      "theorem": "SteklovAudit.DiscreteBandFixedTimeCumulative.band_fixed_time_eventual_oL",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "DiscreteBandFixedTimeCumulative.lean",
+      "theorem": "SteklovAudit.DiscreteBandFixedTimeCumulative.discrete_band_fixed_time_cumulative_nonvacuous",
       "axioms": null,
       "status": "NOT CHECKED (name not found by Lean)"
     },
