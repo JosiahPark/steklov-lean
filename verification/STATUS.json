@@ -1,10 +1,10 @@
 {
-  "checked_at": "2027-01-02 03:14 UTC",
+  "checked_at": "2027-01-02 05:11 UTC",
   "lean_exit_code": 1,
-  "commit": "6871875ad0cbee2f7f6dcf0df77fcaf8b26a024b",
+  "commit": "7ef2b73fdfe20bd03c8f19254d491c99500127f8",
   "last_passing_commit": "19c9e2cfe00b84fa35b3137f65a8811382df16b2",
   "library_declarations_checked": 0,
-  "library_declarations": 1777,
+  "library_declarations": 1779,
   "ledger_inputs_proved_for_operator": 0,
   "ledger_inputs": 6,
   "build_errors": [
@@ -89,7 +89,7 @@
     "error: SteklovAudit/DiscreteUniformHSTailIndependent.lean:65:22: Unknown identifier `high_energy_defect_vanishes_beyond_spectrum`",
     "error: SteklovAudit/DiscreteUniformHSTailIndependent.lean:64:30: unsolved goals"
   ],
-  "theorems": 1777,
+  "theorems": 1779,
   "verified": 0,
   "problems": [
     "SteklovAudit.tetra_face_count",
@@ -426,6 +426,8 @@
     "SteklovAudit.DiscreteFiniteDomainPropagationIndependent.residual_diff_le_total_masses",
     "SteklovAudit.DiscreteFiniteDomainPropagationIndependent.light_cone_exits_window",
     "SteklovAudit.DiscreteFiniteDomainPropagationIndependent.discrete_finite_domain_propagation_nonvacuous",
+    "SteklovAudit.DiscreteFixedTimeFromGluing.cumulative_from_interface_defect",
+    "SteklovAudit.DiscreteFixedTimeFromGluing.cumulative_from_gluing_nonvacuous",
     "SteklovAudit.DiscreteGluingLocalizedHS.interface_defect_hs_uniform",
     "SteklovAudit.DiscreteGluingLocalizedHS.interface_defect_hs_unit_coeff",
     "SteklovAudit.DiscreteGluingLocalizedHS.gluing_hs_nonvacuous",
@@ -1909,6 +1911,7 @@
     "module with theorems but 0 audited declarations: DiscreteEscapedWindowMass.lean",
     "module with theorems but 0 audited declarations: DiscreteFiniteDomainPropagation.lean",
     "module with theorems but 0 audited declarations: DiscreteFiniteDomainPropagationIndependent.lean",
+    "module with theorems but 0 audited declarations: DiscreteFixedTimeFromGluing.lean",
     "module with theorems but 0 audited declarations: DiscreteGluingLocalizedHS.lean",
     "module with theorems but 0 audited declarations: DiscreteHSCumulative.lean",
     "module with theorems but 0 audited declarations: DiscreteImmediateSupport.lean",
@@ -2394,6 +2397,11 @@
     {
       "file": "DiscreteFiniteDomainPropagationIndependent.lean",
       "declared": 3,
+      "audited": 0
+    },
+    {
+      "file": "DiscreteFixedTimeFromGluing.lean",
+      "declared": 2,
       "audited": 0
     },
     {
@@ -3843,6 +3851,7 @@
     "DiscreteEscapedWindowMass.lean",
     "DiscreteFiniteDomainPropagation.lean",
     "DiscreteFiniteDomainPropagationIndependent.lean",
+    "DiscreteFixedTimeFromGluing.lean",
     "DiscreteGluingLocalizedHS.lean",
     "DiscreteHSCumulative.lean",
     "DiscreteImmediateSupport.lean",
@@ -4126,6 +4135,8 @@
   ],
   "all_verified": false,
   "escape_hatches": [
+    "DiscreteFixedTimeFromGluing.lean: `sorry`",
+    "DiscreteFixedTimeFromGluing.lean: `sorry`",
     "FiniteDimCumulativeTransfer.lean: `sorry`",
     "FiniteDimCumulativeTransfer.lean: `sorry`"
   ],
@@ -6141,6 +6152,18 @@
     {
       "file": "DiscreteFiniteDomainPropagationIndependent.lean",
       "theorem": "SteklovAudit.DiscreteFiniteDomainPropagationIndependent.discrete_finite_domain_propagation_nonvacuous",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "DiscreteFixedTimeFromGluing.lean",
+      "theorem": "SteklovAudit.DiscreteFixedTimeFromGluing.cumulative_from_interface_defect",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "DiscreteFixedTimeFromGluing.lean",
+      "theorem": "SteklovAudit.DiscreteFixedTimeFromGluing.cumulative_from_gluing_nonvacuous",
       "axioms": null,
       "status": "NOT CHECKED (name not found by Lean)"
     },

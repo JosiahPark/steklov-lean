@@ -1,8 +1,8 @@
 # Lean verification status: FAIL
 
-Checked 2027-01-02 03:14 UTC at commit `6871875ad0cb`. Last passing commit: `19c9e2cfe00b`.
+Checked 2027-01-02 05:11 UTC at commit `7ef2b73fdfe2`. Last passing commit: `19c9e2cfe00b`.
 
-Library declarations checked: 0 of 1777 theorems compile with only Lean's standard axioms.
+Library declarations checked: 0 of 1779 theorems compile with only Lean's standard axioms.
 
 Ledger inputs proved for the actual operator: 0 of 6. The other inputs are named hypotheses; the two counts are separate.
 
@@ -19,7 +19,7 @@ Named hypotheses behind the conditional main theorem (`MainConditional.lean`): 6
 - H5 edge: (11.3), fed by (7.29), (7.38)/(7.45), (9.1).
 - H6 face: Lemma 7.4 with Section 10.2.
 
-Modules audited: 322 files; files declaring theorems but with 0 audited declarations: 320 FOUND
+Modules audited: 323 files; files declaring theorems but with 0 audited declarations: 321 FOUND
   - SteklovAudit.lean
   - AbstractHSDefect.lean
   - AbstractHSDefectClosed.lean
@@ -60,6 +60,7 @@ Modules audited: 322 files; files declaring theorems but with 0 audited declarat
   - DiscreteEscapedWindowMass.lean
   - DiscreteFiniteDomainPropagation.lean
   - DiscreteFiniteDomainPropagationIndependent.lean
+  - DiscreteFixedTimeFromGluing.lean
   - DiscreteGluingLocalizedHS.lean
   - DiscreteHSCumulative.lean
   - DiscreteImmediateSupport.lean
@@ -341,7 +342,9 @@ Modules audited: 322 files; files declaring theorems but with 0 audited declarat
   - WindowLocalMassBounded.lean
   - WindowMassSharp.lean
 
-Escape hatches (sorry, admit, axiom, maxHeartbeats, native_decide, unsafe, opaque): 2 FOUND
+Escape hatches (sorry, admit, axiom, maxHeartbeats, native_decide, unsafe, opaque): 4 FOUND
+  - DiscreteFixedTimeFromGluing.lean: `sorry`
+  - DiscreteFixedTimeFromGluing.lean: `sorry`
   - FiniteDimCumulativeTransfer.lean: `sorry`
   - FiniteDimCumulativeTransfer.lean: `sorry`
 
@@ -683,6 +686,8 @@ Tautologies (proof is one of the theorem's own hypotheses): none
 | DiscreteFiniteDomainPropagationIndependent.lean | `SteklovAudit.DiscreteFiniteDomainPropagationIndependent.residual_diff_le_total_masses` | NOT CHECKED (name not found by Lean) |
 | DiscreteFiniteDomainPropagationIndependent.lean | `SteklovAudit.DiscreteFiniteDomainPropagationIndependent.light_cone_exits_window` | NOT CHECKED (name not found by Lean) |
 | DiscreteFiniteDomainPropagationIndependent.lean | `SteklovAudit.DiscreteFiniteDomainPropagationIndependent.discrete_finite_domain_propagation_nonvacuous` | NOT CHECKED (name not found by Lean) |
+| DiscreteFixedTimeFromGluing.lean | `SteklovAudit.DiscreteFixedTimeFromGluing.cumulative_from_interface_defect` | NOT CHECKED (name not found by Lean) |
+| DiscreteFixedTimeFromGluing.lean | `SteklovAudit.DiscreteFixedTimeFromGluing.cumulative_from_gluing_nonvacuous` | NOT CHECKED (name not found by Lean) |
 | DiscreteGluingLocalizedHS.lean | `SteklovAudit.DiscreteGluingLocalizedHS.interface_defect_hs_uniform` | NOT CHECKED (name not found by Lean) |
 | DiscreteGluingLocalizedHS.lean | `SteklovAudit.DiscreteGluingLocalizedHS.interface_defect_hs_unit_coeff` | NOT CHECKED (name not found by Lean) |
 | DiscreteGluingLocalizedHS.lean | `SteklovAudit.DiscreteGluingLocalizedHS.gluing_hs_nonvacuous` | NOT CHECKED (name not found by Lean) |
