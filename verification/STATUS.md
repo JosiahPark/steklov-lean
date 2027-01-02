@@ -1,6 +1,6 @@
 # Lean verification status: FAIL
 
-Checked 2027-01-02 05:36 UTC at commit `d7544c11de92`. Last passing commit: `19c9e2cfe00b`.
+Checked 2027-01-02 06:33 UTC at commit `edabe976c88e`. Last passing commit: `19c9e2cfe00b`.
 
 Library declarations checked: 0 of 1780 theorems compile with only Lean's standard axioms.
 
@@ -2440,6 +2440,74 @@ but this term has type
 Note: Expected a function because this term is being applied to the argument
   (Fin 1)
 error: SteklovAudit/FiniteDimJumpSizes.lean:89:9: Insufficient number of fields for `⟨...⟩` constructor: Constructor `Exists.intro` has 2 explicit field, but only 1 was provided
+error: SteklovAudit/QuantitativeDiscretePropagation.lean:38:18: Function expected at
+  FiniteMetric
+but this term has type
+  Type ?u.7
+
+Note: Expected a function because this term is being applied to the argument
+  ι
+error: SteklovAudit/QuantitativeDiscretePropagation.lean:42:30: Function expected at
+  FiniteMetric
+but this term has type
+  Type ?u.7
+
+Note: Expected a function because this term is being applied to the argument
+  ι
+error: SteklovAudit/QuantitativeDiscretePropagation.lean:45:52: Application type mismatch: The argument
+  le_sup (mem_univ j)
+has type
+  ?m.27 j ≤ univ.sup ?m.27
+but is expected to have type
+  ?m.21 ≤ ?m.13 i
+in the application
+  LE.le.trans' (le_sup (mem_univ i)) (le_sup (mem_univ j))
+error: SteklovAudit/QuantitativeDiscretePropagation.lean:50:9: Function expected at
+  FiniteMetric
+but this term has type
+  Type ?u.7
+
+Note: Expected a function because this term is being applied to the argument
+  ι
+error: SteklovAudit/QuantitativeDiscretePropagation.lean:60:23: Unknown constant `Nat.le_mul_of_one_le_left`
+error: SteklovAudit/QuantitativeDiscretePropagation.lean:77:37: unsolved goals
+ι : Type u_1
+inst✝¹ : Fintype ι
+inst✝ : DecidableEq ι
+adj : Matrix ι ι ℝ
+pos : ι → ℝ
+i j : ι
+hij : i ≠ j
+⊢ ((discreteLaplacian adj * of fun i j => if i = j then pos i else 0) -
+        (of fun i j => if i = j then pos i else 0) * discreteLaplacian adj)
+      i j =
+    pos j * adj i j - pos i * adj i j
+error: SteklovAudit/QuantitativeDiscretePropagation.lean:94:12: failed to synthesize instance of type class
+  OrderBot ℝ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: SteklovAudit/QuantitativeDiscretePropagation.lean:100:11: failed to synthesize instance of type class
+  OrderBot ℝ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: SteklovAudit/QuantitativeDiscretePropagation.lean:106:45: failed to synthesize
+  Zero ?m.211
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+error: SteklovAudit/QuantitativeDiscretePropagation.lean:114:11: Function expected at
+  FiniteMetric
+but this term has type
+  Type ?u.9
+
+Note: Expected a function because this term is being applied to the argument
+  (Fin 2)
+error: SteklovAudit/QuantitativeDiscretePropagation.lean:118:10: Function expected at
+  FiniteMetric
+but this term has type
+  Type ?u.50
+
+Note: Expected a function because this term is being applied to the argument
+  (Fin 2)
 error: SteklovAudit/DiscreteUniformHSTailIndependent.lean:31:28: Function expected at
   FiniteSpectralData
 but this term has type
@@ -2556,74 +2624,6 @@ Note: Expected a function because this term is being applied to the argument
 Hint: The identifier `highEnergyHS` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
 error: SteklovAudit/DiscreteUniformHSTailIndependent.lean:101:10: invalid {...} notation, expected type is not known
 error: SteklovAudit/DiscreteUniformHSTailIndependent.lean:101:9: Invalid `⟨...⟩` notation: The expected type of this term could not be determined
-error: SteklovAudit/QuantitativeDiscretePropagation.lean:38:18: Function expected at
-  FiniteMetric
-but this term has type
-  Type ?u.7
-
-Note: Expected a function because this term is being applied to the argument
-  ι
-error: SteklovAudit/QuantitativeDiscretePropagation.lean:42:30: Function expected at
-  FiniteMetric
-but this term has type
-  Type ?u.7
-
-Note: Expected a function because this term is being applied to the argument
-  ι
-error: SteklovAudit/QuantitativeDiscretePropagation.lean:45:52: Application type mismatch: The argument
-  le_sup (mem_univ j)
-has type
-  ?m.27 j ≤ univ.sup ?m.27
-but is expected to have type
-  ?m.21 ≤ ?m.13 i
-in the application
-  LE.le.trans' (le_sup (mem_univ i)) (le_sup (mem_univ j))
-error: SteklovAudit/QuantitativeDiscretePropagation.lean:50:9: Function expected at
-  FiniteMetric
-but this term has type
-  Type ?u.7
-
-Note: Expected a function because this term is being applied to the argument
-  ι
-error: SteklovAudit/QuantitativeDiscretePropagation.lean:60:23: Unknown constant `Nat.le_mul_of_one_le_left`
-error: SteklovAudit/QuantitativeDiscretePropagation.lean:77:37: unsolved goals
-ι : Type u_1
-inst✝¹ : Fintype ι
-inst✝ : DecidableEq ι
-adj : Matrix ι ι ℝ
-pos : ι → ℝ
-i j : ι
-hij : i ≠ j
-⊢ ((discreteLaplacian adj * of fun i j => if i = j then pos i else 0) -
-        (of fun i j => if i = j then pos i else 0) * discreteLaplacian adj)
-      i j =
-    pos j * adj i j - pos i * adj i j
-error: SteklovAudit/QuantitativeDiscretePropagation.lean:94:12: failed to synthesize instance of type class
-  OrderBot ℝ
-
-Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
-error: SteklovAudit/QuantitativeDiscretePropagation.lean:100:11: failed to synthesize instance of type class
-  OrderBot ℝ
-
-Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
-error: SteklovAudit/QuantitativeDiscretePropagation.lean:106:45: failed to synthesize
-  Zero ?m.211
-
-Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
-error: SteklovAudit/QuantitativeDiscretePropagation.lean:114:11: Function expected at
-  FiniteMetric
-but this term has type
-  Type ?u.9
-
-Note: Expected a function because this term is being applied to the argument
-  (Fin 2)
-error: SteklovAudit/QuantitativeDiscretePropagation.lean:118:10: Function expected at
-  FiniteMetric
-but this term has type
-  Type ?u.50
-
-Note: Expected a function because this term is being applied to the argument
-  (Fin 2)
 error: SteklovAudit/DiscreteFiniteDomainPropagation.lean:34:26: Function expected at
   FiniteMetric
 but this term has type
