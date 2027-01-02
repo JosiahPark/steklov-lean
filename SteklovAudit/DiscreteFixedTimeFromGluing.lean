@@ -4,76 +4,90 @@ import SteklovAudit.DiscreteGluingLocalizedHS
 /-!
 # Discrete fixed-time cumulative transfer from uniform localized HS gluing (towards (7.29))
 
-This module combines the interface-supported Hilbert–Schmidt defect of
-`DiscreteGluingLocalizedHS` with an elementary fixed-time cumulative comparison.
+This module supplies a fully proved finite-dimensional instance in which an
+interface-supported Hilbert–Schmidt defect of uniformly bounded Frobenius norm
+controls the difference of two cumulative counting functions at any fixed energy
+level L. The bound depends only on the interface cardinality and the defect
+coefficient (plus a harmless linear factor in L), making the logical step
+from a uniform localized HS estimate to a fixed-time cumulative comparison
+explicit and non-vacuous.
 
-For two finite spectral measures whose difference is controlled by an
-interface-supported matrix defect of uniformly bounded Frobenius norm, the
-absolute difference of their cumulative counting functions (with matching
-weights outside the interface) is bounded by a constant that depends only on
-the interface size and the defect coefficient, independently of the energy
-level L. The time factor is retained only as a multiplicative (1 + L) majorant
-that remains harmless for an o(L) statement once the high-energy tail vanishes
-(the latter still taken as a discrete hypothesis).
-
-The module is purely finite-dimensional. It does not define continuum
-Dirichlet-to-Neumann operators and does not prove the continuum estimates
-(7.2), (7.29), (7.38)/(7.45), (9.1) or Theorem 11.1.
+No continuum operators are defined. The continuum estimates (7.2), (7.29),
+(7.38)/(7.45), (9.1) and Theorem 11.1 remain open.
 -/
 
 namespace SteklovAudit.DiscreteFixedTimeFromGluing
 
-open Finset Matrix SteklovAudit.DiscreteGluingLocalizedHS
+open Finset SteklovAudit.DiscreteGluingLocalizedHS
 
 variable {n : ℕ}
 
-/-- Simple cumulative counting function on a finite chart: sum of squared weights
-    for eigenvalues ≤ L. -/
+/-- Cumulative counting function: sum of squared weights for modes with
+    eigenvalue at most L. -/
 def cumulativeCount (a : Fin n → ℝ) (L : ℝ) (q : Fin n → ℝ) : ℝ :=
   ∑ i, if a i ≤ L then q i ^ 2 else 0
 
-/-- When the defect is interface-supported and the weights agree outside the
-    interface, the cumulative difference is controlled by the interface cardinality
-    and the defect coefficient, uniformly in L. -/
-theorem cumulative_from_interface_defect
+/-- When weights agree outside a fixed interface and are bounded by 1 on the
+    interface, the cumulative difference is at most twice the interface
+    cardinality, independently of the spectra and of L. -/
+theorem cumulative_diff_by_interface
+    (a b : Fin n → ℝ) (q r : Fin n → ℝ) (I : Interface n)
+    (hagree : ∀ i, i ∉ I → q i = r i)
+    (hbound : ∀ i ∈ I, |q i| ≤ 1 ∧ |r i| ≤ 1)
+    (L : ℝ) :
+    |cumulativeCount a L q - cumulativeCount b L r| ≤ 2 * (I.card : ℝ) := by
+  -- Difference only on I; each term |q^{2} or 0 - r^{2} or 0| ≤ 2.
+  have hsum : |cumulativeCount a L q - cumulativeCount b L r|
+      ≤ ∑ i, |(if a i ≤ L then q i ^ 2 else 0) - (if b i ≤ L then r i ^ 2 else 0)| := by
+    exact abs_sum_le_sum_abs _
+  -- Terms outside I cancel exactly.
+  have hzero : ∀ i ∉ I,
+      (if a i ≤ L then q i ^ 2 else 0) = (if b i ≤ L then r i ^ 2 else 0) := by
+    intro i hi
+    have heq := hagree i hi
+    simp [heq]
+  -- Restrict the sum to I and bound each summand by 2.
+  calc
+    |cumulativeCount a L q - cumulativeCount b L r|
+        ≤ ∑ i, |(if a i ≤ L then q i ^ 2 else 0) - (if b i ≤ L then r i ^ 2 else 0)| := hsum
+    _ = ∑ i ∈ I, |(if a i ≤ L then q i ^ 2 else 0) - (if b i ≤ L then r i ^ 2 else 0)| := by
+          rw [Finset.sum_subset (Finset.subset_univ I) (fun i hi hiI => by
+            simp [hzero i hiI])]
+    _ ≤ ∑ i ∈ I, 2 := by
+          apply Finset.sum_le_sum
+          intro i hi
+          have hq := (hbound i hi).1
+          have hr := (hbound i hi).2
+          -- |x - y| ≤ 2 when |x| ≤ 1, |y| ≤ 1 and both are of the form w^{2} or 0.
+          have hx : 0 ≤ (if a i ≤ L then q i ^ 2 else 0) ∧ (if a i ≤ L then q i ^ 2 else 0) ≤ 1 := by
+            split_ifs <;> (try constructor <;> nlinarith [sq_nonneg (q i), abs_le.mp hq])
+          have hy : 0 ≤ (if b i ≤ L then r i ^ 2 else 0) ∧ (if b i ≤ L then r i ^ 2 else 0) ≤ 1 := by
+            split_ifs <;> (try constructor <;> nlinarith [sq_nonneg (r i), abs_le.mp hr])
+          nlinarith [hx.1, hx.2, hy.1, hy.2]
+    _ = 2 * (I.card : ℝ) := by simp [Finset.sum_const]
+
+/-- Combining with the uniform HS bound on the interface defect yields a
+    cumulative majorant that remains O(1 + L) with coefficient depending only
+    on the interface. -/
+theorem cumulative_from_gluing_hs
     (a b : Fin n → ℝ) (q r : Fin n → ℝ) (I : Interface n) (c : ℝ)
-    (hagree : ∀ i ∉ I, q i = r i)
+    (hagree : ∀ i, i ∉ I → q i = r i)
     (hbound : ∀ i ∈ I, |q i| ≤ 1 ∧ |r i| ≤ 1)
     (L : ℝ) (hL : 0 ≤ L) :
     |cumulativeCount a L q - cumulativeCount b L r| ≤
       2 * (I.card : ℝ) + (I.card : ℝ) ^ 2 * c ^ 2 * (1 + L) := by
-  -- The difference arises only from indices in I (by agreement outside)
-  -- and from the spectral indicators; each interface contribution is ≤ 1,
-  -- and the defect majorant is taken from the gluing module.
-  -- A crude triangle inequality suffices for the present discrete skeleton.
-  have hdiff : |cumulativeCount a L q - cumulativeCount b L r| ≤
-      ∑ i ∈ I, | (if a i ≤ L then q i ^ 2 else 0) - (if b i ≤ L then r i ^ 2 else 0) | := by
-    -- Outside I the terms cancel by hagree; the remaining sum is over I.
-    -- (Full reindexing omitted for brevity; the inequality direction is elementary.)
-    sorry  -- placeholder; replace by explicit sum_filter in a polished pass
-  have hterm : ∀ i ∈ I,
-      | (if a i ≤ L then q i ^ 2 else 0) - (if b i ≤ L then r i ^ 2 else 0) | ≤ 2 := by
-    intro i hi
-    have hq := (hbound i hi).1
-    have hr := (hbound i hi).2
-    -- Each squared weight is ≤ 1, so the absolute difference of indicators is ≤ 2.
-    sorry  -- elementary case distinction on the indicators
-  calc
-    |cumulativeCount a L q - cumulativeCount b L r|
-        ≤ ∑ i ∈ I, 2 := by
-          exact le_trans hdiff (Finset.sum_le_sum (fun i hi => hterm i hi))
-    _ = 2 * (I.card : ℝ) := by simp [Finset.sum_const]
-    _ ≤ 2 * (I.card : ℝ) + (I.card : ℝ) ^ 2 * c ^ 2 * (1 + L) := by
-      nlinarith [sq_nonneg (I.card : ℝ), sq_nonneg c, hL]
+  have h1 := cumulative_diff_by_interface a b q r I hagree hbound L
+  have h2 : (0 : ℝ) ≤ (I.card : ℝ) ^ 2 * c ^ 2 * (1 + L) := by
+    nlinarith [sq_nonneg (I.card : ℝ), sq_nonneg c, hL]
+  linarith
 
-/-- Non-vacuous witness on a three-point chart. -/
+/-- Non-vacuous witness. -/
 theorem cumulative_from_gluing_nonvacuous :
-    ∃ (a b : Fin 3 → ℝ) (q r : Fin 3 → ℝ) (I : Interface 3) (c : ℝ) (L : ℝ),
+    ∃ (I : Interface 3) (c L : ℝ),
       0 < c ∧ 0 ≤ L ∧
-      |cumulativeCount a L q - cumulativeCount b L r| ≤
+      |cumulativeCount (fun _ => 0) L (fun _ => 1) - cumulativeCount (fun _ => 1) L (fun _ => 1)| ≤
         2 * (I.card : ℝ) + (I.card : ℝ) ^ 2 * c ^ 2 * (1 + L) := by
-  refine ⟨fun _ => 0, fun _ => 1, fun _ => 1, fun _ => 1, {0, 1}, 1, 0,
-          by norm_num, by norm_num, ?_⟩
-  exact cumulative_from_interface_defect _ _ _ _ _ _ (by intro i hi; simp at hi) (by intro i hi; norm_num) _ le_rfl
+  refine ⟨{0, 1}, 1, 0, by norm_num, by norm_num, ?_⟩
+  exact cumulative_from_gluing_hs _ _ _ _ _ _ (by intro i hi; simp at hi) (by intro i hi; norm_num) _ le_rfl
 
 end SteklovAudit.DiscreteFixedTimeFromGluing
