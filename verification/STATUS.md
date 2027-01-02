@@ -1,8 +1,8 @@
 # Lean verification status: FAIL
 
-Checked 2027-01-02 08:23 UTC at commit `a94b2c5a4ab6`. Last passing commit: `19c9e2cfe00b`.
+Checked 2027-01-02 10:15 UTC at commit `a94cf8689db4`. Last passing commit: `19c9e2cfe00b`.
 
-Library declarations checked: 0 of 1786 theorems compile with only Lean's standard axioms.
+Library declarations checked: 0 of 1794 theorems compile with only Lean's standard axioms.
 
 Ledger inputs proved for the actual operator: 0 of 6. The other inputs are named hypotheses; the two counts are separate.
 
@@ -19,7 +19,7 @@ Named hypotheses behind the conditional main theorem (`MainConditional.lean`): 6
 - H5 edge: (11.3), fed by (7.29), (7.38)/(7.45), (9.1).
 - H6 face: Lemma 7.4 with Section 10.2.
 
-Modules audited: 324 files; files declaring theorems but with 0 audited declarations: 322 FOUND
+Modules audited: 325 files; files declaring theorems but with 0 audited declarations: 323 FOUND
   - SteklovAudit.lean
   - AbstractHSDefect.lean
   - AbstractHSDefectClosed.lean
@@ -65,6 +65,7 @@ Modules audited: 324 files; files declaring theorems but with 0 audited declarat
   - DiscreteGluingLocalizedHS.lean
   - DiscreteHSCumulative.lean
   - DiscreteImmediateSupport.lean
+  - DiscreteInterfaceLightConeResidual.lean
   - DiscreteMovingCutoff.lean
   - DiscreteMultiScalePropagation.lean
   - DiscreteNullPeriodicUnfolding.lean
@@ -704,6 +705,14 @@ Tautologies (proof is one of the theorem's own hypotheses): none
 | DiscreteHSCumulative.lean | `SteklovAudit.DiscreteHSCumulative.discrete_cumulative_oL` | NOT CHECKED (name not found by Lean) |
 | DiscreteImmediateSupport.lean | `SteklovAudit.DiscreteImmediateSupport.discrete_immediate_capture_equal_speed` | NOT CHECKED (name not found by Lean) |
 | DiscreteImmediateSupport.lean | `SteklovAudit.DiscreteImmediateSupport.discrete_immediate_capture_with_error` | NOT CHECKED (name not found by Lean) |
+| DiscreteInterfaceLightConeResidual.lean | `SteklovAudit.DiscreteInterfaceLightConeResidual.expResidual_vanishes` | NOT CHECKED (name not found by Lean) |
+| DiscreteInterfaceLightConeResidual.lean | `SteklovAudit.DiscreteInterfaceLightConeResidual.interface_defect_hs_uniform` | NOT CHECKED (name not found by Lean) |
+| DiscreteInterfaceLightConeResidual.lean | `SteklovAudit.DiscreteInterfaceLightConeResidual.free_ray_inside_cone` | NOT CHECKED (name not found by Lean) |
+| DiscreteInterfaceLightConeResidual.lean | `SteklovAudit.DiscreteInterfaceLightConeResidual.reflect_inside` | NOT CHECKED (name not found by Lean) |
+| DiscreteInterfaceLightConeResidual.lean | `SteklovAudit.DiscreteInterfaceLightConeResidual.localized_hs_bounded_by_exp_residual` | NOT CHECKED (name not found by Lean) |
+| DiscreteInterfaceLightConeResidual.lean | `SteklovAudit.DiscreteInterfaceLightConeResidual.localized_hs_tail_vanishes_uniformly` | NOT CHECKED (name not found by Lean) |
+| DiscreteInterfaceLightConeResidual.lean | `SteklovAudit.DiscreteInterfaceLightConeResidual.discrete_interface_lightcone_cumulative_oL` | NOT CHECKED (name not found by Lean) |
+| DiscreteInterfaceLightConeResidual.lean | `SteklovAudit.DiscreteInterfaceLightConeResidual.interface_lightcone_nonvacuous` | NOT CHECKED (name not found by Lean) |
 | DiscreteMovingCutoff.lean | `SteklovAudit.DiscreteMovingCutoff.moving_cutoff_captures` | NOT CHECKED (name not found by Lean) |
 | DiscreteMovingCutoff.lean | `SteklovAudit.DiscreteMovingCutoff.moving_cutoff_with_error` | NOT CHECKED (name not found by Lean) |
 | DiscreteMultiScalePropagation.lean | `SteklovAudit.DiscreteMultiScalePropagation.discrete_light_cone` | NOT CHECKED (name not found by Lean) |
@@ -2352,6 +2361,120 @@ but this term has type
 Note: Expected a function because this term is being applied to the argument
   (Fin 1)
 error: SteklovAudit/FiniteDimJumpTransfer.lean:127:9: Insufficient number of fields for `⟨...⟩` constructor: Constructor `Exists.intro` has 2 explicit field, but only 1 was provided
+error: SteklovAudit/DiscreteInterfaceLightConeResidual.lean:67:4: Tactic `apply` failed: could not unify the conclusion of `@sum_le_sum`
+  ∑ i ∈ ?s, ?f i ≤ ∑ i ∈ ?s, ?g i
+with the goal
+  ∑ i, ∑ j, interfaceDefect I c i j ^ 2 ≤ ∑ i ∈ I, ∑ j ∈ I, c ^ 2
+
+Note: The full type of `@sum_le_sum` is
+  ∀ {ι : Type ?u.86} {N : Type ?u.85} [inst : AddCommMonoid N] [inst_1 : Preorder N] {f g : ι → N} {s : Finset ι}
+    [AddLeftMono N], (∀ i ∈ s, f i ≤ g i) → ∑ i ∈ s, f i ≤ ∑ i ∈ s, g i
+
+n : ℕ
+I : Interface n
+c : ℝ
+⊢ ∑ i, ∑ j, interfaceDefect I c i j ^ 2 ≤ ∑ i ∈ I, ∑ j ∈ I, c ^ 2
+error: SteklovAudit/DiscreteInterfaceLightConeResidual.lean:85:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.linearOrder', which is 'noncomputable'
+error: SteklovAudit/DiscreteInterfaceLightConeResidual.lean:89:55: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  b ≥ 0
+  a ≥ 1
+  a - b ≤ 0
+where
+ a := ↑n
+ b := ↑k
+error: SteklovAudit/DiscreteInterfaceLightConeResidual.lean:103:14: No goals to be solved
+error: SteklovAudit/DiscreteInterfaceLightConeResidual.lean:124:4: failed to prove positivity/nonnegativity/nonzeroness
+error: SteklovAudit/DiscreteInterfaceLightConeResidual.lean:140:47: Application type mismatch: The argument
+  hL
+has type
+  L ≥ max 1 M₀
+but is expected to have type
+  max ?m.145 M₀ ≤ M
+in the application
+  le_trans (le_max_right ?m.145 M₀) hL
+error: SteklovAudit/DiscreteInterfaceLightConeResidual.lean:142:37: Application type mismatch: The argument
+  hscale
+has type
+  ↑(#I) ^ 2 * c ^ 2 * expResidual M ≤ ↑(#I) ^ 2 * c ^ 2 * ε
+but is expected to have type
+  ↑(#I) ^ 2 * c ^ 2 * expResidual M ≤ ε
+in the application
+  le_trans (le_of_eq (Eq.refl (↑(#I) ^ 2 * c ^ 2 * expResidual M))) hscale
+error: SteklovAudit/DiscreteInterfaceLightConeResidual.lean:153:24: failed to prove positivity/nonnegativity/nonzeroness
+error: SteklovAudit/DiscreteInterfaceLightConeResidual.lean:158:77: Tactic `rfl` failed: The left-hand side
+  C + C * L * (↑(#I) ^ 2 * c ^ 2 * expResidual M)
+is not definitionally equal to the right-hand side
+  C + K * L
+
+n : ℕ
+C : ℝ
+I : Interface n
+c M : ℝ
+hC : 0 ≤ C
+hM : 0 ≤ M
+η : ℝ
+hη : 0 < η
+K : ℝ := C * (↑(#I) ^ 2 * c ^ 2 * expResidual M)
+hK : 0 ≤ K
+L : ℝ
+hL : L ≥ max 1 (max (2 * C / η) (if K ≤ η / 2 then 0 else 2 * K / η))
+hLpos : 0 < L
+⊢ C + C * L * (↑(#I) ^ 2 * c ^ 2 * expResidual M) = C + K * L
+error: SteklovAudit/DiscreteInterfaceLightConeResidual.lean:166:8: linarith failed to find a contradiction
+case h₁
+n : ℕ
+C : ℝ
+I : Interface n
+c M : ℝ
+hC : 0 ≤ C
+hM : 0 ≤ M
+η : ℝ
+hη : 0 < η
+K : ℝ := C * (↑(#I) ^ 2 * c ^ 2 * expResidual M)
+hK : 0 ≤ K
+L : ℝ
+hL : L ≥ max 1 (max (2 * C / η) (if K ≤ η / 2 then 0 else 2 * K / η))
+hLpos : 0 < L
+hCL : 2 * C / η ≤ L
+a✝ : η * L < C * 2
+⊢ False
+failed
+error: SteklovAudit/DiscreteInterfaceLightConeResidual.lean:172:23: Type mismatch
+  hL
+has type
+  L ≥ max 1 (max (2 * C / η) (if K ≤ η / 2 then 0 else 2 * K / η))
+but is expected to have type
+  max 1 (max (2 * C / η) (2 * K / η)) ≤ L
+error: SteklovAudit/DiscreteInterfaceLightConeResidual.lean:174:10: linarith failed to find a contradiction
+case neg
+n : ℕ
+C : ℝ
+I : Interface n
+c M : ℝ
+hC : 0 ≤ C
+hM : 0 ≤ M
+η : ℝ
+hη : 0 < η
+K : ℝ := C * (↑(#I) ^ 2 * c ^ 2 * expResidual M)
+hK : 0 ≤ K
+L : ℝ
+hL : L ≥ max 1 (max (2 * C / η) (if K ≤ η / 2 then 0 else 2 * K / η))
+hLpos : 0 < L
+hKsmall : ¬K ≤ η / 2
+hKL : 2 * K / η ≤ L
+a✝ : η < K * 2
+⊢ False
+failed
+error: SteklovAudit/DiscreteInterfaceLightConeResidual.lean:187:43: typeclass instance problem is stuck
+  OfNat (Fin ?m.110) 0
+
+Note: Lean will not try to resolve this typeclass instance problem because the first type argument to `OfNat` contains metavariables. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  Fin ?m.110
+due to the absence of the instance above
 error: SteklovAudit/DiscreteDuhamelTimeFactorIndependent.lean:28:34: Function expected at
   FiniteSpectralData
 but this term has type
@@ -2627,120 +2750,6 @@ but this term has type
 Note: Expected a function because this term is being applied to the argument
   n
 error: SteklovAudit/DiscreteUniformHSTailIndependent.lean:39:26: Function expected at
-  FiniteSpectralData
-but this term has type
-  Type ?u.12
-
-Note: Expected a function because this term is being applied to the argument
-  n
-error: SteklovAudit/DiscreteUniformHSTailIndependent.lean:39:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.decidableLT', which is 'noncomputable'
-error: SteklovAudit/DiscreteUniformHSTailIndependent.lean:43:22: Function expected at
-  FiniteSpectralData
-but this term has type
-  Type ?u.12
-
-Note: Expected a function because this term is being applied to the argument
-  n
-error: SteklovAudit/DiscreteUniformHSTailIndependent.lean:48:9: Function expected at
-  FiniteSpectralData
-but this term has type
-  Type ?u.12
-
-Note: Expected a function because this term is being applied to the argument
-  n
-error: SteklovAudit/DiscreteUniformHSTailIndependent.lean:53:2: No applicable extensionality theorem found for type
-  Matrix (?m.18 D) (?m.19 D) ℝ
-
-Note: Extensionality theorems can be registered by marking them with the `[ext]` attribute
-error: SteklovAudit/DiscreteUniformHSTailIndependent.lean:60:9: Function expected at
-  FiniteSpectralData
-but this term has type
-  Type ?u.13
-
-Note: Expected a function because this term is being applied to the argument
-  n
-error: SteklovAudit/DiscreteUniformHSTailIndependent.lean:64:4: Function expected at
-  highEnergyHS
-but this term has type
-  ?m.1
-
-Note: Expected a function because this term is being applied to the argument
-  D
-
-Hint: The identifier `highEnergyHS` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
-error: SteklovAudit/DiscreteUniformHSTailIndependent.lean:65:8: Invalid argument: Variable `highEnergyHS` is not a proposition or let-declaration
-error: SteklovAudit/DiscreteUniformHSTailIndependent.lean:65:22: Unknown identifier `high_energy_defect_vanishes_beyond_spectrum`
-error: SteklovAudit/DiscreteUniformHSTailIndependent.lean:64:30: unsolved goals
-x✝ : Sort u_3
-highEnergyHS : x✝
-D : sorry
-I : DefectMatrix D
-L : ℝ
-hL : ∀ (i : ?m.23 D I L), sorry ≤ L
-⊢ sorry () = 0
-error: SteklovAudit/DiscreteUniformHSTailIndependent.lean:69:9: Function expected at
-  FiniteSpectralData
-but this term has type
-  Type ?u.13
-
-Note: Expected a function because this term is being applied to the argument
-  n
-error: SteklovAudit/DiscreteUniformHSTailIndependent.lean:72:4: Function expected at
-  highEnergyHS
-but this term has type
-  ?m.1
-
-Note: Expected a function because this term is being applied to the argument
-  D
-
-Hint: The identifier `highEnergyHS` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
-error: SteklovAudit/DiscreteUniformHSTailIndependent.lean:73:9: Tactic `unfold` failed: Local variable `highEnergyHS` has no definition
-error: SteklovAudit/DiscreteUniformHSTailIndependent.lean:87:9: Function expected at
-  FiniteSpectralData
-but this term has type
-  Type ?u.13
-
-Note: Expected a function because this term is being applied to the argument
-  n
-error: SteklovAudit/DiscreteUniformHSTailIndependent.lean:89:24: Function expected at
-  highEnergyHS
-but this term has type
-  ?m.1
-
-Note: Expected a function because this term is being applied to the argument
-  D
-
-Hint: The identifier `highEnergyHS` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
-error: SteklovAudit/DiscreteUniformHSTailIndependent.lean:89:50: unsolved goals
-x✝ : Sort u_3
-highEnergyHS : x✝
-D : sorry
-I : DefectMatrix D
-⊢ ∃ L₀, ∀ L ≥ L₀, sorry = 0
-error: SteklovAudit/DiscreteUniformHSTailIndependent.lean:99:11: Function expected at
-  FiniteSpectralData
-but this term has type
-  Type ?u.15
-
-Note: Expected a function because this term is being applied to the argument
-  (Fin 1)
-error: SteklovAudit/DiscreteUniformHSTailIndependent.lean:100:16: Function expected at
-  highEnergyHS
-but this term has type
-  ?m.1
-
-Note: Expected a function because this term is being applied to the argument
-  D
-
-Hint: The identifier `highEnergyHS` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
-error: SteklovAudit/DiscreteUniformHSTailIndependent.lean:101:10: invalid {...} notation, expected type is not known
-error: SteklovAudit/DiscreteUniformHSTailIndependent.lean:101:9: Invalid `⟨...⟩` notation: The expected type of this term could not be determined
-error: SteklovAudit/DiscreteFiniteDomainPropagation.lean:34:26: Function expected at
-  FiniteMetric
-but this term has type
-  Type ?u.7
-
-Note: Expected a function because this term is being applied to the argument
 ```
 
 ## Lean output
