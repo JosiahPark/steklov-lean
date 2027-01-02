@@ -1,8 +1,8 @@
 # Lean verification status: FAIL
 
-Checked 2027-01-01 20:34 UTC at commit `a311ea333fc6`. Last passing commit: `19c9e2cfe00b`.
+Checked 2027-01-02 00:12 UTC at commit `78248b87acfd`. Last passing commit: `19c9e2cfe00b`.
 
-Library declarations checked: 0 of 1766 theorems compile with only Lean's standard axioms.
+Library declarations checked: 0 of 1773 theorems compile with only Lean's standard axioms.
 
 Ledger inputs proved for the actual operator: 0 of 6. The other inputs are named hypotheses; the two counts are separate.
 
@@ -19,7 +19,7 @@ Named hypotheses behind the conditional main theorem (`MainConditional.lean`): 6
 - H5 edge: (11.3), fed by (7.29), (7.38)/(7.45), (9.1).
 - H6 face: Lemma 7.4 with Section 10.2.
 
-Modules audited: 320 files; files declaring theorems but with 0 audited declarations: 318 FOUND
+Modules audited: 321 files; files declaring theorems but with 0 audited declarations: 319 FOUND
   - SteklovAudit.lean
   - AbstractHSDefect.lean
   - AbstractHSDefectClosed.lean
@@ -74,6 +74,7 @@ Modules audited: 320 files; files declaring theorems but with 0 audited declarat
   - DiscreteSpectralWindowEscape.lean
   - DiscreteUniformBandEscape.lean
   - DiscreteUniformHSTailIndependent.lean
+  - DiscreteWedgeCoeffExpResidual.lean
   - DuhamelLocalized.lean
   - DuhamelOperatorFin.lean
   - DuhamelSpectral.lean
@@ -725,6 +726,13 @@ Tautologies (proof is one of the theorem's own hypotheses): none
 | DiscreteUniformHSTailIndependent.lean | `SteklovAudit.DiscreteUniformHSTailIndependent.high_energy_HS_le_full` | NOT CHECKED (name not found by Lean) |
 | DiscreteUniformHSTailIndependent.lean | `SteklovAudit.DiscreteUniformHSTailIndependent.uniform_localized_HS_tail_finite` | NOT CHECKED (name not found by Lean) |
 | DiscreteUniformHSTailIndependent.lean | `SteklovAudit.DiscreteUniformHSTailIndependent.independent_hs_tail_nonvacuous` | NOT CHECKED (name not found by Lean) |
+| DiscreteWedgeCoeffExpResidual.lean | `SteklovAudit.DiscreteWedgeCoeffExpResidual.expResidual_vanishes` | NOT CHECKED (name not found by Lean) |
+| DiscreteWedgeCoeffExpResidual.lean | `SteklovAudit.DiscreteWedgeCoeffExpResidual.rankOne_frobenius_sq` | NOT CHECKED (name not found by Lean) |
+| DiscreteWedgeCoeffExpResidual.lean | `SteklovAudit.DiscreteWedgeCoeffExpResidual.localized_coeff_diff_bounded_by_exp` | NOT CHECKED (name not found by Lean) |
+| DiscreteWedgeCoeffExpResidual.lean | `SteklovAudit.DiscreteWedgeCoeffExpResidual.localized_coeff_tail_vanishes_uniformly` | NOT CHECKED (name not found by Lean) |
+| DiscreteWedgeCoeffExpResidual.lean | `SteklovAudit.DiscreteWedgeCoeffExpResidual.uniform_localized_coeff_exp_decay` | NOT CHECKED (name not found by Lean) |
+| DiscreteWedgeCoeffExpResidual.lean | `SteklovAudit.DiscreteWedgeCoeffExpResidual.discrete_wedge_cumulative_oL_from_exp_residual` | NOT CHECKED (name not found by Lean) |
+| DiscreteWedgeCoeffExpResidual.lean | `SteklovAudit.DiscreteWedgeCoeffExpResidual.model_coeff_positive_then_small` | NOT CHECKED (name not found by Lean) |
 | DuhamelLocalized.lean | `SteklovAudit.DuhamelLocalized.conj_diag_mul` | NOT CHECKED (name not found by Lean) |
 | DuhamelLocalized.lean | `SteklovAudit.DuhamelLocalized.diagonal_mul_comm` | NOT CHECKED (name not found by Lean) |
 | DuhamelLocalized.lean | `SteklovAudit.DuhamelLocalized.conj_diag_comm` | NOT CHECKED (name not found by Lean) |
