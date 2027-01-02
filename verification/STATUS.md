@@ -1,6 +1,6 @@
 # Lean verification status: FAIL
 
-Checked 2027-01-02 00:12 UTC at commit `78248b87acfd`. Last passing commit: `19c9e2cfe00b`.
+Checked 2027-01-02 00:52 UTC at commit `b9d61f70e68f`. Last passing commit: `19c9e2cfe00b`.
 
 Library declarations checked: 0 of 1773 theorems compile with only Lean's standard axioms.
 
@@ -2709,22 +2709,22 @@ Note: Expected a function because this term is being applied to the argument
   (Fin 1)
 error: SteklovAudit/CorrectedFiniteDimCumulative.lean:108:10: invalid {...} notation, expected type is not known
 error: SteklovAudit/CorrectedFiniteDimCumulative.lean:108:9: Invalid `⟨...⟩` notation: The expected type of this term could not be determined
-error: SteklovAudit/DiscreteFiniteDomainPropagationIndependent.lean:40:34: Function expected at
-  FiniteSpectralData
-but this term has type
-  Type (max ?u.13 ?u.12)
-
-Note: Expected a function because this term is being applied to the argument
-  n
-error: SteklovAudit/DiscreteFiniteDomainPropagationIndependent.lean:44:34: Function expected at
-  FiniteSpectralData
-but this term has type
-  Type (max ?u.13 ?u.12)
-
-Note: Expected a function because this term is being applied to the argument
-  n
-error: SteklovAudit/DiscreteFiniteDomainPropagationIndependent.lean:56:9: Function expected at
-  FiniteSpectralData
+error: SteklovAudit/DiscretePathMourre.lean:54:2: Tactic `rfl` failed: The left-hand side
+  ∑ x,
+    ∑ x_1,
+      if x_1 = 0 then
+        if x = 0 then
+          (pathLaplacian * of fun i j => if i = j then pathPos i else 0) x x_1 -
+            ((of fun i j => if i = j then pathPos i else 0) * pathLaplacian) x x_1
+        else
+          if x = 2 then
+            ((of fun i j => if i = j then pathPos i else 0) * pathLaplacian) x x_1 -
+              (pathLaplacian * of fun i j => if i = j then pathPos i else 0) x x_1
+          else 0
+      else
+        if x_1 = 2 then
+          -if x = 0 then
+              (pathLaplacian * of fun i j => if i = j then pathPos i else 0) x x_1 -
 ```
 
 ## Lean output
