@@ -1,8 +1,8 @@
 # Lean verification status: FAIL
 
-Checked 2027-01-02 02:34 UTC at commit `f267e375cfa6`. Last passing commit: `19c9e2cfe00b`.
+Checked 2027-01-02 03:14 UTC at commit `6871875ad0cb`. Last passing commit: `19c9e2cfe00b`.
 
-Library declarations checked: 0 of 1773 theorems compile with only Lean's standard axioms.
+Library declarations checked: 0 of 1777 theorems compile with only Lean's standard axioms.
 
 Ledger inputs proved for the actual operator: 0 of 6. The other inputs are named hypotheses; the two counts are separate.
 
@@ -19,7 +19,7 @@ Named hypotheses behind the conditional main theorem (`MainConditional.lean`): 6
 - H5 edge: (11.3), fed by (7.29), (7.38)/(7.45), (9.1).
 - H6 face: Lemma 7.4 with Section 10.2.
 
-Modules audited: 321 files; files declaring theorems but with 0 audited declarations: 319 FOUND
+Modules audited: 322 files; files declaring theorems but with 0 audited declarations: 320 FOUND
   - SteklovAudit.lean
   - AbstractHSDefect.lean
   - AbstractHSDefectClosed.lean
@@ -60,6 +60,7 @@ Modules audited: 321 files; files declaring theorems but with 0 audited declarat
   - DiscreteEscapedWindowMass.lean
   - DiscreteFiniteDomainPropagation.lean
   - DiscreteFiniteDomainPropagationIndependent.lean
+  - DiscreteGluingLocalizedHS.lean
   - DiscreteHSCumulative.lean
   - DiscreteImmediateSupport.lean
   - DiscreteMovingCutoff.lean
@@ -682,6 +683,10 @@ Tautologies (proof is one of the theorem's own hypotheses): none
 | DiscreteFiniteDomainPropagationIndependent.lean | `SteklovAudit.DiscreteFiniteDomainPropagationIndependent.residual_diff_le_total_masses` | NOT CHECKED (name not found by Lean) |
 | DiscreteFiniteDomainPropagationIndependent.lean | `SteklovAudit.DiscreteFiniteDomainPropagationIndependent.light_cone_exits_window` | NOT CHECKED (name not found by Lean) |
 | DiscreteFiniteDomainPropagationIndependent.lean | `SteklovAudit.DiscreteFiniteDomainPropagationIndependent.discrete_finite_domain_propagation_nonvacuous` | NOT CHECKED (name not found by Lean) |
+| DiscreteGluingLocalizedHS.lean | `SteklovAudit.DiscreteGluingLocalizedHS.interface_defect_hs_uniform` | NOT CHECKED (name not found by Lean) |
+| DiscreteGluingLocalizedHS.lean | `SteklovAudit.DiscreteGluingLocalizedHS.interface_defect_hs_unit_coeff` | NOT CHECKED (name not found by Lean) |
+| DiscreteGluingLocalizedHS.lean | `SteklovAudit.DiscreteGluingLocalizedHS.gluing_hs_nonvacuous` | NOT CHECKED (name not found by Lean) |
+| DiscreteGluingLocalizedHS.lean | `SteklovAudit.DiscreteGluingLocalizedHS.gluing_hs_independent_of_energy` | NOT CHECKED (name not found by Lean) |
 | DiscreteHSCumulative.lean | `SteklovAudit.DiscreteHSCumulative.rankOne_frobenius_sq` | NOT CHECKED (name not found by Lean) |
 | DiscreteHSCumulative.lean | `SteklovAudit.DiscreteHSCumulative.rankOne_linear_growth` | NOT CHECKED (name not found by Lean) |
 | DiscreteHSCumulative.lean | `SteklovAudit.DiscreteHSCumulative.expTail_vanishes` | NOT CHECKED (name not found by Lean) |
@@ -2431,6 +2436,74 @@ but this term has type
 Note: Expected a function because this term is being applied to the argument
   (Fin 1)
 error: SteklovAudit/FiniteDimJumpSizes.lean:89:9: Insufficient number of fields for `⟨...⟩` constructor: Constructor `Exists.intro` has 2 explicit field, but only 1 was provided
+error: SteklovAudit/QuantitativeDiscretePropagation.lean:38:18: Function expected at
+  FiniteMetric
+but this term has type
+  Type ?u.7
+
+Note: Expected a function because this term is being applied to the argument
+  ι
+error: SteklovAudit/QuantitativeDiscretePropagation.lean:42:30: Function expected at
+  FiniteMetric
+but this term has type
+  Type ?u.7
+
+Note: Expected a function because this term is being applied to the argument
+  ι
+error: SteklovAudit/QuantitativeDiscretePropagation.lean:45:52: Application type mismatch: The argument
+  le_sup (mem_univ j)
+has type
+  ?m.27 j ≤ univ.sup ?m.27
+but is expected to have type
+  ?m.21 ≤ ?m.13 i
+in the application
+  LE.le.trans' (le_sup (mem_univ i)) (le_sup (mem_univ j))
+error: SteklovAudit/QuantitativeDiscretePropagation.lean:50:9: Function expected at
+  FiniteMetric
+but this term has type
+  Type ?u.7
+
+Note: Expected a function because this term is being applied to the argument
+  ι
+error: SteklovAudit/QuantitativeDiscretePropagation.lean:60:23: Unknown constant `Nat.le_mul_of_one_le_left`
+error: SteklovAudit/QuantitativeDiscretePropagation.lean:77:37: unsolved goals
+ι : Type u_1
+inst✝¹ : Fintype ι
+inst✝ : DecidableEq ι
+adj : Matrix ι ι ℝ
+pos : ι → ℝ
+i j : ι
+hij : i ≠ j
+⊢ ((discreteLaplacian adj * of fun i j => if i = j then pos i else 0) -
+        (of fun i j => if i = j then pos i else 0) * discreteLaplacian adj)
+      i j =
+    pos j * adj i j - pos i * adj i j
+error: SteklovAudit/QuantitativeDiscretePropagation.lean:94:12: failed to synthesize instance of type class
+  OrderBot ℝ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: SteklovAudit/QuantitativeDiscretePropagation.lean:100:11: failed to synthesize instance of type class
+  OrderBot ℝ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: SteklovAudit/QuantitativeDiscretePropagation.lean:106:45: failed to synthesize
+  Zero ?m.211
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+error: SteklovAudit/QuantitativeDiscretePropagation.lean:114:11: Function expected at
+  FiniteMetric
+but this term has type
+  Type ?u.9
+
+Note: Expected a function because this term is being applied to the argument
+  (Fin 2)
+error: SteklovAudit/QuantitativeDiscretePropagation.lean:118:10: Function expected at
+  FiniteMetric
+but this term has type
+  Type ?u.50
+
+Note: Expected a function because this term is being applied to the argument
+  (Fin 2)
 error: SteklovAudit/DiscreteUniformHSTailIndependent.lean:31:28: Function expected at
   FiniteSpectralData
 but this term has type
@@ -2547,74 +2620,6 @@ Note: Expected a function because this term is being applied to the argument
 Hint: The identifier `highEnergyHS` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
 error: SteklovAudit/DiscreteUniformHSTailIndependent.lean:101:10: invalid {...} notation, expected type is not known
 error: SteklovAudit/DiscreteUniformHSTailIndependent.lean:101:9: Invalid `⟨...⟩` notation: The expected type of this term could not be determined
-error: SteklovAudit/QuantitativeDiscretePropagation.lean:38:18: Function expected at
-  FiniteMetric
-but this term has type
-  Type ?u.7
-
-Note: Expected a function because this term is being applied to the argument
-  ι
-error: SteklovAudit/QuantitativeDiscretePropagation.lean:42:30: Function expected at
-  FiniteMetric
-but this term has type
-  Type ?u.7
-
-Note: Expected a function because this term is being applied to the argument
-  ι
-error: SteklovAudit/QuantitativeDiscretePropagation.lean:45:52: Application type mismatch: The argument
-  le_sup (mem_univ j)
-has type
-  ?m.27 j ≤ univ.sup ?m.27
-but is expected to have type
-  ?m.21 ≤ ?m.13 i
-in the application
-  LE.le.trans' (le_sup (mem_univ i)) (le_sup (mem_univ j))
-error: SteklovAudit/QuantitativeDiscretePropagation.lean:50:9: Function expected at
-  FiniteMetric
-but this term has type
-  Type ?u.7
-
-Note: Expected a function because this term is being applied to the argument
-  ι
-error: SteklovAudit/QuantitativeDiscretePropagation.lean:60:23: Unknown constant `Nat.le_mul_of_one_le_left`
-error: SteklovAudit/QuantitativeDiscretePropagation.lean:77:37: unsolved goals
-ι : Type u_1
-inst✝¹ : Fintype ι
-inst✝ : DecidableEq ι
-adj : Matrix ι ι ℝ
-pos : ι → ℝ
-i j : ι
-hij : i ≠ j
-⊢ ((discreteLaplacian adj * of fun i j => if i = j then pos i else 0) -
-        (of fun i j => if i = j then pos i else 0) * discreteLaplacian adj)
-      i j =
-    pos j * adj i j - pos i * adj i j
-error: SteklovAudit/QuantitativeDiscretePropagation.lean:94:12: failed to synthesize instance of type class
-  OrderBot ℝ
-
-Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
-error: SteklovAudit/QuantitativeDiscretePropagation.lean:100:11: failed to synthesize instance of type class
-  OrderBot ℝ
-
-Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
-error: SteklovAudit/QuantitativeDiscretePropagation.lean:106:45: failed to synthesize
-  Zero ?m.211
-
-Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
-error: SteklovAudit/QuantitativeDiscretePropagation.lean:114:11: Function expected at
-  FiniteMetric
-but this term has type
-  Type ?u.9
-
-Note: Expected a function because this term is being applied to the argument
-  (Fin 2)
-error: SteklovAudit/QuantitativeDiscretePropagation.lean:118:10: Function expected at
-  FiniteMetric
-but this term has type
-  Type ?u.50
-
-Note: Expected a function because this term is being applied to the argument
-  (Fin 2)
 error: SteklovAudit/DiscreteFiniteDomainPropagation.lean:34:26: Function expected at
   FiniteMetric
 but this term has type
@@ -2652,6 +2657,29 @@ but this term has type
 Note: Expected a function because this term is being applied to the argument
   (Fin 2)
 error: SteklovAudit/DiscreteFiniteDomainPropagation.lean:73:9: Invalid `⟨...⟩` notation: The expected type of this term could not be determined
+error: SteklovAudit/DiscreteGluingLocalizedHS.lean:47:4: Tactic `apply` failed: could not unify the conclusion of `@sum_le_sum`
+  ∑ i ∈ ?s, ?f i ≤ ∑ i ∈ ?s, ?g i
+with the goal
+  ∑ i, ∑ j, interfaceDefect I c i j ^ 2 ≤ ∑ i ∈ I, ∑ j ∈ I, c ^ 2
+
+Note: The full type of `@sum_le_sum` is
+  ∀ {ι : Type ?u.86} {N : Type ?u.85} [inst : AddCommMonoid N] [inst_1 : Preorder N] {f g : ι → N} {s : Finset ι}
+    [AddLeftMono N], (∀ i ∈ s, f i ≤ g i) → ∑ i ∈ s, f i ≤ ∑ i ∈ s, g i
+
+n : ℕ
+I : Interface n
+c : ℝ
+⊢ ∑ i, ∑ j, interfaceDefect I c i j ^ 2 ≤ ∑ i ∈ I, ∑ j ∈ I, c ^ 2
+error: SteklovAudit/DiscreteGluingLocalizedHS.lean:89:4: linarith failed to find a contradiction
+n : ℕ
+I : Interface n
+c L : ℝ
+hL : 0 ≤ L
+h : ∑ i, ∑ j, interfaceDefect I c i j ^ 2 ≤ ↑(#I) ^ 2 * c ^ 2
+h1 : 1 ≤ 1 + L
+a✝ : ↑(#I) ^ 2 * c ^ 2 * (1 + L) < ↑(#I) ^ 2 * c ^ 2
+⊢ False
+failed
 error: SteklovAudit/CorrectedFiniteDimCumulative.lean:39:34: Function expected at
   FiniteSpectralData
 but this term has type
@@ -2701,29 +2729,6 @@ but this term has type
 Note: Expected a function because this term is being applied to the argument
   n
 error: SteklovAudit/CorrectedFiniteDimCumulative.lean:105:11: Function expected at
-  FiniteSpectralData
-but this term has type
-  Type (max ?u.15 ?u.14)
-
-Note: Expected a function because this term is being applied to the argument
-  (Fin 1)
-error: SteklovAudit/CorrectedFiniteDimCumulative.lean:108:10: invalid {...} notation, expected type is not known
-error: SteklovAudit/CorrectedFiniteDimCumulative.lean:108:9: Invalid `⟨...⟩` notation: The expected type of this term could not be determined
-error: SteklovAudit/DiscreteFiniteDomainPropagationIndependent.lean:40:34: Function expected at
-  FiniteSpectralData
-but this term has type
-  Type (max ?u.13 ?u.12)
-
-Note: Expected a function because this term is being applied to the argument
-  n
-error: SteklovAudit/DiscreteFiniteDomainPropagationIndependent.lean:44:34: Function expected at
-  FiniteSpectralData
-but this term has type
-  Type (max ?u.13 ?u.12)
-
-Note: Expected a function because this term is being applied to the argument
-  n
-error: SteklovAudit/DiscreteFiniteDomainPropagationIndependent.lean:56:9: Function expected at
   FiniteSpectralData
 ```
 

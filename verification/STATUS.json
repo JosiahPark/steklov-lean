@@ -1,10 +1,10 @@
 {
-  "checked_at": "2027-01-02 02:34 UTC",
+  "checked_at": "2027-01-02 03:14 UTC",
   "lean_exit_code": 1,
-  "commit": "f267e375cfa653a1787699a9938d7de6dde76577",
+  "commit": "6871875ad0cbee2f7f6dcf0df77fcaf8b26a024b",
   "last_passing_commit": "19c9e2cfe00b84fa35b3137f65a8811382df16b2",
   "library_declarations_checked": 0,
-  "library_declarations": 1773,
+  "library_declarations": 1777,
   "ledger_inputs_proved_for_operator": 0,
   "ledger_inputs": 6,
   "build_errors": [
@@ -66,6 +66,17 @@
     "error: SteklovAudit/FiniteDimJumpSizes.lean:89:73: unexpected identifier; expected '}'",
     "error: SteklovAudit/FiniteDimJumpSizes.lean:87:11: Function expected at",
     "error: SteklovAudit/FiniteDimJumpSizes.lean:89:9: Insufficient number of fields for `\u27e8...\u27e9` constructor: Constructor `Exists.intro` has 2 explicit field, but only 1 was provided",
+    "error: SteklovAudit/QuantitativeDiscretePropagation.lean:38:18: Function expected at",
+    "error: SteklovAudit/QuantitativeDiscretePropagation.lean:42:30: Function expected at",
+    "error: SteklovAudit/QuantitativeDiscretePropagation.lean:45:52: Application type mismatch: The argument",
+    "error: SteklovAudit/QuantitativeDiscretePropagation.lean:50:9: Function expected at",
+    "error: SteklovAudit/QuantitativeDiscretePropagation.lean:60:23: Unknown constant `Nat.le_mul_of_one_le_left`",
+    "error: SteklovAudit/QuantitativeDiscretePropagation.lean:77:37: unsolved goals",
+    "error: SteklovAudit/QuantitativeDiscretePropagation.lean:94:12: failed to synthesize instance of type class",
+    "error: SteklovAudit/QuantitativeDiscretePropagation.lean:100:11: failed to synthesize instance of type class",
+    "error: SteklovAudit/QuantitativeDiscretePropagation.lean:106:45: failed to synthesize",
+    "error: SteklovAudit/QuantitativeDiscretePropagation.lean:114:11: Function expected at",
+    "error: SteklovAudit/QuantitativeDiscretePropagation.lean:118:10: Function expected at",
     "error: SteklovAudit/DiscreteUniformHSTailIndependent.lean:31:28: Function expected at",
     "error: SteklovAudit/DiscreteUniformHSTailIndependent.lean:39:26: Function expected at",
     "error: SteklovAudit/DiscreteUniformHSTailIndependent.lean:39:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.decidableLT', which is 'noncomputable'",
@@ -76,20 +87,9 @@
     "error: SteklovAudit/DiscreteUniformHSTailIndependent.lean:64:4: Function expected at",
     "error: SteklovAudit/DiscreteUniformHSTailIndependent.lean:65:8: Invalid argument: Variable `highEnergyHS` is not a proposition or let-declaration",
     "error: SteklovAudit/DiscreteUniformHSTailIndependent.lean:65:22: Unknown identifier `high_energy_defect_vanishes_beyond_spectrum`",
-    "error: SteklovAudit/DiscreteUniformHSTailIndependent.lean:64:30: unsolved goals",
-    "error: SteklovAudit/DiscreteUniformHSTailIndependent.lean:69:9: Function expected at",
-    "error: SteklovAudit/DiscreteUniformHSTailIndependent.lean:72:4: Function expected at",
-    "error: SteklovAudit/DiscreteUniformHSTailIndependent.lean:73:9: Tactic `unfold` failed: Local variable `highEnergyHS` has no definition",
-    "error: SteklovAudit/DiscreteUniformHSTailIndependent.lean:87:9: Function expected at",
-    "error: SteklovAudit/DiscreteUniformHSTailIndependent.lean:89:24: Function expected at",
-    "error: SteklovAudit/DiscreteUniformHSTailIndependent.lean:89:50: unsolved goals",
-    "error: SteklovAudit/DiscreteUniformHSTailIndependent.lean:99:11: Function expected at",
-    "error: SteklovAudit/DiscreteUniformHSTailIndependent.lean:100:16: Function expected at",
-    "error: SteklovAudit/DiscreteUniformHSTailIndependent.lean:101:10: invalid {...} notation, expected type is not known",
-    "error: SteklovAudit/DiscreteUniformHSTailIndependent.lean:101:9: Invalid `\u27e8...\u27e9` notation: The expected type of this term could not be determined",
-    "error: SteklovAudit/QuantitativeDiscretePropagation.lean:38:18: Function expected at"
+    "error: SteklovAudit/DiscreteUniformHSTailIndependent.lean:64:30: unsolved goals"
   ],
-  "theorems": 1773,
+  "theorems": 1777,
   "verified": 0,
   "problems": [
     "SteklovAudit.tetra_face_count",
@@ -426,6 +426,10 @@
     "SteklovAudit.DiscreteFiniteDomainPropagationIndependent.residual_diff_le_total_masses",
     "SteklovAudit.DiscreteFiniteDomainPropagationIndependent.light_cone_exits_window",
     "SteklovAudit.DiscreteFiniteDomainPropagationIndependent.discrete_finite_domain_propagation_nonvacuous",
+    "SteklovAudit.DiscreteGluingLocalizedHS.interface_defect_hs_uniform",
+    "SteklovAudit.DiscreteGluingLocalizedHS.interface_defect_hs_unit_coeff",
+    "SteklovAudit.DiscreteGluingLocalizedHS.gluing_hs_nonvacuous",
+    "SteklovAudit.DiscreteGluingLocalizedHS.gluing_hs_independent_of_energy",
     "SteklovAudit.DiscreteHSCumulative.rankOne_frobenius_sq",
     "SteklovAudit.DiscreteHSCumulative.rankOne_linear_growth",
     "SteklovAudit.DiscreteHSCumulative.expTail_vanishes",
@@ -1905,6 +1909,7 @@
     "module with theorems but 0 audited declarations: DiscreteEscapedWindowMass.lean",
     "module with theorems but 0 audited declarations: DiscreteFiniteDomainPropagation.lean",
     "module with theorems but 0 audited declarations: DiscreteFiniteDomainPropagationIndependent.lean",
+    "module with theorems but 0 audited declarations: DiscreteGluingLocalizedHS.lean",
     "module with theorems but 0 audited declarations: DiscreteHSCumulative.lean",
     "module with theorems but 0 audited declarations: DiscreteImmediateSupport.lean",
     "module with theorems but 0 audited declarations: DiscreteMovingCutoff.lean",
@@ -2389,6 +2394,11 @@
     {
       "file": "DiscreteFiniteDomainPropagationIndependent.lean",
       "declared": 3,
+      "audited": 0
+    },
+    {
+      "file": "DiscreteGluingLocalizedHS.lean",
+      "declared": 4,
       "audited": 0
     },
     {
@@ -3833,6 +3843,7 @@
     "DiscreteEscapedWindowMass.lean",
     "DiscreteFiniteDomainPropagation.lean",
     "DiscreteFiniteDomainPropagationIndependent.lean",
+    "DiscreteGluingLocalizedHS.lean",
     "DiscreteHSCumulative.lean",
     "DiscreteImmediateSupport.lean",
     "DiscreteMovingCutoff.lean",
@@ -6130,6 +6141,30 @@
     {
       "file": "DiscreteFiniteDomainPropagationIndependent.lean",
       "theorem": "SteklovAudit.DiscreteFiniteDomainPropagationIndependent.discrete_finite_domain_propagation_nonvacuous",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "DiscreteGluingLocalizedHS.lean",
+      "theorem": "SteklovAudit.DiscreteGluingLocalizedHS.interface_defect_hs_uniform",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "DiscreteGluingLocalizedHS.lean",
+      "theorem": "SteklovAudit.DiscreteGluingLocalizedHS.interface_defect_hs_unit_coeff",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "DiscreteGluingLocalizedHS.lean",
+      "theorem": "SteklovAudit.DiscreteGluingLocalizedHS.gluing_hs_nonvacuous",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "DiscreteGluingLocalizedHS.lean",
+      "theorem": "SteklovAudit.DiscreteGluingLocalizedHS.gluing_hs_independent_of_energy",
       "axioms": null,
       "status": "NOT CHECKED (name not found by Lean)"
     },
