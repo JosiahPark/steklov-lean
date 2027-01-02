@@ -1,10 +1,10 @@
 {
-  "checked_at": "2027-01-02 02:13 UTC",
+  "checked_at": "2027-01-02 02:23 UTC",
   "lean_exit_code": 1,
-  "commit": "60bccb5fc9b03b8654efa4b4dacbc95df973b36b",
+  "commit": "32bfec80246dc0e96709ad20e0029a4796457acc",
   "last_passing_commit": "19c9e2cfe00b84fa35b3137f65a8811382df16b2",
   "library_declarations_checked": 0,
-  "library_declarations": 1773,
+  "library_declarations": 1779,
   "ledger_inputs_proved_for_operator": 0,
   "ledger_inputs": 6,
   "build_errors": [
@@ -89,7 +89,7 @@
     "error: SteklovAudit/DiscreteUniformHSTailIndependent.lean:65:22: Unknown identifier `high_energy_defect_vanishes_beyond_spectrum`",
     "error: SteklovAudit/DiscreteUniformHSTailIndependent.lean:64:30: unsolved goals"
   ],
-  "theorems": 1773,
+  "theorems": 1779,
   "verified": 0,
   "problems": [
     "SteklovAudit.tetra_face_count",
@@ -477,6 +477,12 @@
     "SteklovAudit.DiscreteWedgeCoeffExpResidual.uniform_localized_coeff_exp_decay",
     "SteklovAudit.DiscreteWedgeCoeffExpResidual.discrete_wedge_cumulative_oL_from_exp_residual",
     "SteklovAudit.DiscreteWedgeCoeffExpResidual.model_coeff_positive_then_small",
+    "SteklovAudit.DiscreteWedgeUnfoldingBandResidual.expResidual_vanishes",
+    "SteklovAudit.DiscreteWedgeUnfoldingBandResidual.localized_band_coeff_diff_bounded_by_exp",
+    "SteklovAudit.DiscreteWedgeUnfoldingBandResidual.uniform_band_localized_coeff_exp_decay",
+    "SteklovAudit.DiscreteWedgeUnfoldingBandResidual.band_localized_coeff_tail_vanishes_uniformly",
+    "SteklovAudit.DiscreteWedgeUnfoldingBandResidual.discrete_band_wedge_cumulative_oL_from_exp_residual",
+    "SteklovAudit.DiscreteWedgeUnfoldingBandResidual.unfolding_null_then_band_residual_small",
     "SteklovAudit.DuhamelLocalized.conj_diag_mul",
     "SteklovAudit.DuhamelLocalized.diagonal_mul_comm",
     "SteklovAudit.DuhamelLocalized.conj_diag_comm",
@@ -1920,6 +1926,7 @@
     "module with theorems but 0 audited declarations: DiscreteUniformBandEscape.lean",
     "module with theorems but 0 audited declarations: DiscreteUniformHSTailIndependent.lean",
     "module with theorems but 0 audited declarations: DiscreteWedgeCoeffExpResidual.lean",
+    "module with theorems but 0 audited declarations: DiscreteWedgeUnfoldingBandResidual.lean",
     "module with theorems but 0 audited declarations: DuhamelLocalized.lean",
     "module with theorems but 0 audited declarations: DuhamelOperatorFin.lean",
     "module with theorems but 0 audited declarations: DuhamelSpectral.lean",
@@ -2464,6 +2471,11 @@
     {
       "file": "DiscreteWedgeCoeffExpResidual.lean",
       "declared": 7,
+      "audited": 0
+    },
+    {
+      "file": "DiscreteWedgeUnfoldingBandResidual.lean",
+      "declared": 6,
       "audited": 0
     },
     {
@@ -3848,6 +3860,7 @@
     "DiscreteUniformBandEscape.lean",
     "DiscreteUniformHSTailIndependent.lean",
     "DiscreteWedgeCoeffExpResidual.lean",
+    "DiscreteWedgeUnfoldingBandResidual.lean",
     "DuhamelLocalized.lean",
     "DuhamelOperatorFin.lean",
     "DuhamelSpectral.lean",
@@ -6436,6 +6449,42 @@
     {
       "file": "DiscreteWedgeCoeffExpResidual.lean",
       "theorem": "SteklovAudit.DiscreteWedgeCoeffExpResidual.model_coeff_positive_then_small",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "DiscreteWedgeUnfoldingBandResidual.lean",
+      "theorem": "SteklovAudit.DiscreteWedgeUnfoldingBandResidual.expResidual_vanishes",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "DiscreteWedgeUnfoldingBandResidual.lean",
+      "theorem": "SteklovAudit.DiscreteWedgeUnfoldingBandResidual.localized_band_coeff_diff_bounded_by_exp",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "DiscreteWedgeUnfoldingBandResidual.lean",
+      "theorem": "SteklovAudit.DiscreteWedgeUnfoldingBandResidual.uniform_band_localized_coeff_exp_decay",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "DiscreteWedgeUnfoldingBandResidual.lean",
+      "theorem": "SteklovAudit.DiscreteWedgeUnfoldingBandResidual.band_localized_coeff_tail_vanishes_uniformly",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "DiscreteWedgeUnfoldingBandResidual.lean",
+      "theorem": "SteklovAudit.DiscreteWedgeUnfoldingBandResidual.discrete_band_wedge_cumulative_oL_from_exp_residual",
+      "axioms": null,
+      "status": "NOT CHECKED (name not found by Lean)"
+    },
+    {
+      "file": "DiscreteWedgeUnfoldingBandResidual.lean",
+      "theorem": "SteklovAudit.DiscreteWedgeUnfoldingBandResidual.unfolding_null_then_band_residual_small",
       "axioms": null,
       "status": "NOT CHECKED (name not found by Lean)"
     },

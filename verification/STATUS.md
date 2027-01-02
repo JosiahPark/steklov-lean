@@ -1,8 +1,8 @@
 # Lean verification status: FAIL
 
-Checked 2027-01-02 02:13 UTC at commit `60bccb5fc9b0`. Last passing commit: `19c9e2cfe00b`.
+Checked 2027-01-02 02:23 UTC at commit `32bfec80246d`. Last passing commit: `19c9e2cfe00b`.
 
-Library declarations checked: 0 of 1773 theorems compile with only Lean's standard axioms.
+Library declarations checked: 0 of 1779 theorems compile with only Lean's standard axioms.
 
 Ledger inputs proved for the actual operator: 0 of 6. The other inputs are named hypotheses; the two counts are separate.
 
@@ -19,7 +19,7 @@ Named hypotheses behind the conditional main theorem (`MainConditional.lean`): 6
 - H5 edge: (11.3), fed by (7.29), (7.38)/(7.45), (9.1).
 - H6 face: Lemma 7.4 with Section 10.2.
 
-Modules audited: 321 files; files declaring theorems but with 0 audited declarations: 319 FOUND
+Modules audited: 322 files; files declaring theorems but with 0 audited declarations: 320 FOUND
   - SteklovAudit.lean
   - AbstractHSDefect.lean
   - AbstractHSDefectClosed.lean
@@ -75,6 +75,7 @@ Modules audited: 321 files; files declaring theorems but with 0 audited declarat
   - DiscreteUniformBandEscape.lean
   - DiscreteUniformHSTailIndependent.lean
   - DiscreteWedgeCoeffExpResidual.lean
+  - DiscreteWedgeUnfoldingBandResidual.lean
   - DuhamelLocalized.lean
   - DuhamelOperatorFin.lean
   - DuhamelSpectral.lean
@@ -733,6 +734,12 @@ Tautologies (proof is one of the theorem's own hypotheses): none
 | DiscreteWedgeCoeffExpResidual.lean | `SteklovAudit.DiscreteWedgeCoeffExpResidual.uniform_localized_coeff_exp_decay` | NOT CHECKED (name not found by Lean) |
 | DiscreteWedgeCoeffExpResidual.lean | `SteklovAudit.DiscreteWedgeCoeffExpResidual.discrete_wedge_cumulative_oL_from_exp_residual` | NOT CHECKED (name not found by Lean) |
 | DiscreteWedgeCoeffExpResidual.lean | `SteklovAudit.DiscreteWedgeCoeffExpResidual.model_coeff_positive_then_small` | NOT CHECKED (name not found by Lean) |
+| DiscreteWedgeUnfoldingBandResidual.lean | `SteklovAudit.DiscreteWedgeUnfoldingBandResidual.expResidual_vanishes` | NOT CHECKED (name not found by Lean) |
+| DiscreteWedgeUnfoldingBandResidual.lean | `SteklovAudit.DiscreteWedgeUnfoldingBandResidual.localized_band_coeff_diff_bounded_by_exp` | NOT CHECKED (name not found by Lean) |
+| DiscreteWedgeUnfoldingBandResidual.lean | `SteklovAudit.DiscreteWedgeUnfoldingBandResidual.uniform_band_localized_coeff_exp_decay` | NOT CHECKED (name not found by Lean) |
+| DiscreteWedgeUnfoldingBandResidual.lean | `SteklovAudit.DiscreteWedgeUnfoldingBandResidual.band_localized_coeff_tail_vanishes_uniformly` | NOT CHECKED (name not found by Lean) |
+| DiscreteWedgeUnfoldingBandResidual.lean | `SteklovAudit.DiscreteWedgeUnfoldingBandResidual.discrete_band_wedge_cumulative_oL_from_exp_residual` | NOT CHECKED (name not found by Lean) |
+| DiscreteWedgeUnfoldingBandResidual.lean | `SteklovAudit.DiscreteWedgeUnfoldingBandResidual.unfolding_null_then_band_residual_small` | NOT CHECKED (name not found by Lean) |
 | DuhamelLocalized.lean | `SteklovAudit.DuhamelLocalized.conj_diag_mul` | NOT CHECKED (name not found by Lean) |
 | DuhamelLocalized.lean | `SteklovAudit.DuhamelLocalized.diagonal_mul_comm` | NOT CHECKED (name not found by Lean) |
 | DuhamelLocalized.lean | `SteklovAudit.DuhamelLocalized.conj_diag_comm` | NOT CHECKED (name not found by Lean) |
@@ -2615,6 +2622,90 @@ Note: Expected a function because this term is being applied to the argument
 Hint: The identifier `highEnergyHS` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
 error: SteklovAudit/DiscreteUniformHSTailIndependent.lean:101:10: invalid {...} notation, expected type is not known
 error: SteklovAudit/DiscreteUniformHSTailIndependent.lean:101:9: Invalid `⟨...⟩` notation: The expected type of this term could not be determined
+error: SteklovAudit/DiscreteWedgeUnfoldingBandResidual.lean:56:4: failed to prove positivity/nonnegativity/nonzeroness
+error: SteklovAudit/DiscreteWedgeUnfoldingBandResidual.lean:76:2: Type mismatch
+  hT₀ M (le_trans (le_max_right 1 T₀) hM)
+has type
+  |expResidual M| ≤ ε
+but is expected to have type
+  expResidual T ≤ ε
+error: SteklovAudit/DiscreteWedgeUnfoldingBandResidual.lean:86:24: failed to prove positivity/nonnegativity/nonzeroness
+error: SteklovAudit/DiscreteWedgeUnfoldingBandResidual.lean:91:48: Tactic `rfl` failed: The left-hand side
+  C + C * L * expResidual T
+is not definitionally equal to the right-hand side
+  C + K * L
+
+C T : ℝ
+hC : 0 ≤ C
+hT : 0 ≤ T
+η : ℝ
+hη : 0 < η
+K : ℝ := C * expResidual T
+hK : 0 ≤ K
+L : ℝ
+hL : L ≥ max 1 (max (2 * C / η) (if K ≤ η / 2 then 0 else 2 * K / η))
+hLpos : 0 < L
+⊢ C + C * L * expResidual T = C + K * L
+error: SteklovAudit/DiscreteWedgeUnfoldingBandResidual.lean:99:8: linarith failed to find a contradiction
+case h₁
+C T : ℝ
+hC : 0 ≤ C
+hT : 0 ≤ T
+η : ℝ
+hη : 0 < η
+K : ℝ := C * expResidual T
+hK : 0 ≤ K
+L : ℝ
+hL : L ≥ max 1 (max (2 * C / η) (if K ≤ η / 2 then 0 else 2 * K / η))
+hLpos : 0 < L
+hCL : 2 * C / η ≤ L
+a✝ : η * L < C * 2
+⊢ False
+failed
+error: SteklovAudit/DiscreteWedgeUnfoldingBandResidual.lean:105:23: Type mismatch
+  hL
+has type
+  L ≥ max 1 (max (2 * C / η) (if K ≤ η / 2 then 0 else 2 * K / η))
+but is expected to have type
+  max 1 (max (2 * C / η) (2 * K / η)) ≤ L
+error: SteklovAudit/DiscreteWedgeUnfoldingBandResidual.lean:107:10: linarith failed to find a contradiction
+case neg
+C T : ℝ
+hC : 0 ≤ C
+hT : 0 ≤ T
+η : ℝ
+hη : 0 < η
+K : ℝ := C * expResidual T
+hK : 0 ≤ K
+L : ℝ
+hL : L ≥ max 1 (max (2 * C / η) (if K ≤ η / 2 then 0 else 2 * K / η))
+hLpos : 0 < L
+hKsmall : ¬K ≤ η / 2
+hKL : 2 * K / η ≤ L
+a✝ : η < K * 2
+⊢ False
+failed
+error: SteklovAudit/DiscreteWedgeUnfoldingBandResidual.lean:119:77: Application type mismatch: The argument
+  hT₀ T hT
+has type
+  |expResidual T| ≤ ε
+but is expected to have type
+  expResidual T ≤ ε
+in the application
+  LE.le.trans (localized_band_coeff_diff_bounded_by_exp T L ?m.38 e) (hT₀ T hT)
+error: SteklovAudit/DiscreteWedgeUnfoldingBandResidual.lean:119:58: linarith failed to find a contradiction
+k : ℕ
+e : Band k
+ε : ℝ
+hε : 0 < ε
+T₀ : ℝ
+hT₀ : ∀ T ≥ T₀, |expResidual T| ≤ ε
+T : ℝ
+hT : T ≥ T₀
+L : ℝ
+a✝ : T < 0
+⊢ False
+failed
 error: SteklovAudit/DiscreteFiniteDomainPropagation.lean:34:26: Function expected at
   FiniteMetric
 but this term has type
@@ -2641,90 +2732,6 @@ error: SteklovAudit/DiscreteFiniteDomainPropagation.lean:64:11: Function expecte
   FiniteMetric
 but this term has type
   Type ?u.9
-
-Note: Expected a function because this term is being applied to the argument
-  (Fin 2)
-error: SteklovAudit/DiscreteFiniteDomainPropagation.lean:66:10: Function expected at
-  FiniteMetric
-but this term has type
-  Type ?u.34
-
-Note: Expected a function because this term is being applied to the argument
-  (Fin 2)
-error: SteklovAudit/DiscreteFiniteDomainPropagation.lean:73:9: Invalid `⟨...⟩` notation: The expected type of this term could not be determined
-error: SteklovAudit/CorrectedFiniteDimCumulative.lean:39:34: Function expected at
-  FiniteSpectralData
-but this term has type
-  Type (max ?u.13 ?u.12)
-
-Note: Expected a function because this term is being applied to the argument
-  n
-error: SteklovAudit/CorrectedFiniteDimCumulative.lean:43:34: Function expected at
-  FiniteSpectralData
-but this term has type
-  Type (max ?u.13 ?u.12)
-
-Note: Expected a function because this term is being applied to the argument
-  n
-error: SteklovAudit/CorrectedFiniteDimCumulative.lean:55:9: Function expected at
-  FiniteSpectralData
-but this term has type
-  Type (max ?u.13 ?u.12)
-
-Note: Expected a function because this term is being applied to the argument
-  n
-error: SteklovAudit/CorrectedFiniteDimCumulative.lean:75:18: Type mismatch
-  sq_nonneg ?m.165
-has type
-  0 ≤ ?m.165 ^ 2
-but is expected to have type
-  0 ≤ 0
-error: SteklovAudit/CorrectedFiniteDimCumulative.lean:80:18: Type mismatch
-  sq_nonneg ?m.206
-has type
-  0 ≤ ?m.206 ^ 2
-but is expected to have type
-  0 ≤ 0
-error: SteklovAudit/CorrectedFiniteDimCumulative.lean:81:38: Application type mismatch: The argument
-  h4
-has type
-  0 ≤ modelCount D L r
-but is expected to have type
-  localCount D L q ≤ totalMassQ q + totalMassR r
-in the application
-  abs_sub_le_of_nonneg_of_le h3 h4
-error: SteklovAudit/CorrectedFiniteDimCumulative.lean:86:9: Function expected at
-  FiniteSpectralData
-but this term has type
-  Type (max ?u.13 ?u.12)
-
-Note: Expected a function because this term is being applied to the argument
-  n
-error: SteklovAudit/CorrectedFiniteDimCumulative.lean:105:11: Function expected at
-  FiniteSpectralData
-but this term has type
-  Type (max ?u.15 ?u.14)
-
-Note: Expected a function because this term is being applied to the argument
-  (Fin 1)
-error: SteklovAudit/CorrectedFiniteDimCumulative.lean:108:10: invalid {...} notation, expected type is not known
-error: SteklovAudit/CorrectedFiniteDimCumulative.lean:108:9: Invalid `⟨...⟩` notation: The expected type of this term could not be determined
-error: SteklovAudit/DiscretePathMourre.lean:54:2: Tactic `rfl` failed: The left-hand side
-  ∑ x,
-    ∑ x_1,
-      if x_1 = 0 then
-        if x = 0 then
-          (pathLaplacian * of fun i j => if i = j then pathPos i else 0) x x_1 -
-            ((of fun i j => if i = j then pathPos i else 0) * pathLaplacian) x x_1
-        else
-          if x = 2 then
-            ((of fun i j => if i = j then pathPos i else 0) * pathLaplacian) x x_1 -
-              (pathLaplacian * of fun i j => if i = j then pathPos i else 0) x x_1
-          else 0
-      else
-        if x_1 = 2 then
-          -if x = 0 then
-              (pathLaplacian * of fun i j => if i = j then pathPos i else 0) x x_1 -
 ```
 
 ## Lean output
